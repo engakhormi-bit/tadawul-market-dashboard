@@ -1,5 +1,4 @@
-name: Update Tadawul Data
-      - name: Update financial data
+  - name: Update financial data
         run: |
           python scripts/update_fundamentals.py
 on:

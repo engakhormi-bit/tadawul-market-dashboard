@@ -1,0 +1,60 @@
+{
+  "1120": {
+    "symbol": "1120",
+    "name": "مصرف الراجحي",
+    "sector": "البنوك",
+
+    "eps": 4.2,
+    "pe": 14.3,
+    "pb": 3.1,
+    "roe": 21.5,
+    "roa": 2.4,
+    "dividendYield": 4.1,
+
+    "revenue2026": 0,
+    "revenue2025": 0,
+    "revenue2024": 0,
+    "revenue2023": 0,
+
+    "netIncome2026": 0,
+    "netIncome2025": 0,
+    "netIncome2024": 0,
+    "netIncome2023": 0,
+
+    "assets2026": 0,
+    "assets2025": 0,
+    "assets2024": 0,
+    "assets2023": 0,
+
+    "liabilities2026": 0,
+    "liabilities2025": 0,
+    "liabilities2024": 0,
+    "liabilities2023": 0,
+
+    "equity2026": 0,
+    "equity2025": 0,
+    "equity2024": 0,
+    "equity2023": 0,
+
+    "operatingCash2026": 0,
+    "operatingCash2025": 0,
+    "operatingCash2024": 0,
+    "operatingCash2023": 0,
+
+    "capex2026": 0,
+    "capex2025": 0,
+    "capex2024": 0,
+    "capex2023": 0,
+
+    "fcf2026": 0,
+    "fcf2025": 0,
+    "fcf2024": 0,
+    "fcf2023": 0,
+
+    "growth": 5,
+    "fairPE": 14,
+    "fairPB": 2.5,
+
+    "bookValuePerShare": 15
+  }
+}

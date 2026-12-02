@@ -1,6 +1,5 @@
-  - name: Update financial data
-        run: |
-          python scripts/update_fundamentals.py
+name: Update Tadawul Data
+
 on:
   workflow_dispatch:
   schedule:
@@ -14,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-
       - name: Checkout
         uses: actions/checkout@v4
 
@@ -31,6 +29,10 @@ jobs:
         run: |
           python scripts/update_market.py
 
+      - name: Update financial data
+        run: |
+          python scripts/update_fundamentals.py
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
@@ -38,6 +40,6 @@ jobs:
 
           git add data/
 
-          git diff --cached --quiet || git commit -m "Update market data"
+          git diff --cached --quiet || git commit -m "Update market and financial data"
 
           git push

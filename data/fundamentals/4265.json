@@ -1,0 +1,104 @@
+{
+ "symbol": "4265",
+ "annual_summary": {
+  "2026": {
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  "2025": {
+   "revenue": 517889778.0,
+   "grossProfit": 154363510.0,
+   "operatingIncome": 135179373.0,
+   "netIncome": 71036319.0,
+   "assets": 1771436657.0,
+   "liabilities": 1186230789.0,
+   "equity": 585205868.0,
+   "operatingCash": -24966890.0,
+   "capex": -7021711.0,
+   "fcf": -31988601.0
+  },
+  "2024": {
+   "revenue": 454655643.0,
+   "grossProfit": 145957962.0,
+   "operatingIncome": 124319684.0,
+   "netIncome": 63052827.0,
+   "assets": 1444916832.0,
+   "liabilities": 930293438.0,
+   "equity": 514623394.0,
+   "operatingCash": -239678353.0,
+   "capex": -17776362.0,
+   "fcf": -257454715.0
+  },
+  "2023": {
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  "2022": {
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  }
+ },
+ "quarterly_summary": [
+  {
+   "period": "2026-06-30",
+   "revenue": 169254626.0,
+   "grossProfit": 43943212.0,
+   "operatingIncome": 35372149.0,
+   "netIncome": 16283218.0,
+   "assets": 1882905325.0,
+   "liabilities": 1278034817.0,
+   "equity": 604870508.0,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-06-30",
+   "revenue": 121097442.0,
+   "grossProfit": 35309366.0,
+   "operatingIncome": 29741077.0,
+   "netIncome": 16586168.0,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  }
+ ],
+ "metrics": {
+  "latestYear": 2025,
+  "yearsAvailable": 2,
+  "netIncomeGrowth": 0.1266159247705103,
+  "revenueGrowth": 0.1390813816425016,
+  "roeAvg": 0.1219545794225956,
+  "fcfAvg3": -144721658.0,
+  "leverage": 3.0270316035176874,
+  "netIncomeLatest": 71036319.0
+ },
+ "available": true
+}

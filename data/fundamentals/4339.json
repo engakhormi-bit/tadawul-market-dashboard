@@ -1,0 +1,117 @@
+{
+ "symbol": "4339",
+ "annual_summary": {
+  "2026": {
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  "2025": {
+   "revenue": 100305291.0,
+   "grossProfit": 87071099.0,
+   "operatingIncome": 55009950.0,
+   "netIncome": 8725238.0,
+   "assets": 1492392006.0,
+   "liabilities": 651512341.0,
+   "equity": 840879665.0,
+   "operatingCash": 55157131.0,
+   "capex": null,
+   "fcf": null
+  },
+  "2024": {
+   "revenue": 97302069.0,
+   "grossProfit": 85486597.0,
+   "operatingIncome": 56619600.0,
+   "netIncome": 14835952.0,
+   "assets": 1526651113.0,
+   "liabilities": 657084238.0,
+   "equity": 869566875.0,
+   "operatingCash": 92481134.0,
+   "capex": null,
+   "fcf": null
+  },
+  "2023": {
+   "revenue": 103489386.0,
+   "grossProfit": 93827557.0,
+   "operatingIncome": 52420836.0,
+   "netIncome": 40270844.0,
+   "assets": 1513471389.0,
+   "liabilities": 628995780.0,
+   "equity": 884475609.0,
+   "operatingCash": 66639586.0,
+   "capex": null,
+   "fcf": null
+  },
+  "2022": {
+   "revenue": 123127631.0,
+   "grossProfit": 111509401.0,
+   "operatingIncome": 83041357.0,
+   "netIncome": 47184270.0,
+   "assets": 1658431347.0,
+   "liabilities": 776394568.0,
+   "equity": 882036779.0,
+   "operatingCash": 84918517.0,
+   "capex": null,
+   "fcf": null
+  }
+ },
+ "quarterly_summary": [
+  {
+   "period": "2026-06-30",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": 1479708747.0,
+   "liabilities": 654580102.0,
+   "equity": 825128645.0,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-12-31",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": 1492392006.0,
+   "liabilities": 651512341.0,
+   "equity": 840879665.0,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-06-30",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": 1507746560.0,
+   "liabilities": 649262528.0,
+   "equity": 858484032.0,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  }
+ ],
+ "metrics": {
+  "latestYear": 2025,
+  "yearsAvailable": 4,
+  "netIncomeGrowth": -0.43028190436845337,
+  "revenueGrowth": -0.06605183562712968,
+  "roeAvg": 0.031615766276751264,
+  "fcfAvg3": null,
+  "leverage": 1.7747985450450867,
+  "netIncomeLatest": 8725238.0
+ },
+ "available": true
+}

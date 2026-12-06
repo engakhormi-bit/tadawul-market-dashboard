@@ -1,0 +1,156 @@
+{
+ "symbol": "2222",
+ "annual_summary": {
+  "2026": {
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  "2025": {
+   "revenue": 1671204000000.0,
+   "grossProfit": 838327000000.0,
+   "operatingIncome": 739247000000.0,
+   "netIncome": 348042000000.0,
+   "assets": 2551964000000.0,
+   "liabilities": 830220000000.0,
+   "equity": 1491996000000.0,
+   "operatingCash": 510798000000.0,
+   "capex": -190444000000.0,
+   "fcf": 320354000000.0
+  },
+  "2024": {
+   "revenue": 1801674000000.0,
+   "grossProfit": 889758000000.0,
+   "operatingIncome": 786459000000.0,
+   "netIncome": 393891000000.0,
+   "assets": 2423630000000.0,
+   "liabilities": 772275000000.0,
+   "equity": 1458229000000.0,
+   "operatingCash": 508888000000.0,
+   "capex": -188890000000.0,
+   "fcf": 319998000000.0
+  },
+  "2023": {
+   "revenue": 1856373000000.0,
+   "grossProfit": 959790000000.0,
+   "operatingIncome": 868287000000.0,
+   "netIncome": 452753000000.0,
+   "assets": 2477940000000.0,
+   "liabilities": 740848000000.0,
+   "equity": 1534607000000.0,
+   "operatingCash": 537814000000.0,
+   "capex": -158308000000.0,
+   "fcf": 379506000000.0
+  },
+  "2022": {
+   "revenue": 2266373000000.0,
+   "grossProfit": 1582153000000.0,
+   "operatingIncome": 1144077000000.0,
+   "netIncome": 597215000000.0,
+   "assets": 2492924000000.0,
+   "liabilities": 826777000000.0,
+   "equity": 1448916000000.0,
+   "operatingCash": 698152000000.0,
+   "capex": -141161000000.0,
+   "fcf": 556991000000.0
+  }
+ },
+ "quarterly_summary": [
+  {
+   "period": "2026-09-30",
+   "revenue": 526844000000.0,
+   "grossProfit": 246286000000.0,
+   "operatingIncome": 197342000000.0,
+   "netIncome": 137387000000.0,
+   "assets": 2769253000000.0,
+   "liabilities": 911314000000.0,
+   "equity": 1635109000000.0,
+   "operatingCash": 145228000000.0,
+   "capex": -39468000000.0,
+   "fcf": 105760000000.0
+  },
+  {
+   "period": "2026-06-30",
+   "revenue": 521797000000.0,
+   "grossProfit": 244279000000.0,
+   "operatingIncome": 216776000000.0,
+   "netIncome": 121506000000.0,
+   "assets": 2679259000000.0,
+   "liabilities": 883428000000.0,
+   "equity": 1569458000000.0,
+   "operatingCash": 95365000000.0,
+   "capex": -49389000000.0,
+   "fcf": 45976000000.0
+  },
+  {
+   "period": "2026-03-31",
+   "revenue": 467236000000.0,
+   "grossProfit": 261359000000.0,
+   "operatingIncome": 222839000000.0,
+   "netIncome": 120131000000.0,
+   "assets": 2661959000000.0,
+   "liabilities": 903648000000.0,
+   "equity": 1531722000000.0,
+   "operatingCash": 115242000000.0,
+   "capex": -45354000000.0,
+   "fcf": 69888000000.0
+  },
+  {
+   "period": "2025-12-31",
+   "revenue": 416290000000.0,
+   "grossProfit": 216379000000.0,
+   "operatingIncome": 187274000000.0,
+   "netIncome": 69470000000.0,
+   "assets": 2551964000000.0,
+   "liabilities": 830220000000.0,
+   "equity": 1491996000000.0,
+   "operatingCash": 153161000000.0,
+   "capex": -50146000000.0,
+   "fcf": 103015000000.0
+  },
+  {
+   "period": "2025-09-30",
+   "revenue": null,
+   "grossProfit": 223320000000.0,
+   "operatingIncome": 198865000000.0,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-06-30",
+   "revenue": 407142000000.0,
+   "grossProfit": null,
+   "operatingIncome": 167092000000.0,
+   "netIncome": 85632000000.0,
+   "assets": 2471450000000.0,
+   "liabilities": 795334000000.0,
+   "equity": 1483591000000.0,
+   "operatingCash": 103284000000.0,
+   "capex": -46158000000.0,
+   "fcf": 57126000000.0
+  }
+ ],
+ "metrics": {
+  "latestYear": 2025,
+  "yearsAvailable": 4,
+  "netIncomeGrowth": -0.16471698669834978,
+  "revenueGrowth": -0.09655990750271326,
+  "roeAvg": 0.30264948442849404,
+  "fcfAvg3": 339952666666.6667,
+  "leverage": 1.7104362210086355,
+  "netIncomeLatest": 348042000000.0
+ },
+ "available": true
+}

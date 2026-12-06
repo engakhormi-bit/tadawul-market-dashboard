@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
+<link rel="icon" href="data:,">
 <title>ميزان المرافق | السوق السعودي</title>
-
 <style>
+
 
 :root{
 --bg:#0b1120;
@@ -427,1715 +426,711 @@ grid-template-columns:1fr;
 
 }
 
+
+/* ===== additions ===== */
+.cards{grid-template-columns:repeat(5,1fr)}
+.badge.stale{background:#4a3a14;color:var(--gold)}
+.badge.none{background:#26364e;color:var(--muted)}
+.chip{display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:bold;direction:ltr}
+.chip.deep{background:#0f3d2f;color:#4ff0b5}
+.chip.under{background:#123a31;color:var(--green)}
+.chip.fair{background:#2b3446;color:var(--text)}
+.chip.over{background:#43242c;color:#ff9aa9}
+.chip.rich{background:#521e2a;color:var(--red)}
+.chip.none{background:transparent;color:var(--muted)}
+.sector{color:var(--muted);font-size:11px;margin-top:3px}
+.tabs button.tab{white-space:nowrap}
+.assump{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.assump label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.assump input{width:130px;min-width:0;flex:none;direction:ltr;text-align:right}
+.valCard.unused{opacity:.55}
+.valCard .vnote{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
+.valCard .vdiff{font-size:12px;margin-top:4px}
+.rangeWrap{margin:18px 0 6px;padding:0 6px}
+.rangeBar{position:relative;height:10px;border-radius:6px;background:#26364e}
+.rangeFill{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#176a57,#25c995)}
+.mark{position:absolute;top:-6px;width:2px;height:22px;background:#fff}
+.mark.base{background:var(--gold)}
+.markLabel{position:absolute;top:22px;font-size:11px;transform:translateX(50%);white-space:nowrap;color:var(--muted)}
+.rangeLegend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:34px}
+.rangeLegend i{display:inline-block;width:10px;height:10px;margin-left:5px;border-radius:2px}
+.chartBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.chartBox svg{width:100%;height:220px;display:block}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.tiny{font-size:11px;color:var(--muted)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){.cards{grid-template-columns:1fr 1fr}.cards .card:last-child{grid-column:1/-1}.value{font-size:20px}}
+
 </style>
-
 </head>
-
 <body>
 
 <header>
-
-<div class="head">
-
-<div>
-
-<h1>ميزان المرافق</h1>
-
-<div class="sub">
-لوحة متابعة وتحليل وتقييم الأسهم السعودية
-</div>
-
-</div>
-
-<button
-class="primary"
-id="refreshBtn"
-onclick="loadData(true)"
->
-↻ تحديث البيانات
-</button>
-
-</div>
-
-<div
-class="status"
-id="status"
->
-جارٍ تحميل بيانات السوق...
-</div>
-
+  <div class="head">
+    <div>
+      <h1>ميزان المرافق</h1>
+      <div class="sub">لوحة متابعة وتحليل وتقييم الأسهم السعودية</div>
+    </div>
+    <button class="primary" id="refreshBtn">↻ تحديث البيانات</button>
+  </div>
+  <div class="status" id="status">جارٍ تحميل بيانات السوق...</div>
 </header>
-
 
 <main>
 
-<div class="cards">
-
-<div class="card">
-
-<div class="label">
-مؤشر تاسي TASI
-</div>
-
-<div
-class="value"
-id="tasi"
->
-—
-</div>
-
-<div
-class="sub"
-id="tasiChange"
->
-—
-</div>
-
-</div>
-
-
-<div class="card">
-
-<div class="label">
-عدد الأسهم
-</div>
-
-<div
-class="value"
-id="count"
->
-—
-</div>
-
-<div class="sub">
-السوق الرئيسية
-</div>
-
-</div>
-
-
-<div class="card">
-
-<div class="label">
-الأسهم المرتفعة
-</div>
-
-<div
-class="value green"
-id="gainers"
->
-—
-</div>
-
-</div>
-
-
-<div class="card">
-
-<div class="label">
-الأسهم المنخفضة
-</div>
-
-<div
-class="value red"
-id="losers"
->
-—
-</div>
-
-</div>
-
-</div>
-
-
-<h2>
-قائمة الأسهم السعودية
-</h2>
-
-
-<div class="toolbar">
-
-<input
-id="search"
-placeholder="ابحث باسم الشركة أو رقم السهم..."
-oninput="render()"
->
-
-<select
-id="filter"
-onchange="render()"
->
-
-<option value="all">
-كل الأسهم
-</option>
-
-<option value="favorites">
-قائمة المتابعة ★
-</option>
-
-<option value="available">
-الأسعار المتاحة
-</option>
-
-<option value="unavailable">
-غير المتاحة
-</option>
-
-</select>
-
-
-<select
-id="sort"
-onchange="render()"
->
-
-<option value="default">
-الترتيب الافتراضي
-</option>
-
-<option value="change">
-الأعلى ارتفاعًا
-</option>
-
-<option value="down">
-الأعلى انخفاضًا
-</option>
-
-<option value="price">
-السعر الأعلى
-</option>
-
-<option value="name">
-الاسم
-</option>
-
-</select>
-
-</div>
-
-
-<div class="wrap">
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>
-الشركة
-</th>
-
-<th>
-آخر سعر
-</th>
-
-<th>
-التغير
-</th>
-
-<th>
-التغير %
-</th>
-
-<th>
-حجم التداول
-</th>
-
-<th>
-حالة البيانات
-</th>
-
-<th>
-التحليل
-</th>
-
-<th>
-متابعة
-</th>
-
-</tr>
-
-</thead>
-
-<tbody id="rows">
-
-<tr>
-<td
-colspan="8"
-class="loading"
->
-جارٍ التحميل...
-</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-
-<p class="note">
-
-المصدر: بيانات السوق المنشورة في ملف market.json بواسطة GitHub Actions.
-
-<br>
-
-القوائم المالية والقيمة العادلة تعتمد على البيانات المتوفرة لكل شركة.
-
-</p>
-
-
-<div class="footer">
-
-آخر تحديث:
-<span id="updated">
-لم يتم التحميل
-</span>
-
-<br>
-
-ميزان المرافق — منصة تحليلية تعليمية وليست توصية استثمارية.
-
-</div>
+  <div class="cards">
+    <div class="card">
+      <div class="label">مؤشر تاسي TASI</div>
+      <div class="value" id="tasi">—</div>
+      <div class="sub" id="tasiChange">—</div>
+    </div>
+    <div class="card">
+      <div class="label">عدد الأسهم</div>
+      <div class="value" id="count">—</div>
+      <div class="sub">السوق الرئيسية</div>
+    </div>
+    <div class="card">
+      <div class="label">الأسهم المرتفعة</div>
+      <div class="value green" id="gainers">—</div>
+    </div>
+    <div class="card">
+      <div class="label">الأسهم المنخفضة</div>
+      <div class="value red" id="losers">—</div>
+    </div>
+    <div class="card">
+      <div class="label">أقل من القيمة العادلة</div>
+      <div class="value gold" id="underCount">—</div>
+      <div class="sub">هامش ‎+10%‎ فأكثر وثقة متوسطة أو أعلى</div>
+    </div>
+  </div>
+
+  <h2>قائمة الأسهم السعودية</h2>
+
+  <div class="toolbar">
+    <input id="search" placeholder="ابحث باسم الشركة أو رقم السهم...">
+    <select id="filter">
+      <option value="all">كل الأسهم</option>
+      <option value="favorites">قائمة المتابعة ★</option>
+      <option value="under">أقل من القيمة العادلة</option>
+      <option value="available">الأسعار المتاحة</option>
+      <option value="unavailable">غير المتاحة / محفوظة</option>
+    </select>
+    <select id="sector" style="display:none"></select>
+    <select id="sort">
+      <option value="default">الترتيب الافتراضي</option>
+      <option value="margin">الأعلى هامش أمان</option>
+      <option value="change">الأعلى ارتفاعًا</option>
+      <option value="down">الأعلى انخفاضًا</option>
+      <option value="div">الأعلى توزيعات</option>
+      <option value="pe">الأقل مكرر ربحية</option>
+      <option value="price">السعر الأعلى</option>
+      <option value="name">الاسم</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>آخر سعر</th>
+          <th>التغير %</th>
+          <th>حجم التداول</th>
+          <th>P/E</th>
+          <th>القيمة العادلة</th>
+          <th>هامش الأمان</th>
+          <th>حالة البيانات</th>
+          <th>التحليل</th>
+          <th>متابعة</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="10" class="loading">جارٍ التحميل...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    المصدر: بيانات السوق (يومياً) والقوائم المالية (أسبوعياً) من Yahoo Finance عبر GitHub Actions.<br>
+    القيمة العادلة وسيط عدة نماذج بافتراضات قابلة للتعديل داخل نافذة كل سهم؛ الشركات المالية والتشغيلية تُقيَّم بنماذج مختلفة.
+  </p>
+
+  <div class="footer">
+    آخر تحديث للأسعار: <span id="updated">لم يتم التحميل</span><br>
+    آخر تحديث للقوائم المالية: <span id="updatedFin">—</span><br>
+    ميزان المرافق — منصة تحليلية تعليمية وليست توصية استثمارية.
+  </div>
 
 </main>
 
-
 <!-- MODAL -->
-
-<div
-class="modal"
-id="stockModal"
-onclick="closeOutside(event)"
->
-
-<div
-class="modalContent"
->
-
-<div class="modalHeader">
-
-<div>
-
-<div
-class="stockTitle"
-id="modalStockName"
->
-—
+<div class="modal" id="stockModal">
+  <div class="modalContent">
+    <div class="modalHeader">
+      <div>
+        <div class="stockTitle" id="modalStockName">—</div>
+        <div class="stockCode" id="modalStockCode">—</div>
+      </div>
+      <button class="close" id="closeBtn" aria-label="إغلاق">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
 </div>
 
-<div
-class="stockCode"
-id="modalStockCode"
->
-—
-</div>
-
-</div>
-
-<button
-class="close"
-onclick="closeModal()"
->
-×
-</button>
-
-</div>
-
-
-<div
-id="modalBody"
->
-</div>
-
-</div>
-
-</div>
-
-
+<script src="assets/valuation.js"></script>
 <script>
+"use strict";
 
-let payload={
-stocks:[],
-tasi:null
+/* ============================== STATE ============================== */
+
+let payload = { stocks: [], tasi: null };
+let arNames = {};
+let finIndex = {};
+let ctx = null;
+let valuations = {};
+let selected = null;
+let currentTab = "overview";
+let assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+const finCache = {};
+const histCache = {};
+
+const favorites = new Set(safeParse(localStorage.getItem("mizan_favorites"), []));
+
+const SECTORS_AR = {
+  "Financial Services": "الخدمات المالية", "Basic Materials": "المواد الأساسية",
+  "Energy": "الطاقة", "Utilities": "المرافق", "Industrials": "الصناعة",
+  "Consumer Cyclical": "السلع الكمالية", "Consumer Defensive": "السلع الأساسية",
+  "Healthcare": "الرعاية الصحية", "Communication Services": "الاتصالات",
+  "Real Estate": "العقارات", "Technology": "التقنية"
 };
 
-let selectedStock=null;
+const $ = id => document.getElementById(id);
 
-const favorites=new Set(
-JSON.parse(
-localStorage.getItem("mizan_favorites") || "[]"
-)
-);
+/* ============================== HELPERS ============================== */
 
-
-const fmt=x=>{
-
-if(
-x===null ||
-x===undefined ||
-x==="" ||
-!Number.isFinite(Number(x))
-){
-return "—";
+function safeParse(text, fallback) {
+  try { const v = JSON.parse(text); return Array.isArray(v) ? v : fallback; }
+  catch (e) { return fallback; }
 }
 
-return Number(x).toLocaleString(
-"en-US",
-{
-maximumFractionDigits:2
-}
-);
-
-};
-
-
-function status(message){
-
-document.getElementById(
-"status"
-).textContent=message;
-
+function isNum(x) {
+  return x !== null && x !== undefined && x !== "" && Number.isFinite(Number(x));
 }
 
-
-async function loadData(){
-
-const btn=document.getElementById(
-"refreshBtn"
-);
-
-btn.disabled=true;
-
-btn.textContent="جارٍ التحديث...";
-
-
-try{
-
-const response=await fetch(
-"./data/market.json?t="+Date.now(),
-{
-cache:"no-store"
-}
-);
-
-
-if(!response.ok){
-
-throw new Error(
-"ملف البيانات غير موجود."
-);
-
+function fmt(x, d = 2) {
+  if (!isNum(x)) return "—";
+  return Number(x).toLocaleString("en-US", { maximumFractionDigits: d });
 }
 
+/* statements are stored in riyals; show millions */
+function fmtM(x) { return isNum(x) ? fmt(Number(x) / 1e6, 0) : "—"; }
 
-payload=await response.json();
+function fmtBn(x) { return isNum(x) ? fmt(Number(x) / 1e9, 1) + " مليار" : "—"; }
 
+/* LRI/PDI isolate keeps the sign and % in the right order inside RTL text */
+function pctText(x, d = 1) { return isNum(x) ? "\u2066" + (Number(x) > 0 ? "+" : "") + fmt(x, d) + "%\u2069" : "—"; }
 
-if(!Array.isArray(payload.stocks)){
+function sign(x) { return !isNum(x) ? "" : Number(x) > 0 ? "green" : Number(x) < 0 ? "red" : ""; }
 
-throw new Error(
-"تنسيق البيانات غير صحيح."
-);
-
+function escapeHtml(v) {
+  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
 }
 
+function setStatus(m) { $("status").textContent = m; }
 
-const t=payload.tasi || {};
+function nameOf(s) { return arNames[s.symbol] || s.name || s.symbol; }
 
+function sectorOf(s) { return s.sector ? (SECTORS_AR[s.sector] || s.sector) : ""; }
 
-document.getElementById(
-"tasi"
-).textContent=
+function isStale(s) { return s.price == null || !!s.stale; }
 
-t.price!=null
-?fmt(t.price)
-:"—";
-
-
-document.getElementById(
-"tasiChange"
-).textContent=
-
-t.changePct!=null
-?fmt(t.changePct)+"%"
-:"غير متاح";
-
-
-const fresh=payload.stocks.filter(
-x=>x.price!=null && !x.stale
-);
-
-
-document.getElementById(
-"count"
-).textContent=
-payload.stocks.length;
-
-
-document.getElementById(
-"gainers"
-).textContent=
-fresh.filter(
-x=>Number(x.changePct)>0
-).length;
-
-
-document.getElementById(
-"losers"
-).textContent=
-fresh.filter(
-x=>Number(x.changePct)<0
-).length;
-
-
-document.getElementById(
-"updated"
-).textContent=
-
-payload.updated_at
-?new Date(
-payload.updated_at
-).toLocaleString("ar-SA")
-:"غير محدد";
-
-
-status(
-"تم تحميل البيانات. الأسهم المتاحة: "
-+
-fresh.length
-);
-
-
-render();
-
-
-}catch(error){
-
-status(
-"تعذر تحميل البيانات: "
-+
-error.message
-);
-
-
-document.getElementById(
-"rows"
-).innerHTML=
-
-`
-<tr>
-<td colspan="8"
-style="text-align:center;color:#ff647c">
-${error.message}
-</td>
-</tr>
-`;
-
+async function fetchJSON(path, optional) {
+  try {
+    const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(path + " (" + r.status + ")");
+    return await r.json();
+  } catch (e) {
+    if (optional) return null;
+    throw e;
+  }
 }
 
+/* ============================== LOAD ============================== */
 
-finally{
+async function loadData() {
+  const btn = $("refreshBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ التحديث...";
 
-btn.disabled=false;
+  try {
+    const [market, companies, fin] = await Promise.all([
+      fetchJSON("data/market.json", false),
+      fetchJSON("data/companies.json", true),
+      fetchJSON("data/fundamentals_index.json", true)
+    ]);
 
-btn.textContent="↻ تحديث البيانات";
+    if (!market || !Array.isArray(market.stocks)) throw new Error("تنسيق ملف الأسعار غير صحيح.");
 
+    payload = market;
+    arNames = {};
+    ((companies && companies.stocks) || []).forEach(c => { if (c.symbol && c.name) arNames[c.symbol] = c.name; });
+    finIndex = (fin && fin.stocks) || {};
+
+    ctx = Valuation.buildContext(payload.stocks, finIndex);
+    valuations = {};
+    payload.stocks.forEach(s => { valuations[s.symbol] = Valuation.compute(s, finIndex[s.symbol] || null, ctx); });
+
+    updateCards(fin);
+    buildSectorFilter();
+    render();
+
+    const fresh = payload.stocks.filter(s => !isStale(s));
+    setStatus("تم تحميل البيانات. الأسهم المحدّثة: " + fresh.length + " من " + payload.stocks.length +
+      (fin ? "" : " — ملف القوائم المالية غير متوفر بعد."));
+  } catch (error) {
+    setStatus("تعذر تحميل البيانات: " + error.message);
+    $("rows").innerHTML = '<tr><td colspan="10" style="text-align:center;color:#ff647c">' + escapeHtml(error.message) + "</td></tr>";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ تحديث البيانات";
+  }
 }
 
+function updateCards(fin) {
+  const t = payload.tasi || {};
+  $("tasi").textContent = isNum(t.price) ? fmt(t.price) : "—";
+  const tc = $("tasiChange");
+  tc.textContent = isNum(t.changePct) ? pctText(t.changePct, 2) : "غير متاح";
+  tc.className = "sub " + sign(t.changePct);
+
+  const fresh = payload.stocks.filter(s => !isStale(s));
+  $("count").textContent = payload.stocks.length;
+  $("gainers").textContent = fresh.filter(s => Number(s.changePct) > 0).length;
+  $("losers").textContent = fresh.filter(s => Number(s.changePct) < 0).length;
+  $("underCount").textContent = Object.values(valuations).filter(isUnder).length;
+
+  $("updated").textContent = payload.updated_at ? new Date(payload.updated_at).toLocaleString("ar-SA") : "غير محدد";
+  $("updatedFin").textContent = fin && fin.updated_at ? new Date(fin.updated_at).toLocaleString("ar-SA") : "—";
 }
 
-
-function render(){
-
-const query=
-document.getElementById(
-"search"
-).value
-.toLowerCase()
-.trim();
-
-
-const filter=
-document.getElementById(
-"filter"
-).value;
-
-
-const sort=
-document.getElementById(
-"sort"
-).value;
-
-
-let list=
-(payload.stocks || [])
-.filter(x=>{
-
-if(
-!(String(x.name||"")
-+
-" "
-+
-String(x.symbol||""))
-.toLowerCase()
-.includes(query)
-){
-return false;
+function buildSectorFilter() {
+  const sel = $("sector");
+  const sectors = [...new Set(payload.stocks.map(sectorOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+  if (!sectors.length) { sel.style.display = "none"; return; }
+  const keep = sel.value;
+  sel.innerHTML = '<option value="">كل القطاعات</option>' +
+    sectors.map(x => '<option value="' + escapeHtml(x) + '">' + escapeHtml(x) + "</option>").join("");
+  sel.value = sectors.includes(keep) ? keep : "";
+  sel.style.display = "";
 }
 
+/* ============================== TABLE ============================== */
 
-if(
-filter==="favorites"
-&&
-!favorites.has(x.symbol)
-){
-return false;
+function marginChip(v) {
+  if (!v || v.margin === null) return '<span class="chip none">—</span>';
+  return '<span class="chip ' + v.verdict.key + '" title="درجة الثقة: ' + escapeHtml(v.confidence) + '">' + pctText(v.margin, 0) + "</span>";
 }
 
-
-if(
-filter==="available"
-&&
-x.price==null
-){
-return false;
+/* "undervalued" = margin of safety >= 10% with at least medium confidence */
+function isUnder(v) {
+  return !!v && v.margin !== null && v.margin >= 10 && v.confidence !== "منخفضة";
 }
 
+function render() {
+  const query = $("search").value.toLowerCase().trim();
+  const filter = $("filter").value;
+  const sector = $("sector").value;
+  const sort = $("sort").value;
 
-if(
-filter==="unavailable"
-&&
-x.price!=null
-&&
-!x.stale
-){
-return false;
+  let list = (payload.stocks || []).filter(s => {
+    const hay = (nameOf(s) + " " + (s.name_en || s.name || "") + " " + s.symbol).toLowerCase();
+    if (query && !hay.includes(query)) return false;
+    if (sector && sectorOf(s) !== sector) return false;
+    if (filter === "favorites" && !favorites.has(s.symbol)) return false;
+    if (filter === "available" && s.price == null) return false;
+    if (filter === "unavailable" && !isStale(s)) return false;
+    if (filter === "under") {
+      if (!isUnder(valuations[s.symbol])) return false;
+    }
+    return true;
+  });
+
+  const key = {
+    margin: s => (valuations[s.symbol] || {}).margin,
+    change: s => isNum(s.changePct) ? Number(s.changePct) : null,
+    div: s => isNum(s.dividendYield) ? Number(s.dividendYield) : null,
+    price: s => isNum(s.price) ? Number(s.price) : null
+  };
+
+  const desc = (f) => list.sort((a, b) => {
+    const x = f(a), y = f(b);
+    if (x === null || x === undefined) return (y === null || y === undefined) ? 0 : 1;
+    if (y === null || y === undefined) return -1;
+    return y - x;
+  });
+
+  if (sort === "margin") desc(key.margin);
+  else if (sort === "change") desc(key.change);
+  else if (sort === "div") desc(key.div);
+  else if (sort === "price") desc(key.price);
+  else if (sort === "down") list.sort((a, b) => (isNum(a.changePct) ? a.changePct : Infinity) - (isNum(b.changePct) ? b.changePct : Infinity));
+  else if (sort === "pe") list.sort((a, b) => (Number(a.pe) > 0 ? Number(a.pe) : Infinity) - (Number(b.pe) > 0 ? Number(b.pe) : Infinity));
+  else if (sort === "name") list.sort((a, b) => nameOf(a).localeCompare(nameOf(b), "ar"));
+
+  $("rows").innerHTML = list.length ? list.map(s => {
+    const v = valuations[s.symbol];
+    const status = s.stale ? '<span class="badge stale">بيانات محفوظة</span>'
+      : s.price == null ? '<span class="badge none">غير متاحة</span>'
+      : '<span class="badge">محدثة</span>';
+
+    return `<tr>
+      <td><b>${escapeHtml(nameOf(s))}</b>
+        <div class="sym">${escapeHtml(s.symbol)}</div>
+        ${sectorOf(s) ? '<div class="sector">' + escapeHtml(sectorOf(s)) + "</div>" : ""}</td>
+      <td class="price">${fmt(s.price)}</td>
+      <td class="${sign(s.changePct)}" style="direction:ltr;text-align:right">${isNum(s.changePct) ? pctText(s.changePct, 2) : "—"}</td>
+      <td>${fmt(s.volume, 0)}</td>
+      <td>${Number(s.pe) > 0 ? fmt(s.pe, 1) : "—"}</td>
+      <td class="price">${v && v.base ? fmt(v.base) : "—"}</td>
+      <td>${marginChip(v)}</td>
+      <td>${status}</td>
+      <td><button class="small detailsBtn" data-act="open" data-sym="${escapeHtml(s.symbol)}">تحليل</button></td>
+      <td><button class="small star" data-act="fav" data-sym="${escapeHtml(s.symbol)}">${favorites.has(s.symbol) ? "★" : "☆"}</button></td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="10" style="text-align:center">لا توجد نتائج</td></tr>';
 }
 
+function toggleFavorite(symbol) {
+  favorites.has(symbol) ? favorites.delete(symbol) : favorites.add(symbol);
+  try { localStorage.setItem("mizan_favorites", JSON.stringify([...favorites])); } catch (e) { /* private mode */ }
+  render();
+}
 
-return true;
+/* ============================== MODAL ============================== */
 
+function openStock(symbol) {
+  selected = (payload.stocks || []).find(s => String(s.symbol) === String(symbol));
+  if (!selected) return;
+
+  assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+  currentTab = "overview";
+
+  $("modalStockName").textContent = nameOf(selected);
+  $("modalStockCode").textContent = "رمز السهم: " + selected.symbol +
+    (sectorOf(selected) ? " — " + sectorOf(selected) : "") +
+    (selected.name_en && selected.name_en !== nameOf(selected) ? " — " + selected.name_en : "");
+
+  renderStockModal();
+  $("stockModal").style.display = "block";
+  document.body.style.overflow = "hidden";
+
+  loadFin(selected.symbol).then(() => { if (selected && selected.symbol === symbol) renderTab(); });
+  loadHistory(selected.symbol).then(() => { if (selected && selected.symbol === symbol && currentTab === "overview") renderTab(); });
+}
+
+function closeModal() {
+  $("stockModal").style.display = "none";
+  document.body.style.overflow = "auto";
+  selected = null;
+}
+
+async function loadFin(symbol) {
+  if (symbol in finCache) return finCache[symbol];
+  finCache[symbol] = await fetchJSON("data/fundamentals/" + symbol + ".json", true);
+  return finCache[symbol];
+}
+
+async function loadHistory(symbol) {
+  if (symbol in histCache) return histCache[symbol];
+  histCache[symbol] = await fetchJSON("data/history/" + symbol + ".json", true);
+  return histCache[symbol];
+}
+
+function renderStockModal() {
+  const s = selected;
+  const m = (label, value, cls) =>
+    `<div class="metric"><div class="mLabel">${label}</div><div class="mValue ${cls || ""}">${value}</div></div>`;
+
+  const hi = isNum(s.fiftyTwoWeekHigh), lo = isNum(s.fiftyTwoWeekLow);
+
+  $("modalBody").innerHTML = `
+    ${s.stale ? '<p class="note" style="color:var(--gold)">⚠ هذه بيانات محفوظة من آخر تحديث ناجح وليست أسعاراً حالية.</p>' : ""}
+    <div class="metrics">
+      ${m("السعر", fmt(s.price) + " ريال")}
+      ${m("التغير", isNum(s.changePct) ? pctText(s.changePct, 2) : "—", sign(s.changePct))}
+      ${m("P/E", Number(s.pe) > 0 ? fmt(s.pe, 1) : "—")}
+      ${m("P/B", isNum(s.pb) ? fmt(s.pb, 2) : "—")}
+      ${m("EPS", fmt(s.eps))}
+      ${m("ROE", isNum(s.roe) ? fmt(Number(s.roe) * 100, 1) + "%" : "—")}
+      ${m("ROA", isNum(s.roa) ? fmt(Number(s.roa) * 100, 1) + "%" : "—")}
+      ${m("عائد التوزيعات", isNum(s.dividendYield) ? fmt(s.dividendYield, 2) + "%" : "—")}
+      ${m("القيمة السوقية", fmtBn(s.marketCap))}
+      ${m("حجم التداول", fmt(s.volume, 0))}
+      ${hi && lo ? m("أعلى / أدنى 52 أسبوع", fmt(s.fiftyTwoWeekHigh) + " / " + fmt(s.fiftyTwoWeekLow)) : ""}
+    </div>
+
+    <div class="tabs">
+      <button class="tab" data-tab="overview">نظرة عامة</button>
+      <button class="tab" data-tab="income">قائمة الدخل</button>
+      <button class="tab" data-tab="balance">الميزانية</button>
+      <button class="tab" data-tab="cashflow">التدفقات النقدية</button>
+      <button class="tab" data-tab="valuation">القيمة العادلة</button>
+    </div>
+
+    <div id="financialContent" class="section"></div>`;
+
+  renderTab();
+}
+
+function renderTab() {
+  if (!selected) return;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+
+  const box = $("financialContent");
+  if (!box) return;
+
+  if (currentTab === "overview") box.innerHTML = overviewHTML();
+  else if (currentTab === "valuation") { box.innerHTML = valuationHTML(); }
+  else box.innerHTML = statementHTML(currentTab);
+}
+
+/* ---------- overview (chart + valuation summary) ---------- */
+
+function chartSVG(h, price) {
+  if (!h || !h.c || h.c.length < 2) {
+    return '<p class="note">الرسم البياني يظهر بعد أول تحديث أسبوعي للبيانات التاريخية.</p>';
+  }
+
+  const closes = h.c.slice();
+  if (isNum(price)) closes[closes.length - 1] = Number(price);   // today's price at the end
+
+  const W = 800, H = 220, P = 12;
+  const mn = Math.min(...closes), mx = Math.max(...closes);
+  const span = (mx - mn) || 1;
+  const x = i => P + i * (W - 2 * P) / (closes.length - 1);
+  const y = v => H - P - (v - mn) / span * (H - 2 * P);
+  const pts = closes.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+  const up = closes[closes.length - 1] >= closes[0];
+  const col = up ? "#25c995" : "#ff647c";
+  const chg = (closes[closes.length - 1] / closes[0] - 1) * 100;
+
+  return `<div class="chartBox">
+    <div class="tiny" style="margin-bottom:8px">آخر سنة تقريباً — الأدنى ${fmt(mn)} / الأعلى ${fmt(mx)} —
+      <span class="${up ? "pos" : "neg"}" style="direction:ltr;display:inline-block">${pctText(chg, 1)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="الرسم البياني للسعر">
+      <polyline fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/>
+    </svg>
+    <div class="tiny" style="display:flex;justify-content:space-between;direction:ltr"><span>${escapeHtml(h.d[0])}</span><span>${escapeHtml(h.d[h.d.length - 1])}</span></div>
+  </div>`;
+}
+
+function overviewHTML() {
+  const s = selected;
+  const v = Valuation.compute(s, finIndex[s.symbol] || null, ctx, assumptions);
+  const hist = histCache[s.symbol];
+
+  const summary = v.base ? `
+    <div class="fairValue">
+      <div class="tiny">القيمة العادلة التقديرية (وسيط ${v.count} نماذج)</div>
+      <div class="fairNumber">${fmt(v.base)} ريال</div>
+      <div class="safety">هامش الأمان: <span class="${sign(v.margin)}" style="direction:ltr;display:inline-block">${pctText(v.margin, 1)}</span></div>
+      <div style="margin-top:10px">${escapeHtml(v.verdict.text)}</div>
+      <div class="tiny" style="margin-top:8px">التفاصيل والافتراضات في تبويب «القيمة العادلة».</div>
+    </div>` : `<div class="fairValue"><div>${escapeHtml(v.verdict.text)}</div></div>`;
+
+  return (hist === undefined ? '<p class="note">جارٍ تحميل الرسم البياني...</p>' : chartSVG(hist, s.price)) + summary;
+}
+
+/* ---------- statements ---------- */
+
+function yearsWithData(fin) {
+  const sum = fin.annual_summary || {};
+  return Object.keys(sum).filter(y => Object.values(sum[y] || {}).some(isNum)).sort((a, b) => b - a).slice(0, 4);
+}
+
+function statementHTML(type) {
+  const s = selected;
+  const fin = finCache[s.symbol];
+
+  if (fin === undefined) return '<div class="loading">جارٍ تحميل القوائم المالية...</div>';
+  if (fin === null || !fin.available) return '<p class="note">لا تتوفر قوائم مالية لهذه الشركة في مصدر البيانات.</p>';
+
+  const years = yearsWithData(fin);
+  if (!years.length) return '<p class="note">لا توجد سنوات مالية مكتملة متاحة بعد.</p>';
+
+  const sum = fin.annual_summary;
+  const cell = (y, k) => fmtM(sum[y][k]);
+  const row = (label, k) => `<tr><td>${label}</td>${years.map(y => "<td>" + cell(y, k) + "</td>").join("")}</tr>`;
+  const calcRow = (label, f, suffix) => `<tr><td>${label}</td>${years.map(y => {
+    const r = f(sum[y], y); return "<td>" + (r === null ? "—" : fmt(r, 1) + suffix) + "</td>";
+  }).join("")}</tr>`;
+
+  const growth = (k) => (r, y) => {
+    const prev = sum[String(Number(y) - 1)];
+    return prev && isNum(prev[k]) && prev[k] > 0 && isNum(r[k]) ? (r[k] / prev[k] - 1) * 100 : null;
+  };
+
+  const head = `<thead><tr><th>البند (مليون ريال)</th>${years.map(y => "<th>" + y + "</th>").join("")}</tr></thead>`;
+  let title = "", body = "", extra = "";
+
+  if (type === "income") {
+    title = "قائمة الدخل";
+    body = row("الإيرادات", "revenue") + row("مجمل الربح", "grossProfit") + row("الدخل التشغيلي", "operatingIncome") +
+      row("صافي الربح", "netIncome") +
+      calcRow("هامش صافي الربح", r => isNum(r.netIncome) && r.revenue > 0 ? r.netIncome / r.revenue * 100 : null, "%") +
+      calcRow("نمو صافي الربح", growth("netIncome"), "%");
+
+    const q = (fin.quarterly_summary || []).filter(r => isNum(r.revenue) || isNum(r.netIncome)).slice(0, 4);
+    if (q.length) {
+      extra = `<h2>آخر الأرباع</h2><div class="wrap"><table class="financeTable">
+        <thead><tr><th>البند (مليون ريال)</th>${q.map(r => "<th>" + escapeHtml(r.period) + "</th>").join("")}</tr></thead>
+        <tbody><tr><td>الإيرادات</td>${q.map(r => "<td>" + fmtM(r.revenue) + "</td>").join("")}</tr>
+        <tr><td>صافي الربح</td>${q.map(r => "<td>" + fmtM(r.netIncome) + "</td>").join("")}</tr></tbody></table></div>`;
+    }
+  } else if (type === "balance") {
+    title = "الميزانية العمومية";
+    body = row("إجمالي الأصول", "assets") + row("إجمالي الالتزامات", "liabilities") + row("حقوق المساهمين", "equity") +
+      calcRow("الرافعة (أصول ÷ حقوق)", r => r.assets > 0 && r.equity > 0 ? r.assets / r.equity : null, "×") +
+      calcRow("العائد على حقوق المساهمين", r => isNum(r.netIncome) && r.equity > 0 ? r.netIncome / r.equity * 100 : null, "%");
+  } else {
+    title = "التدفقات النقدية";
+    body = row("التدفق التشغيلي", "operatingCash") + row("الإنفاق الرأسمالي", "capex") + row("التدفق النقدي الحر", "fcf");
+    if (Valuation.isFinancial(s, finIndex[s.symbol])) {
+      extra = '<p class="note">تُصنَّف هذه الشركة كمؤسسة مالية: التدفق النقدي الحر لا يعبّر عن أدائها ولا يُستخدم في تقييمها.</p>';
+    }
+  }
+
+  return `<h2>${title}</h2><div class="wrap"><table class="financeTable">${head}<tbody>${body}</tbody></table></div>
+    <p class="note">الأرقام الفارغة (—) تعني أن المصدر لم يوفّر القيمة، وليست صفراً.</p>${extra}`;
+}
+
+/* ---------- fair value ---------- */
+
+function rangeBar(v, price) {
+  if (!v.base) return "";
+  const lo = Math.min(v.low, price) * 0.9;
+  const hi = Math.max(v.high, price) * 1.1;
+  const pos = x => ((x - lo) / (hi - lo) * 100).toFixed(1);   // RTL: right-anchored
+
+  return `<div class="rangeWrap">
+    <div class="rangeBar">
+      <div class="rangeFill" style="right:${pos(v.low)}%;left:${(100 - pos(v.high)).toFixed(1)}%"></div>
+      <div class="mark base" style="right:${pos(v.base)}%"><span class="markLabel" style="color:var(--gold)">${fmt(v.base)}</span></div>
+      <div class="mark" style="right:${pos(price)}%"><span class="markLabel" style="top:-22px;color:#fff">${fmt(price)}</span></div>
+    </div>
+    <div class="rangeLegend">
+      <span><i style="background:#25c995"></i>نطاق النماذج: ${fmt(v.low)} – ${fmt(v.high)}</span>
+      <span><i style="background:var(--gold)"></i>الوسيط (القيمة العادلة)</span>
+      <span><i style="background:#fff"></i>السعر الحالي</span>
+    </div>
+  </div>`;
+}
+
+function valuationHTML() {
+  const s = selected;
+  const price = Number(s.price);
+  const fin = finIndex[s.symbol] || null;
+  const v = Valuation.compute(s, fin, ctx, assumptions);
+  const inp = v.inputs;
+
+  const cards = v.models.map(m => {
+    const diff = m.value && price > 0 ? (m.value - price) / price * 100 : null;
+    return `<div class="valCard ${m.used ? "" : "unused"}">
+      <div class="valName">${escapeHtml(m.name)}</div>
+      <div class="valValue">${m.value ? fmt(m.value) + " ريال" : "—"}</div>
+      ${diff !== null ? '<div class="vdiff ' + sign(diff) + '">' + pctText(diff, 0) + " عن السعر</div>" : ""}
+      <div class="vnote">${escapeHtml(m.note)}</div>
+    </div>`;
+  }).join("");
+
+  const gOver = assumptions.growthOverride;
+
+  return `
+    <h2>القيمة العادلة التقديرية</h2>
+    <p class="note">${v.type === "financial"
+      ? "صُنّفت كمؤسسة مالية: تُقيَّم بالقيمة الدفترية والتوزيعات ومكرر الربحية (دون DCF)."
+      : "صُنّفت كشركة تشغيلية: تُقيَّم بالتدفقات النقدية والأرباح والقيمة الدفترية والتوزيعات."}</p>
+
+    <div class="assump">
+      <label>معدل الخصم / تكلفة حقوق الملكية %
+        <input type="number" step="0.5" min="5" max="20" id="aKe" value="${assumptions.costOfEquity}"></label>
+      <label>النمو النهائي %
+        <input type="number" step="0.5" min="0" max="5" id="aTg" value="${assumptions.terminalGrowth}"></label>
+      <label>النمو المتوقع % (اتركه فارغاً للحساب التلقائي)
+        <input type="number" step="0.5" min="-5" max="15" id="aG" placeholder="${fmt(inp.growth.value, 1)}" value="${gOver === null ? "" : gOver}"></label>
+      <button id="aReset" class="small">إعادة الضبط</button>
+    </div>
+    <p class="tiny">مصدر النمو: ${escapeHtml(inp.growth.source)}.</p>
+
+    <div class="valuationGrid">${cards}</div>
+
+    <div class="fairValue">
+      <div>السعر الحالي</div>
+      <div class="valValue">${fmt(price)} ريال</div>
+
+      <div style="margin-top:15px">القيمة العادلة (وسيط النماذج المعتمدة)</div>
+      <div class="fairNumber">${v.base ? fmt(v.base) + " ريال" : "—"}</div>
+      ${v.base ? `<div class="tiny">النطاق: ${fmt(v.low)} – ${fmt(v.high)} ريال — درجة الثقة: ${escapeHtml(v.confidence)} (${v.count} نماذج)</div>` : ""}
+
+      <div class="safety">هامش الأمان:
+        <span class="${sign(v.margin)}" style="direction:ltr;display:inline-block">${v.margin === null ? "—" : pctText(v.margin, 1)}</span></div>
+
+      ${rangeBar(v, price)}
+
+      <div style="margin-top:${v.base ? 10 : 15}px">${escapeHtml(v.verdict.text)}</div>
+    </div>
+
+    <p class="note">
+      ملاحظة: النتائج تعتمد على البيانات المتاحة والافتراضات أعلاه، والنماذج التي تخرج عن ‎⅓–2.5×‎ السعر تُعرض باهتة ولا تدخل في الوسيط.
+      الجدول الرئيسي يستخدم الافتراضات الأصلية (خصم 10% ونمو نهائي 2.5%).
+      القيمة العادلة ليست سعراً مضموناً ولا توصية شراء أو بيع.
+    </p>`;
+}
+
+function readAssumptions() {
+  const f = id => { const el = $(id); return el && el.value !== "" ? Number(el.value) : null; };
+  const ke = f("aKe"), tg = f("aTg"), g = f("aG");
+  if (ke !== null && ke > 0) assumptions.costOfEquity = ke;
+  if (tg !== null && tg >= 0) assumptions.terminalGrowth = tg;
+  assumptions.growthOverride = g;
+}
+
+/* ============================== EVENTS ============================== */
+
+$("refreshBtn").addEventListener("click", loadData);
+["search", "filter", "sector", "sort"].forEach(id => $(id).addEventListener(id === "search" ? "input" : "change", render));
+$("closeBtn").addEventListener("click", closeModal);
+
+$("stockModal").addEventListener("click", e => {
+  if (e.target.id === "stockModal") closeModal();
 });
 
-
-if(sort==="change"){
-
-list.sort(
-(a,b)=>
-(b.changePct??-Infinity)
--
-(a.changePct??-Infinity)
-);
-
-}
-
-
-if(sort==="down"){
-
-list.sort(
-(a,b)=>
-(a.changePct??Infinity)
--
-(b.changePct??Infinity)
-);
-
-}
-
-
-if(sort==="price"){
-
-list.sort(
-(a,b)=>
-(b.price??-Infinity)
--
-(a.price??-Infinity)
-);
-
-}
-
-
-if(sort==="name"){
-
-list.sort(
-(a,b)=>
-String(a.name||"")
-.localeCompare(
-String(b.name||""),
-"ar"
-)
-);
-
-}
-
-
-document.getElementById(
-"rows"
-).innerHTML=
-
-list.length
-
-?
-
-list.map(x=>{
-
-const c=Number(x.changePct);
-
-const cls=
-c>0
-?"green"
-:
-c<0
-?"red"
-:"";
-
-
-return `
-
-<tr>
-
-<td>
-
-<b>
-${escapeHtml(x.name || "—")}
-</b>
-
-<div class="sym">
-${escapeHtml(x.symbol || "")}
-</div>
-
-</td>
-
-
-<td class="price">
-${fmt(x.price)}
-</td>
-
-
-<td class="${cls}">
-${x.change==null
-?"—"
-:fmt(x.change)}
-</td>
-
-
-<td class="${cls}">
-${x.changePct==null
-?"—"
-:fmt(x.changePct)+"%"}
-</td>
-
-
-<td>
-${fmt(x.volume)}
-</td>
-
-
-<td>
-
-${
-x.stale
-?"بيانات محفوظة"
-:
-x.price==null
-?"غير متاحة"
-:"محدثة"
-}
-
-</td>
-
-
-<td>
-
-<button
-class="small detailsBtn"
-onclick="openStock('${x.symbol}')"
->
-تحليل
-</button>
-
-</td>
-
-
-<td>
-
-<button
-class="small star"
-onclick="toggleFavorite('${x.symbol}')"
->
-${
-favorites.has(x.symbol)
-?"★"
-:"☆"
-}
-</button>
-
-</td>
-
-</tr>
-
-`;
-
-}).join("")
-
-:
-
-`
-<tr>
-<td colspan="8">
-لا توجد نتائج
-</td>
-</tr>
-`;
-
-}
-
-
-function escapeHtml(value){
-
-return String(value)
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
-
-}
-
-
-function toggleFavorite(symbol){
-
-favorites.has(symbol)
-?
-favorites.delete(symbol)
-:
-favorites.add(symbol);
-
-
-localStorage.setItem(
-"mizan_favorites",
-JSON.stringify(
-[...favorites]
-)
-);
-
-
-render();
-
-}
-
-
-/* ==============================
-   STOCK DETAILS
-================================ */
-
-function openStock(symbol){
-
-selectedStock=
-(payload.stocks || [])
-.find(
-x=>String(x.symbol)===String(symbol)
-);
-
-
-if(!selectedStock){
-
-return;
-}
-
-
-document.getElementById(
-"modalStockName"
-).textContent=
-selectedStock.name || "—";
-
-
-document.getElementById(
-"modalStockCode"
-).textContent=
-"رمز السهم: "
-+
-selectedStock.symbol;
-
-
-renderStockModal();
-
-
-document.getElementById(
-"stockModal"
-).style.display="block";
-
-
-document.body.style.overflow="hidden";
-
-}
-
-
-function closeModal(){
-
-document.getElementById(
-"stockModal"
-).style.display="none";
-
-
-document.body.style.overflow="auto";
-
-}
-
-
-function closeOutside(event){
-
-if(
-event.target.id==="stockModal"
-){
-
-closeModal();
-
-}
-
-}
-
-
-function renderStockModal(){
-
-const s=selectedStock;
-
-
-const price=
-Number(s.price);
-
-
-const eps=
-Number(s.eps);
-
-
-const pe=
-Number(s.pe);
-
-
-const pb=
-Number(s.pb);
-
-
-const roe=
-Number(s.roe);
-
-
-const roa=
-Number(s.roa);
-
-
-const dividend=
-Number(s.dividendYield);
-
-
-const marketCap=
-Number(s.marketCap);
-
-
-document.getElementById(
-"modalBody"
-).innerHTML=
-
-`
-
-<div class="metrics">
-
-
-<div class="metric">
-
-<div class="mLabel">
-السعر
-</div>
-
-<div class="mValue">
-${fmt(s.price)} ريال
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-P/E
-</div>
-
-<div class="mValue">
-${fmt(pe)}
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-P/B
-</div>
-
-<div class="mValue">
-${fmt(pb)}
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-EPS
-</div>
-
-<div class="mValue">
-${fmt(eps)}
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-ROE
-</div>
-
-<div class="mValue">
-${fmt(roe)}%
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-ROA
-</div>
-
-<div class="mValue">
-${fmt(roa)}%
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-التوزيعات
-</div>
-
-<div class="mValue">
-${fmt(dividend)}%
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-القيمة السوقية
-</div>
-
-<div class="mValue">
-${fmt(marketCap)}
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-التغير
-</div>
-
-<div class="mValue ${
-Number(s.changePct)>0
-?"green"
-:
-Number(s.changePct)<0
-?"red"
-:""
-}">
-${fmt(s.changePct)}%
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="mLabel">
-حجم التداول
-</div>
-
-<div class="mValue">
-${fmt(s.volume)}
-</div>
-
-</div>
-
-
-</div>
-
-
-<div class="tabs">
-
-<button
-class="tab active"
-onclick="showFinancial('income')"
->
-قائمة الدخل
-</button>
-
-
-<button
-class="tab"
-onclick="showFinancial('balance')"
->
-الميزانية
-</button>
-
-
-<button
-class="tab"
-onclick="showFinancial('cashflow')"
->
-التدفقات النقدية
-</button>
-
-
-<button
-class="tab"
-onclick="showFinancial('valuation')"
->
-القيمة العادلة
-</button>
-
-</div>
-
-
-<div
-id="financialContent"
-class="section"
->
-
-</div>
-
-`;
-
-showFinancial("income");
-
-}
-
-
-function showFinancial(type){
-
-const box=
-document.getElementById(
-"financialContent"
-);
-
-
-const s=selectedStock;
-
-
-if(type==="income"){
-
-box.innerHTML=
-
-`
-
-<h2>
-قائمة الدخل
-</h2>
-
-<div class="wrap">
-
-<table class="financeTable">
-
-<thead>
-
-<tr>
-
-<th>البند</th>
-<th>2026</th>
-<th>2025</th>
-<th>2024</th>
-<th>2023</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>الإيرادات</td>
-<td>${fmt(s.revenue2026)}</td>
-<td>${fmt(s.revenue2025)}</td>
-<td>${fmt(s.revenue2024)}</td>
-<td>${fmt(s.revenue2023)}</td>
-</tr>
-
-<tr>
-<td>صافي الربح</td>
-<td>${fmt(s.netIncome2026)}</td>
-<td>${fmt(s.netIncome2025)}</td>
-<td>${fmt(s.netIncome2024)}</td>
-<td>${fmt(s.netIncome2023)}</td>
-</tr>
-
-<tr>
-<td>EPS</td>
-<td>${fmt(s.eps2026)}</td>
-<td>${fmt(s.eps2025)}</td>
-<td>${fmt(s.eps2024)}</td>
-<td>${fmt(s.eps2023)}</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-<p class="note">
-الأرقام الفارغة تعني أن البيانات لم يتم توفيرها بعد من مصدر البيانات.
-</p>
-
-`;
-
-}
-
-
-if(type==="balance"){
-
-box.innerHTML=
-
-`
-
-<h2>
-الميزانية العمومية
-</h2>
-
-<div class="wrap">
-
-<table class="financeTable">
-
-<thead>
-
-<tr>
-
-<th>البند</th>
-<th>2026</th>
-<th>2025</th>
-<th>2024</th>
-<th>2023</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>إجمالي الأصول</td>
-<td>${fmt(s.assets2026)}</td>
-<td>${fmt(s.assets2025)}</td>
-<td>${fmt(s.assets2024)}</td>
-<td>${fmt(s.assets2023)}</td>
-</tr>
-
-<tr>
-<td>إجمالي الالتزامات</td>
-<td>${fmt(s.liabilities2026)}</td>
-<td>${fmt(s.liabilities2025)}</td>
-<td>${fmt(s.liabilities2024)}</td>
-<td>${fmt(s.liabilities2023)}</td>
-</tr>
-
-<tr>
-<td>حقوق المساهمين</td>
-<td>${fmt(s.equity2026)}</td>
-<td>${fmt(s.equity2025)}</td>
-<td>${fmt(s.equity2024)}</td>
-<td>${fmt(s.equity2023)}</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-`;
-
-}
-
-
-if(type==="cashflow"){
-
-box.innerHTML=
-
-`
-
-<h2>
-التدفقات النقدية
-</h2>
-
-<div class="wrap">
-
-<table class="financeTable">
-
-<thead>
-
-<tr>
-
-<th>البند</th>
-<th>2026</th>
-<th>2025</th>
-<th>2024</th>
-<th>2023</th>
-
-</tr>
-
-</thead>
-
-<tbody>
-
-<tr>
-<td>التدفق التشغيلي</td>
-<td>${fmt(s.operatingCash2026)}</td>
-<td>${fmt(s.operatingCash2025)}</td>
-<td>${fmt(s.operatingCash2024)}</td>
-<td>${fmt(s.operatingCash2023)}</td>
-</tr>
-
-<tr>
-<td>الإنفاق الرأسمالي</td>
-<td>${fmt(s.capex2026)}</td>
-<td>${fmt(s.capex2025)}</td>
-<td>${fmt(s.capex2024)}</td>
-<td>${fmt(s.capex2023)}</td>
-</tr>
-
-<tr>
-<td>التدفق النقدي الحر</td>
-<td>${fmt(s.fcf2026)}</td>
-<td>${fmt(s.fcf2025)}</td>
-<td>${fmt(s.fcf2024)}</td>
-<td>${fmt(s.fcf2023)}</td>
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
-
-`;
-
-}
-
-
-if(type==="valuation"){
-
-renderValuation();
-
-}
-
-}
-
-
-/* ==============================
-   VALUATION
-================================ */
-
-function renderValuation(){
-
-const s=selectedStock;
-
-
-const price=
-Number(s.price);
-
-
-const eps=
-Number(s.eps);
-
-
-const growth=
-Number(
-s.growth ||
-s.earningsGrowth ||
-5
-);
-
-
-const fcf=
-Number(s.fcf);
-
-
-const shares=
-Number(s.shares);
-
-
-const discount=
-Number(
-s.discount ||
-10
-);
-
-
-const terminal=
-Number(
-s.terminalGrowth ||
-2
-);
-
-
-/* GRAHAM */
-
-let graham=null;
-
-
-if(eps>0){
-
-graham=
-eps *
-(
-8.5 +
-2*growth
-);
-
-}
-
-
-/* P/E */
-
-let peValue=null;
-
-
-if(
-eps>0 &&
-Number(s.fairPE)>0
-){
-
-peValue=
-eps *
-Number(s.fairPE);
-
-}
-
-
-/* P/B */
-
-let pbValue=null;
-
-
-const bookValue=
-Number(s.bookValuePerShare);
-
-
-if(
-bookValue>0 &&
-Number(s.fairPB)>0
-){
-
-pbValue=
-bookValue *
-Number(s.fairPB);
-
-}
-
-
-/* DCF */
-
-let dcf=null;
-
-
-if(
-fcf>0 &&
-shares>0 &&
-discount>terminal
-){
-
-let pv=0;
-
-
-for(
-let year=1;
-year<=5;
-year++
-){
-
-const futureFCF=
-fcf *
-Math.pow(
-1+growth/100,
-year
-);
-
-
-pv+=
-futureFCF /
-Math.pow(
-1+discount/100,
-year
-);
-
-}
-
-
-const terminalFCF=
-fcf *
-Math.pow(
-1+growth/100,
-5
-) *
-(1+terminal/100);
-
-
-const terminalValue=
-terminalFCF /
-(
-(discount-terminal)/100
-);
-
-
-pv+=
-terminalValue /
-Math.pow(
-1+discount/100,
-5
-);
-
-
-dcf=
-pv/shares;
-
-}
-
-
-/* AVERAGE */
-
-const values=
-[
-graham,
-dcf,
-peValue,
-pbValue
-]
-.filter(
-x=>
-Number.isFinite(x) &&
-x>0
-);
-
-
-const average=
-values.length
-?
-values.reduce(
-(a,b)=>a+b,
-0
-)/values.length
-:null;
-
-
-let margin=null;
-
-
-if(
-average &&
-price>0
-){
-
-margin=
-(
-average-price
-)/
-price*100;
-
-}
-
-
-document.getElementById(
-"financialContent"
-).innerHTML=
-
-`
-
-<h2>
-القيمة العادلة التقديرية
-</h2>
-
-
-<div class="valuationGrid">
-
-
-<div class="valCard">
-
-<div class="valName">
-Graham
-</div>
-
-<div class="valValue">
-${fmt(graham)}
-${graham?" ريال":""}
-</div>
-
-</div>
-
-
-<div class="valCard">
-
-<div class="valName">
-DCF
-</div>
-
-<div class="valValue">
-${fmt(dcf)}
-${dcf?" ريال":""}
-</div>
-
-</div>
-
-
-<div class="valCard">
-
-<div class="valName">
-P/E
-</div>
-
-<div class="valValue">
-${fmt(peValue)}
-${peValue?" ريال":""}
-</div>
-
-</div>
-
-
-<div class="valCard">
-
-<div class="valName">
-P/B
-</div>
-
-<div class="valValue">
-${fmt(pbValue)}
-${pbValue?" ريال":""}
-</div>
-
-</div>
-
-
-</div>
-
-
-<div class="fairValue">
-
-<div>
-السعر الحالي
-</div>
-
-<div class="valValue">
-${fmt(price)} ريال
-</div>
-
-
-<div style="margin-top:15px">
-متوسط القيمة العادلة
-</div>
-
-<div class="fairNumber">
-${fmt(average)}
-${average?" ريال":""}
-</div>
-
-
-<div class="safety">
-
-هامش الأمان:
-
-<span
-class="${
-margin>0
-?"green"
-:
-margin<0
-?"red"
-:""
-}"
->
-
-${margin==null
-?"—"
-:fmt(margin)+"%"}
-
-</span>
-
-</div>
-
-
-<div style="margin-top:15px">
-
-${
-average==null
-
-?
-
-"لا توجد بيانات كافية لحساب القيمة العادلة."
-
-:
-
-margin>15
-
-?
-
-"التقييم الحالي أقل من القيمة العادلة وفق النماذج المتاحة."
-
-:
-
-margin<-15
-
-?
-
-"السعر الحالي أعلى من القيمة العادلة وفق النماذج المتاحة."
-
-:
-
-"السعر قريب من نطاق القيمة العادلة."
-
-}
-
-</div>
-
-</div>
-
-
-<p class="note">
-
-ملاحظة: النتائج تعتمد على البيانات المتاحة والافتراضات المستخدمة.
-
-القيمة العادلة ليست سعرًا مضمونًا ولا توصية شراء أو بيع.
-
-</p>
-
-`;
-
-}
-
+document.addEventListener("keydown", e => { if (e.key === "Escape" && selected) closeModal(); });
+
+$("rows").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  if (btn.dataset.act === "open") openStock(btn.dataset.sym);
+  else toggleFavorite(btn.dataset.sym);
+});
+
+$("modalBody").addEventListener("click", e => {
+  const tab = e.target.closest("button[data-tab]");
+  if (tab) { currentTab = tab.dataset.tab; renderTab(); return; }
+  if (e.target.id === "aReset") {
+    assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+    renderTab();
+  }
+});
+
+$("modalBody").addEventListener("change", e => {
+  if (!["aKe", "aTg", "aG"].includes(e.target.id)) return;
+  readAssumptions();
+  renderTab();
+});
 
 loadData();
-
 </script>
 
 </body>

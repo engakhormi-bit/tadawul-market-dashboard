@@ -1,8 +1,17 @@
+"""Daily market snapshot for Tadawul main market (Yahoo Finance).
+
+Writes data/market.json. Symbols that fail to download keep their previous
+record flagged with "stale": true instead of disappearing from the dashboard.
+"""
+
 import json
 import os
 from datetime import datetime, timezone
 
 import yfinance as yf
+
+MARKET_FILE = "data/market.json"
+COMPANIES_FILE = "data/companies.json"
 
 
 # جميع أسهم السوق الرئيسية
@@ -55,6 +64,8 @@ SYMBOLS = [
     "2060.SR",
     "2070.SR",
     "2080.SR",
+    "2082.SR",
+    "2083.SR",
     "2090.SR",
     "2100.SR",
     "2110.SR",
@@ -69,6 +80,7 @@ SYMBOLS = [
     "2200.SR",
     "2210.SR",
     "2220.SR",
+    "2223.SR",
     "2222.SR",
     "2230.SR",
     "2240.SR",
@@ -300,7 +312,7 @@ def clean_number(value):
 
         value = float(value)
 
-        if value != value:
+        if value != value or value in (float("inf"), float("-inf")):
             return None
 
         return value
@@ -309,14 +321,56 @@ def clean_number(value):
         return None
 
 
-def get_stock(symbol):
+def load_json(path, default):
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return default
+
+
+def load_arabic_names():
+    data = load_json(COMPANIES_FILE, {})
+    return {
+        str(item.get("symbol")): item.get("name")
+        for item in data.get("stocks", [])
+        if item.get("symbol") and item.get("name")
+    }
+
+
+def change_from_history(history):
+    """Return (price, previous, change, change_pct) from a daily history."""
+    history = history.dropna(subset=["Close"])
+
+    if history.empty:
+        return None
+
+    price = clean_number(history.iloc[-1]["Close"])
+
+    if price is None:
+        return None
+
+    previous = None
+    if len(history) >= 2:
+        previous = clean_number(history.iloc[-2]["Close"])
+
+    change = None
+    change_pct = None
+
+    if previous:
+        change = price - previous
+        change_pct = change / previous * 100
+
+    return price, previous, change, change_pct
+
+
+def get_stock(symbol, arabic_names):
 
     try:
-
         ticker = yf.Ticker(symbol)
 
         history = ticker.history(
-            period="5d",
+            period="1mo",
             interval="1d",
             auto_adjust=False
         )
@@ -324,269 +378,137 @@ def get_stock(symbol):
         if history.empty:
             return None
 
-        history = history.dropna(
-            subset=["Close"]
-        )
+        result = change_from_history(history)
 
-        if history.empty:
+        if result is None:
             return None
 
-        latest = history.iloc[-1]
+        price, previous, change, change_pct = result
+        latest = history.dropna(subset=["Close"]).iloc[-1]
 
-        price = clean_number(
-            latest["Close"]
-        )
-
-        if price is None:
-            return None
-
-        previous = None
-
-        if len(history) >= 2:
-            previous = clean_number(
-                history.iloc[-2]["Close"]
-            )
-
-        change = None
-        change_pct = None
-
-        if previous and previous != 0:
-
-            change = price - previous
-
-            change_pct = (
-                change /
-                previous *
-                100
-            )
-
-        code = symbol.replace(
-            ".SR",
-            ""
-        )
+        code = symbol.replace(".SR", "")
 
         info = {}
-
         try:
-            info = ticker.info
+            info = ticker.info or {}
         except Exception:
             pass
 
-        name = (
+        name_en = (
             info.get("longName")
             or info.get("shortName")
             or code
         )
 
-        volume = clean_number(
-            latest.get("Volume")
-        )
-
         return {
-
             "symbol": code,
-
             "yahoo_symbol": symbol,
-
-            "name": name,
-
+            "name": arabic_names.get(code) or name_en,
+            "name_en": name_en,
+            "sector": info.get("sector"),
+            "industry": info.get("industry"),
             "price": price,
-
             "previous": previous,
-
             "change": change,
-
             "changePct": change_pct,
-
-            "volume": volume,
-
-            "marketCap":
-                clean_number(
-                    info.get("marketCap")
-                ),
-
-            "eps":
-                clean_number(
-                    info.get("trailingEps")
-                ),
-
-            "pe":
-                clean_number(
-                    info.get("trailingPE")
-                ),
-
-            "pb":
-                clean_number(
-                    info.get("priceToBook")
-                ),
-
-            "roe":
-                clean_number(
-                    info.get("returnOnEquity")
-                ),
-
-            "roa":
-                clean_number(
-                    info.get("returnOnAssets")
-                ),
-
-            "dividendYield":
-                clean_number(
-                    info.get("dividendYield")
-                ),
-
+            "volume": clean_number(latest.get("Volume")),
+            "marketCap": clean_number(info.get("marketCap")),
+            "sharesOutstanding": clean_number(info.get("sharesOutstanding")),
+            "eps": clean_number(info.get("trailingEps")),
+            "pe": clean_number(info.get("trailingPE")),
+            "pb": clean_number(info.get("priceToBook")),
+            "bookValue": clean_number(info.get("bookValue")),
+            # Yahoo returns ROE/ROA as decimals (0.13 = 13%).
+            "roe": clean_number(info.get("returnOnEquity")),
+            "roa": clean_number(info.get("returnOnAssets")),
+            # dividendYield is already a percentage (5.07 = 5.07%).
+            "dividendYield": clean_number(info.get("dividendYield")),
+            "payoutRatio": clean_number(info.get("payoutRatio")),
+            "fiftyTwoWeekHigh": clean_number(info.get("fiftyTwoWeekHigh")),
+            "fiftyTwoWeekLow": clean_number(info.get("fiftyTwoWeekLow")),
             "stale": False
         }
 
     except Exception as e:
+        print(f"Error {symbol}: {e}")
+        return None
 
-        print(
-            f"Error {symbol}: {e}"
-        )
 
+def get_tasi():
+    try:
+        history = yf.Ticker("^TASI.SR").history(period="1mo", interval="1d")
+        result = change_from_history(history)
+
+        if result is None:
+            return None
+
+        price, previous, change, change_pct = result
+
+        return {
+            "symbol": "^TASI.SR",
+            "name": "TASI",
+            "price": price,
+            "previous": previous,
+            "change": change,
+            "changePct": change_pct
+        }
+
+    except Exception as e:
+        print(f"TASI error: {e}")
         return None
 
 
 def main():
 
-    stocks = []
+    arabic_names = load_arabic_names()
 
-    print(
-        f"Processing {len(SYMBOLS)} symbols..."
-    )
-
-    for symbol in SYMBOLS:
-
-        print(
-            f"Downloading {symbol}"
-        )
-
-        stock = get_stock(symbol)
-
-        if stock:
-
-            stocks.append(stock)
-
-    stocks.sort(
-        key=lambda x: x["symbol"]
-    )
-
-    tasi = None
-
-    try:
-
-        ticker = yf.Ticker(
-            "^TASI.SR"
-        )
-
-        history = ticker.history(
-            period="5d",
-            interval="1d"
-        )
-
-        history = history.dropna(
-            subset=["Close"]
-        )
-
-        if not history.empty:
-
-            latest = history.iloc[-1]
-
-            price = clean_number(
-                latest["Close"]
-            )
-
-            previous = None
-
-            if len(history) >= 2:
-
-                previous = clean_number(
-                    history.iloc[-2]["Close"]
-                )
-
-            change = None
-            change_pct = None
-
-            if previous:
-
-                change = price - previous
-
-                change_pct = (
-                    change /
-                    previous *
-                    100
-                )
-
-            tasi = {
-
-                "symbol": "^TASI.SR",
-
-                "name": "TASI",
-
-                "price": price,
-
-                "previous": previous,
-
-                "change": change,
-
-                "changePct": change_pct
-
-            }
-
-    except Exception as e:
-
-        print(
-            f"TASI error: {e}"
-        )
-
-
-    data = {
-
-        "updated_at":
-            datetime.now(
-                timezone.utc
-            ).isoformat(),
-
-        "source":
-            "Yahoo Finance",
-
-        "market":
-            "Saudi Main Market",
-
-        "tasi":
-            tasi,
-
-        "stocks":
-            stocks
-
+    old = load_json(MARKET_FILE, {})
+    old_stocks = {
+        str(s.get("symbol")): s for s in old.get("stocks", [])
     }
 
+    stocks = []
+    kept_stale = 0
 
-    os.makedirs(
-        "data",
-        exist_ok=True
-    )
+    print(f"Processing {len(SYMBOLS)} symbols...")
 
+    for symbol in SYMBOLS:
+        code = symbol.replace(".SR", "")
 
-    with open(
-        "data/market.json",
-        "w",
-        encoding="utf-8"
-    ) as f:
+        print(f"Downloading {symbol}")
 
-        json.dump(
-            data,
-            f,
-            ensure_ascii=False,
-            indent=2
-        )
+        stock = get_stock(symbol, arabic_names)
 
+        if stock is None and code in old_stocks:
+            # Keep last known data, clearly flagged.
+            stock = dict(old_stocks[code])
+            stock["stale"] = True
+            kept_stale += 1
 
-    print(
-        f"Saved {len(stocks)} stocks"
-    )
+        if stock:
+            if arabic_names.get(code):
+                stock["name"] = arabic_names[code]
+            stocks.append(stock)
+
+    stocks.sort(key=lambda x: x["symbol"])
+
+    tasi = get_tasi() or old.get("tasi")
+
+    data = {
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "source": "Yahoo Finance",
+        "market": "Saudi Main Market",
+        "tasi": tasi,
+        "stocks": stocks
+    }
+
+    os.makedirs("data", exist_ok=True)
+
+    with open(MARKET_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+    print(f"Saved {len(stocks)} stocks ({kept_stale} kept as stale)")
 
 
 if __name__ == "__main__":
-
     main()

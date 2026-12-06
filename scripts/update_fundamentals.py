@@ -1,19 +1,70 @@
+"""Weekly fundamentals + price history update (Yahoo Finance).
+
+Outputs (all small, lazy-loaded by the dashboard):
+  data/fundamentals/<symbol>.json  annual + quarterly summaries for one stock
+  data/fundamentals_index.json     compact per-stock metrics used for valuation
+  data/history/<symbol>.json       ~1 year of daily closes
+
+Missing values are null, never zero.
+"""
 
 import json
+import math
 import os
 import time
-import math
 from datetime import datetime, timezone
 
-import yfinance as yf
-import pandas as pd
-
 MARKET_FILE = "data/market.json"
-OUTPUT_FILE = "data/fundamentals.json"
+FUND_DIR = "data/fundamentals"
+INDEX_FILE = "data/fundamentals_index.json"
+HISTORY_DIR = "data/history"
+
+YEARS_BACK = 5
+
+MAPPINGS = {
+    "revenue": ["Total Revenue", "Operating Revenue"],
+    "grossProfit": ["Gross Profit"],
+    "operatingIncome": ["Operating Income", "Total Operating Income As Reported"],
+    "netIncome": [
+        "Net Income",
+        "Net Income Common Stockholders",
+        "Net Income From Continuing Operations",
+    ],
+    "assets": ["Total Assets"],
+    "liabilities": [
+        "Total Liabilities Net Minority Interest",
+        "Total Liabilities",
+    ],
+    "equity": [
+        "Stockholders Equity",
+        "Total Equity Gross Minority Interest",
+        "Common Stock Equity",
+    ],
+    "operatingCash": [
+        "Operating Cash Flow",
+        "Cash Flow From Continuing Operating Activities",
+    ],
+    "capex": ["Capital Expenditure", "Capital Expenditures"],
+}
+
+SOURCE_OF = {
+    "revenue": "income_statement",
+    "grossProfit": "income_statement",
+    "operatingIncome": "income_statement",
+    "netIncome": "income_statement",
+    "assets": "balance_sheet",
+    "liabilities": "balance_sheet",
+    "equity": "balance_sheet",
+    "operatingCash": "cash_flow",
+    "capex": "cash_flow",
+}
+
+
+# ---------------------------------------------------------------- helpers
 
 def clean(value):
     try:
-        if value is None or pd.isna(value):
+        if value is None:
             return None
         number = float(value)
         return number if math.isfinite(number) else None
@@ -28,19 +79,14 @@ def load_symbols():
     symbols = set()
 
     for stock in market.get("stocks", []):
-        code = (
-            stock.get("symbol")
-            or stock.get("code")
-            or stock.get("ticker")
-        )
+        code = stock.get("symbol") or stock.get("code") or stock.get("ticker")
 
         if code:
             code = str(code).strip().upper()
             if code.endswith(".SR"):
                 code = code[:-3]
-
             if code.isdigit():
-                symbols.add(code + ".SR")
+                symbols.add(code)
 
     return sorted(symbols)
 
@@ -56,219 +102,239 @@ def dataframe_to_records(df):
 
         for index, value in df[column].items():
             number = clean(value)
-
             if number is not None:
                 values[str(index)] = number
 
         if values:
-            records.append({
-                "period": str(column)[:10],
-                "values": values
-            })
+            records.append({"period": str(column)[:10], "values": values})
 
     return records
 
 
-def get_statement(ticker, statement_type, quarterly=False):
-    try:
-        if statement_type == "income":
-            df = (
-                ticker.quarterly_income_stmt
-                if quarterly else ticker.income_stmt
-            )
-
-        elif statement_type == "balance":
-            df = (
-                ticker.quarterly_balance_sheet
-                if quarterly else ticker.balance_sheet
-            )
-
-        elif statement_type == "cashflow":
-            df = (
-                ticker.quarterly_cashflow
-                if quarterly else ticker.cashflow
-            )
-
-        else:
-            return []
-
-        return dataframe_to_records(df)
-
-    except Exception as error:
-        print(f"{statement_type} error: {error}")
-        return []
-
-
-def find_value(records, year, aliases):
+def find_value(records, period_prefix, aliases):
     for record in records:
-        if not record["period"].startswith(str(year)):
+        if not record["period"].startswith(period_prefix):
             continue
-
-        values = record["values"]
-
         for alias in aliases:
-            if alias in values:
-                return values[alias]
-
+            if alias in record["values"]:
+                return record["values"][alias]
     return None
 
 
-def build_annual_summary(annual):
-    summary = {}
+def summarize_period(statements, period_prefix):
+    """One period (a year like '2025' or a date like '2025-09-30')."""
+    row = {}
 
-    mappings = {
-        "revenue": ["Total Revenue", "Operating Revenue"],
-        "netIncome": [
-            "Net Income",
-            "Net Income Common Stockholders",
-            "Net Income From Continuing Operations"
-        ],
-        "assets": ["Total Assets"],
-        "liabilities": [
-            "Total Liabilities Net Minority Interest",
-            "Total Liabilities"
-        ],
-        "equity": [
-            "Stockholders Equity",
-            "Total Equity Gross Minority Interest",
-            "Common Stock Equity"
-        ],
-        "operatingCash": [
-            "Operating Cash Flow",
-            "Cash Flow From Continuing Operating Activities"
-        ],
-        "capex": [
-            "Capital Expenditure",
-            "Capital Expenditures"
-        ]
+    for key, aliases in MAPPINGS.items():
+        row[key] = find_value(statements[SOURCE_OF[key]], period_prefix, aliases)
+
+    ocf, capex = row["operatingCash"], row["capex"]
+
+    # Yahoo reports capital expenditure as a negative number.
+    row["fcf"] = ocf + capex if ocf is not None and capex is not None else None
+
+    return row
+
+
+def build_annual_summary(annual):
+    this_year = datetime.now().year
+    return {
+        str(year): summarize_period(annual, str(year))
+        for year in range(this_year, this_year - YEARS_BACK, -1)
     }
 
-    income = annual["income_statement"]
-    balance = annual["balance_sheet"]
-    cashflow = annual["cash_flow"]
 
-    for year in range(datetime.now().year, datetime.now().year - 5, -1):
-        summary[str(year)] = {
-            "revenue": find_value(income, year, mappings["revenue"]),
-            "netIncome": find_value(income, year, mappings["netIncome"]),
-            "assets": find_value(balance, year, mappings["assets"]),
-            "liabilities": find_value(balance, year, mappings["liabilities"]),
-            "equity": find_value(balance, year, mappings["equity"]),
-            "operatingCash": find_value(cashflow, year, mappings["operatingCash"]),
-            "capex": find_value(cashflow, year, mappings["capex"])
+def build_quarterly_summary(quarterly, limit=6):
+    periods = sorted(
+        {r["period"] for recs in quarterly.values() for r in recs},
+        reverse=True,
+    )[:limit]
+
+    return [{"period": p, **summarize_period(quarterly, p)} for p in periods]
+
+
+# ------------------------------------------------------- derived metrics
+
+def _series(summary, key):
+    """[(year, value)] ascending, non-null only."""
+    return sorted(
+        (int(y), row[key])
+        for y, row in summary.items()
+        if row.get(key) is not None
+    )
+
+
+def cagr(points):
+    """CAGR over the first/last positive points; None if not meaningful."""
+    pos = [(y, v) for y, v in points if v > 0]
+
+    if len(pos) < 2:
+        return None
+
+    (y0, v0), (y1, v1) = pos[0], pos[-1]
+
+    if y1 <= y0:
+        return None
+
+    return (v1 / v0) ** (1.0 / (y1 - y0)) - 1
+
+
+def build_index_record(summary):
+    net = _series(summary, "netIncome")
+    rev = _series(summary, "revenue")
+    fcf = _series(summary, "fcf")
+
+    roes = []
+    for y, row in summary.items():
+        ni, eq = row.get("netIncome"), row.get("equity")
+        if ni is not None and eq and eq > 0:
+            roes.append(ni / eq)
+
+    latest_years = sorted(
+        int(y) for y, row in summary.items()
+        if any(row.get(k) is not None for k in ("revenue", "netIncome", "assets"))
+    )
+
+    latest = summary.get(str(latest_years[-1])) if latest_years else {}
+
+    leverage = None
+    if latest and latest.get("assets") and latest.get("equity"):
+        if latest["equity"] > 0:
+            leverage = latest["assets"] / latest["equity"]
+
+    recent_fcf = [v for _, v in fcf[-3:]]
+
+    return {
+        "latestYear": latest_years[-1] if latest_years else None,
+        "yearsAvailable": len(latest_years),
+        "netIncomeGrowth": cagr(net),
+        "revenueGrowth": cagr(rev),
+        "roeAvg": sum(roes) / len(roes) if roes else None,
+        "fcfAvg3": sum(recent_fcf) / len(recent_fcf) if recent_fcf else None,
+        "leverage": leverage,
+        "netIncomeLatest": latest.get("netIncome") if latest else None,
+    }
+
+
+# --------------------------------------------------------------- writing
+
+def write_json(path, data, compact=False):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+
+    with open(path, "w", encoding="utf-8") as f:
+        if compact:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        else:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+
+
+def build_stock_payload(code, annual, quarterly):
+    annual_summary = build_annual_summary(annual)
+
+    return {
+        "symbol": code,
+        "annual_summary": annual_summary,
+        "quarterly_summary": build_quarterly_summary(quarterly),
+        "metrics": build_index_record(annual_summary),
+    }
+
+
+# ----------------------------------------------------------------- yahoo
+
+def get_statements(ticker):
+    getters = {
+        "income_statement": ("income_stmt", "quarterly_income_stmt"),
+        "balance_sheet": ("balance_sheet", "quarterly_balance_sheet"),
+        "cash_flow": ("cashflow", "quarterly_cashflow"),
+    }
+
+    annual, quarterly = {}, {}
+
+    for key, (a_attr, q_attr) in getters.items():
+        for target, attr in ((annual, a_attr), (quarterly, q_attr)):
+            try:
+                target[key] = dataframe_to_records(getattr(ticker, attr))
+            except Exception as error:
+                print(f"  {attr} error: {error}")
+                target[key] = []
+
+    return annual, quarterly
+
+
+def get_history(ticker):
+    try:
+        df = ticker.history(period="1y", interval="1d", auto_adjust=False)
+        df = df.dropna(subset=["Close"])
+
+        if df.empty:
+            return None
+
+        return {
+            "d": [i.strftime("%Y-%m-%d") for i in df.index],
+            "c": [round(float(v), 2) for v in df["Close"]],
         }
 
-        operating_cash = summary[str(year)]["operatingCash"]
-        capex = summary[str(year)]["capex"]
-
-        # Yahoo reports capital expenditure commonly as a negative value.
-        if operating_cash is not None and capex is not None:
-            summary[str(year)]["fcf"] = operating_cash + capex
-        else:
-            summary[str(year)]["fcf"] = None
-
-    return summary
+    except Exception as error:
+        print(f"  history error: {error}")
+        return None
 
 
 def main():
-    symbols = load_symbols()
+    import yfinance as yf
 
+    symbols = load_symbols()
     print(f"Total symbols found: {len(symbols)}")
 
-    result = {
-        "updated_at": datetime.now(timezone.utc).isoformat(),
-        "source": "Yahoo Finance",
-        "coverage_note": (
-            "Availability depends on Yahoo Finance coverage. "
-            "Missing values are null, not zero."
-        ),
-        "stocks": {},
-        "statistics": {
-            "total": len(symbols),
-            "available": 0,
-            "unavailable": 0
-        }
-    }
+    index = {}
+    available = 0
 
-    for index, symbol in enumerate(symbols, start=1):
-        code = symbol.replace(".SR", "")
-
-        print(f"[{index}/{len(symbols)}] {symbol}")
-
-        stock = {
-            "symbol": code,
-            "annual": {
-                "income_statement": [],
-                "balance_sheet": [],
-                "cash_flow": []
-            },
-            "quarterly": {
-                "income_statement": [],
-                "balance_sheet": [],
-                "cash_flow": []
-            }
-        }
+    for n, code in enumerate(symbols, start=1):
+        print(f"[{n}/{len(symbols)}] {code}")
 
         try:
-            ticker = yf.Ticker(symbol)
+            ticker = yf.Ticker(code + ".SR")
 
-            for statement in ["income", "balance", "cashflow"]:
-                key = {
-                    "income": "income_statement",
-                    "balance": "balance_sheet",
-                    "cashflow": "cash_flow"
-                }[statement]
+            annual, quarterly = get_statements(ticker)
+            payload = build_stock_payload(code, annual, quarterly)
 
-                stock["annual"][key] = get_statement(
-                    ticker, statement, False
-                )
+            has_data = any(annual.values()) or any(quarterly.values())
+            payload["available"] = has_data
 
-                stock["quarterly"][key] = get_statement(
-                    ticker, statement, True
-                )
+            write_json(f"{FUND_DIR}/{code}.json", payload)
+            index[code] = payload["metrics"] if has_data else None
 
-            stock["annual_summary"] = build_annual_summary(
-                stock["annual"]
-            )
+            if has_data:
+                available += 1
 
-            stock["available"] = any(
-                stock["annual"][key] or stock["quarterly"][key]
-                for key in [
-                    "income_statement",
-                    "balance_sheet",
-                    "cash_flow"
-                ]
-            )
+            history = get_history(ticker)
+            if history:
+                write_json(f"{HISTORY_DIR}/{code}.json", history, compact=True)
 
         except Exception as error:
-            stock["available"] = False
-            stock["error"] = str(error)
-
-        result["stocks"][code] = stock
-
-        if stock["available"]:
-            result["statistics"]["available"] += 1
-        else:
-            result["statistics"]["unavailable"] += 1
-
-        print(
-            f"{code}: available={stock['available']}"
-        )
+            print(f"  failed: {error}")
+            index[code] = None
 
         time.sleep(0.5)
 
-    os.makedirs("data", exist_ok=True)
+    write_json(
+        INDEX_FILE,
+        {
+            "updated_at": datetime.now(timezone.utc).isoformat(),
+            "source": "Yahoo Finance",
+            "coverage_note": (
+                "Availability depends on Yahoo Finance coverage. "
+                "Missing values are null, not zero."
+            ),
+            "statistics": {
+                "total": len(symbols),
+                "available": available,
+                "unavailable": len(symbols) - available,
+            },
+            "stocks": index,
+        },
+    )
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
-        json.dump(
-            result,
-            f,
-            ensure_ascii=False,
-            indent=2
-        )
-
-    print("Financial data update completed.")
-    print(result["statistics"])
+    print(f"Done. available={available}/{len(symbols)}")
 
 
 if __name__ == "__main__":

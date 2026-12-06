@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-12-06T10:50:28.039261+00:00",
+ "updated_at": "2026-12-06T15:57:29.118526+00:00",
  "source": "Yahoo Finance",
  "coverage_note": "Availability depends on Yahoo Finance coverage. Missing values are null, not zero.",
  "statistics": {
-  "total": 238,
-  "available": 238,
+  "total": 241,
+  "available": 241,
   "unavailable": 0
  },
  "stocks": {
@@ -13,7 +13,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.140420666734699,
    "revenueGrowth": 0.11255464696491702,
-   "roeAvg": 0.13317659322581504,
+   "roeAvg": 0.13317659322581502,
    "fcfAvg3": -8719570333.333334,
    "leverage": 6.8822371963487665,
    "netIncomeLatest": 10410951000.0
@@ -53,7 +53,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.2052510818878459,
    "revenueGrowth": 0.15413016966131954,
-   "roeAvg": 0.10605647591560761,
+   "roeAvg": 0.1060564759156076,
    "fcfAvg3": 4329428333.333333,
    "leverage": 5.728042004907603,
    "netIncomeLatest": 8452094000.0
@@ -83,7 +83,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.1306826968765804,
    "revenueGrowth": 0.10920832795463187,
-   "roeAvg": 0.16519234007237776,
+   "roeAvg": 0.16519234007237774,
    "fcfAvg3": 9319877333.333334,
    "leverage": 7.307742580156877,
    "netIncomeLatest": 24791754000.0
@@ -93,7 +93,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.1357010339292264,
    "revenueGrowth": 0.06135212002962498,
-   "roeAvg": 0.15538270700775145,
+   "roeAvg": 0.15538270700775147,
    "fcfAvg3": 4107107666.6666665,
    "leverage": 8.099490492565996,
    "netIncomeLatest": 3049353000.0
@@ -113,7 +113,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.10417081337888079,
    "revenueGrowth": 0.06229941402318295,
-   "roeAvg": 0.11470245994277281,
+   "roeAvg": 0.1147024599427728,
    "fcfAvg3": -3703902333.3333335,
    "leverage": 5.952579773668256,
    "netIncomeLatest": 25013279000.0
@@ -133,7 +133,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.1915058116906001,
    "revenueGrowth": 0.02038395871933707,
-   "roeAvg": 0.025600807157326325,
+   "roeAvg": 0.025600807157326322,
    "fcfAvg3": 110156000.0,
    "leverage": 2.7264694930305877,
    "netIncomeLatest": 50676000.0
@@ -173,7 +173,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.12024208915299495,
    "revenueGrowth": 0.05782894209846945,
-   "roeAvg": 0.2346214880408549,
+   "roeAvg": 0.23462148804085486,
    "fcfAvg3": 570115943.6666666,
    "leverage": 1.4937520333495768,
    "netIncomeLatest": 666812348.0
@@ -233,7 +233,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.15696502056610528,
    "revenueGrowth": 0.08642563949519566,
-   "roeAvg": -0.019055279411714116,
+   "roeAvg": -0.01905527941171411,
    "fcfAvg3": 82090263.0,
    "leverage": 2.8385239911375066,
    "netIncomeLatest": 59687481.0
@@ -343,7 +343,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.7271829229422166,
    "revenueGrowth": -0.502634537709692,
-   "roeAvg": -0.0715194167043429,
+   "roeAvg": -0.07151941670434289,
    "fcfAvg3": -654176.0,
    "leverage": 1.0767060325646765,
    "netIncomeLatest": -60182955.0
@@ -363,7 +363,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.05592329396931084,
    "revenueGrowth": -0.02402247802359525,
-   "roeAvg": 0.6285925874189187,
+   "roeAvg": 0.6285925874189188,
    "fcfAvg3": 401601333.3333333,
    "leverage": 3.7128268226388306,
    "netIncomeLatest": 874462000.0
@@ -373,7 +373,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.697412455391043,
    "revenueGrowth": -0.13779975136281852,
-   "roeAvg": -0.03457351761913252,
+   "roeAvg": -0.034573517619132514,
    "fcfAvg3": -244300666.66666666,
    "leverage": 2.6600120433299232,
    "netIncomeLatest": -1765250000.0
@@ -383,7 +383,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 6.514285714285714,
    "revenueGrowth": 0.06277045955554561,
-   "roeAvg": -0.002720815534592313,
+   "roeAvg": -0.0027208155345923093,
    "fcfAvg3": -120774000.0,
    "leverage": 2.735578832126846,
    "netIncomeLatest": 184363000.0
@@ -397,6 +397,26 @@
    "fcfAvg3": 30446310.333333332,
    "leverage": 1.4168478297993075,
    "netIncomeLatest": 249131528.0
+  },
+  "2082": {
+   "latestYear": 2025,
+   "yearsAvailable": 4,
+   "netIncomeGrowth": 0.06345973265037319,
+   "revenueGrowth": 0.12006039736857121,
+   "roeAvg": 0.078366451754808,
+   "fcfAvg3": -343132333.3333333,
+   "leverage": 2.4137398956105134,
+   "netIncomeLatest": 1852225000.0
+  },
+  "2083": {
+   "latestYear": 2025,
+   "yearsAvailable": 4,
+   "netIncomeGrowth": -0.18999103739945333,
+   "revenueGrowth": 0.02208222701574214,
+   "roeAvg": 0.08548067742365169,
+   "fcfAvg3": 1376622333.3333333,
+   "leverage": 3.948981207092761,
+   "netIncomeLatest": 449428000.0
   },
   "2090": {
    "latestYear": 2025,
@@ -413,7 +433,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.4162880613022465,
    "revenueGrowth": -0.019130383413936802,
-   "roeAvg": -0.017472861742631764,
+   "roeAvg": -0.01747286174263176,
    "fcfAvg3": -33150178.666666668,
    "leverage": 1.7248546997683771,
    "netIncomeLatest": -46762474.0
@@ -463,7 +483,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.0709578692709677,
    "revenueGrowth": 0.04607483026074344,
-   "roeAvg": 0.11184797205124129,
+   "roeAvg": 0.11184797205124128,
    "fcfAvg3": -10930764.0,
    "leverage": 1.107762900178035,
    "netIncomeLatest": 83660329.0
@@ -473,7 +493,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.10745586289512477,
-   "roeAvg": -0.16487250722355248,
+   "roeAvg": -0.16487250722355246,
    "fcfAvg3": -2268333.3333333335,
    "leverage": 2.2346013586742277,
    "netIncomeLatest": -78100000.0
@@ -503,7 +523,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.3793825359952032,
    "revenueGrowth": 0.17337056403191498,
-   "roeAvg": 0.03385607333861996,
+   "roeAvg": 0.033856073338619966,
    "fcfAvg3": 42848905.333333336,
    "leverage": 4.324063550255244,
    "netIncomeLatest": 96398279.0
@@ -523,7 +543,7 @@
    "yearsAvailable": 3,
    "netIncomeGrowth": -0.43733418024155446,
    "revenueGrowth": -0.188298339817491,
-   "roeAvg": -0.17991981343888,
+   "roeAvg": -0.17991981343888006,
    "fcfAvg3": -8328333.333333333,
    "leverage": 4.502361514482454,
    "netIncomeLatest": 11719000.0
@@ -533,7 +553,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.02335605254794404,
-   "roeAvg": -0.12431398067829379,
+   "roeAvg": -0.1243139806782938,
    "fcfAvg3": -22913793.666666668,
    "leverage": 1.6164549213179642,
    "netIncomeLatest": -22294769.0
@@ -547,6 +567,16 @@
    "fcfAvg3": 339952666666.6667,
    "leverage": 1.7104362210086355,
    "netIncomeLatest": 348042000000.0
+  },
+  "2223": {
+   "latestYear": 2025,
+   "yearsAvailable": 4,
+   "netIncomeGrowth": -0.24381612492185434,
+   "revenueGrowth": -0.08603394322037616,
+   "roeAvg": 0.2767302874962335,
+   "fcfAvg3": 1595680333.3333333,
+   "leverage": 1.6598993201447436,
+   "netIncomeLatest": 855315000.0
   },
   "2230": {
    "latestYear": 2025,
@@ -583,7 +613,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.32057778446838836,
    "revenueGrowth": 0.11387486647215539,
-   "roeAvg": 0.21573359613535786,
+   "roeAvg": 0.21573359613535784,
    "fcfAvg3": 290231333.3333333,
    "leverage": 1.5433328226341863,
    "netIncomeLatest": 477389000.0
@@ -633,7 +663,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 1.0494558223713955,
    "revenueGrowth": 0.09155141619119722,
-   "roeAvg": 0.20352679856783415,
+   "roeAvg": 0.20352679856783412,
    "fcfAvg3": 399620738.3333333,
    "leverage": 2.300252523740245,
    "netIncomeLatest": 453058537.0
@@ -653,7 +683,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.044990710848541116,
-   "roeAvg": -0.05333848571646992,
+   "roeAvg": -0.053338485716469916,
    "fcfAvg3": -29374666.666666668,
    "leverage": 1.425307309527659,
    "netIncomeLatest": 21318000.0
@@ -663,7 +693,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.08815497321790822,
-   "roeAvg": -0.16197176038193659,
+   "roeAvg": -0.16197176038193656,
    "fcfAvg3": 187995333.33333334,
    "leverage": 2.4755121217693365,
    "netIncomeLatest": -2293883000.0
@@ -733,7 +763,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.03880350370868357,
    "revenueGrowth": 0.06401193208344336,
-   "roeAvg": 0.06500802395827221,
+   "roeAvg": 0.0650080239582722,
    "fcfAvg3": 158381986.66666666,
    "leverage": 1.0634171012907512,
    "netIncomeLatest": 128925087.0
@@ -743,7 +773,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.20606192874134055,
    "revenueGrowth": 0.03418184866126861,
-   "roeAvg": 0.03623094542147944,
+   "roeAvg": 0.036230945421479435,
    "fcfAvg3": -21429682.333333332,
    "leverage": 1.635837767447351,
    "netIncomeLatest": 56062016.0
@@ -773,7 +803,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.28425877677158073,
-   "roeAvg": -0.19389884523041326,
+   "roeAvg": -0.19389884523041323,
    "fcfAvg3": -14767544.0,
    "leverage": 4.392179552478643,
    "netIncomeLatest": -40838914.0
@@ -813,7 +843,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.2581612204556065,
    "revenueGrowth": 0.18651904644965245,
-   "roeAvg": 0.09266748389401407,
+   "roeAvg": 0.09266748389401408,
    "fcfAvg3": 63831422.0,
    "leverage": 1.1739136051624581,
    "netIncomeLatest": 259932859.0
@@ -863,7 +893,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.21960364102780883,
    "revenueGrowth": -0.010094047341062451,
-   "roeAvg": -0.047744508934207126,
+   "roeAvg": -0.04774450893420712,
    "fcfAvg3": 7498072.666666667,
    "leverage": 1.9956092473489724,
    "netIncomeLatest": -206564677.0
@@ -873,7 +903,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.030634102555471276,
    "revenueGrowth": 0.09615369232744309,
-   "roeAvg": 0.13023579138564836,
+   "roeAvg": 0.13023579138564834,
    "fcfAvg3": 217462731.66666666,
    "leverage": 1.1040026016297244,
    "netIncomeLatest": 207826625.0
@@ -933,7 +963,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.026321181772331004,
    "revenueGrowth": -0.0034357226949223163,
-   "roeAvg": 0.034868399363613876,
+   "roeAvg": 0.03486839936361387,
    "fcfAvg3": 27875782.666666668,
    "leverage": 3.5096199630585487,
    "netIncomeLatest": 24676360.0
@@ -973,7 +1003,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.4147676751921665,
    "revenueGrowth": 0.1325229581210452,
-   "roeAvg": 0.010868997596334307,
+   "roeAvg": 0.010868997596334303,
    "fcfAvg3": 40610390.333333336,
    "leverage": 10.10303838610704,
    "netIncomeLatest": -42172333.0
@@ -1063,7 +1093,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.3885929034450992,
    "revenueGrowth": -0.028630502369168753,
-   "roeAvg": 0.03432171662186135,
+   "roeAvg": 0.03432171662186134,
    "fcfAvg3": 550186000.0,
    "leverage": 1.7769756268809258,
    "netIncomeLatest": 295965000.0
@@ -1083,7 +1113,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.38337480189810114,
    "revenueGrowth": 0.11352626457715642,
-   "roeAvg": 0.0655599522061949,
+   "roeAvg": 0.06555995220619491,
    "fcfAvg3": 338609000.0,
    "leverage": 1.6856670674833714,
    "netIncomeLatest": 404709000.0
@@ -1133,7 +1163,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.11868201856334537,
    "revenueGrowth": 0.2012356938382236,
-   "roeAvg": 0.23687893504837082,
+   "roeAvg": 0.23687893504837085,
    "fcfAvg3": 232934896.66666666,
    "leverage": 5.316497175029821,
    "netIncomeLatest": 188042598.0
@@ -1243,7 +1273,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.027240148009639698,
-   "roeAvg": -0.028879110321742337,
+   "roeAvg": -0.02887911032174234,
    "fcfAvg3": -9957386.666666666,
    "leverage": 1.5007022967567194,
    "netIncomeLatest": -8258896.0
@@ -1333,7 +1363,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.3151929993394582,
    "revenueGrowth": 0.09035316864711773,
-   "roeAvg": 0.16404101726230552,
+   "roeAvg": 0.16404101726230555,
    "fcfAvg3": 578185455.0,
    "leverage": 4.0136582399415595,
    "netIncomeLatest": 269931705.0
@@ -1383,7 +1413,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.02759221172952797,
-   "roeAvg": -0.02785329228325458,
+   "roeAvg": -0.027853292283254578,
    "fcfAvg3": 4340708.666666667,
    "leverage": 1.062549334883915,
    "netIncomeLatest": -11484632.0
@@ -1393,7 +1423,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.1186066880517529,
    "revenueGrowth": -0.0538572296209312,
-   "roeAvg": -0.00541146984809832,
+   "roeAvg": -0.005411469848098319,
    "fcfAvg3": -9741220.333333334,
    "leverage": 1.0413363754780451,
    "netIncomeLatest": 4045639.0
@@ -1443,7 +1473,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 1.0287198179415231,
-   "roeAvg": -2.7609125906712406,
+   "roeAvg": -2.76091259067124,
    "fcfAvg3": -17193000.0,
    "leverage": 7.084335051894021,
    "netIncomeLatest": -55021000.0
@@ -1493,7 +1523,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.11302002651983134,
    "revenueGrowth": 0.2871006893111234,
-   "roeAvg": 0.15410070851703908,
+   "roeAvg": 0.15410070851703905,
    "fcfAvg3": -307212952.0,
    "leverage": 2.4252096425324927,
    "netIncomeLatest": 198085734.0
@@ -1553,7 +1583,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.8125780566810186,
    "revenueGrowth": 0.11557786091055311,
-   "roeAvg": 0.013521283501307825,
+   "roeAvg": 0.013521283501307824,
    "fcfAvg3": 84479082.0,
    "leverage": 4.3039474399824345,
    "netIncomeLatest": 15182009.0
@@ -1563,7 +1593,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.3692364462437798,
    "revenueGrowth": -0.002186836812476889,
-   "roeAvg": 0.03547350546231022,
+   "roeAvg": 0.03547350546231023,
    "fcfAvg3": -370263666.6666667,
    "leverage": 1.8721559628446,
    "netIncomeLatest": 1133920000.0
@@ -1613,7 +1643,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.15564726321726652,
    "revenueGrowth": 0.2277659947846089,
-   "roeAvg": 0.17508996196717536,
+   "roeAvg": 0.17508996196717533,
    "fcfAvg3": 93896743.66666667,
    "leverage": 2.218778403238901,
    "netIncomeLatest": 135255793.0
@@ -1673,7 +1703,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.7565062293057985,
    "revenueGrowth": 0.09402560233535362,
-   "roeAvg": -0.022808298080879356,
+   "roeAvg": -0.02280829808087936,
    "fcfAvg3": null,
    "leverage": 2.3441962703933394,
    "netIncomeLatest": -13461064.0
@@ -1683,7 +1713,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.08934215896534803,
    "revenueGrowth": 0.05620923432099101,
-   "roeAvg": 0.06691832739849153,
+   "roeAvg": 0.06691832739849154,
    "fcfAvg3": null,
    "leverage": 1.0313618717208537,
    "netIncomeLatest": 7361969.0
@@ -1723,7 +1753,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.047413342282406346,
-   "roeAvg": -0.051560354008547055,
+   "roeAvg": -0.05156035400854705,
    "fcfAvg3": null,
    "leverage": 2.3384195171053297,
    "netIncomeLatest": -109894005.0
@@ -1743,7 +1773,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.17361278528186752,
-   "roeAvg": -0.20647691713169264,
+   "roeAvg": -0.20647691713169267,
    "fcfAvg3": null,
    "leverage": 1.6362154877919886,
    "netIncomeLatest": -929455.0
@@ -1823,7 +1853,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.02046695903048068,
    "revenueGrowth": 0.04077042747730886,
-   "roeAvg": 0.07322487948773047,
+   "roeAvg": 0.07322487948773046,
    "fcfAvg3": 139530266.66666666,
    "leverage": 1.567396300758768,
    "netIncomeLatest": 103694624.0
@@ -1863,7 +1893,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 1.4443559513725974,
    "revenueGrowth": -0.04084404048509038,
-   "roeAvg": -0.00789766680881548,
+   "roeAvg": -0.007897666808815472,
    "fcfAvg3": 70617649.33333333,
    "leverage": 2.149161294785494,
    "netIncomeLatest": 42607602.0
@@ -1983,7 +2013,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.16042203507637198,
    "revenueGrowth": -0.050446783919196325,
-   "roeAvg": 0.01185417284673901,
+   "roeAvg": 0.011854172846739008,
    "fcfAvg3": -5050836.333333333,
    "leverage": 1.3000646803657867,
    "netIncomeLatest": 4171932.0
@@ -1993,7 +2023,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.3577829779216124,
-   "roeAvg": -0.4715528803982159,
+   "roeAvg": -0.47155288039821597,
    "fcfAvg3": -32616434.333333332,
    "leverage": 3.7878108068806005,
    "netIncomeLatest": -95871913.0
@@ -2003,7 +2033,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.562858069300599,
-   "roeAvg": -0.5868139700370598,
+   "roeAvg": -0.5868139700370597,
    "fcfAvg3": -18664300.333333332,
    "leverage": 2.860085532973721,
    "netIncomeLatest": -25352027.0
@@ -2053,7 +2083,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.27896381802236414,
    "revenueGrowth": 0.07712478988040194,
-   "roeAvg": 0.1407670082783254,
+   "roeAvg": 0.14076700827832536,
    "fcfAvg3": 3605481333.3333335,
    "leverage": 2.088555407989364,
    "netIncomeLatest": 3466423000.0
@@ -2093,7 +2123,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.0905347382526851,
-   "roeAvg": -0.13253993084560417,
+   "roeAvg": -0.13253993084560414,
    "fcfAvg3": -7078702.666666667,
    "leverage": 1.9111329547140494,
    "netIncomeLatest": -19619975.0
@@ -2103,7 +2133,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.12585773479664608,
    "revenueGrowth": 0.13075105318802116,
-   "roeAvg": 0.3705539905557661,
+   "roeAvg": 0.37055399055576616,
    "fcfAvg3": 855228000.0,
    "leverage": 3.0128112069488306,
    "netIncomeLatest": 1502536000.0
@@ -2153,7 +2183,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.2288728647220909,
    "revenueGrowth": 0.16049291316298708,
-   "roeAvg": 0.024050806258663918,
+   "roeAvg": 0.02405080625866392,
    "fcfAvg3": 16033666.666666666,
    "leverage": 2.644038578421088,
    "netIncomeLatest": 22708000.0
@@ -2163,7 +2193,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.5485413394641674,
    "revenueGrowth": 0.22734406659900208,
-   "roeAvg": -0.05425685769258746,
+   "roeAvg": -0.05425685769258745,
    "fcfAvg3": -10518333.333333334,
    "leverage": 2.3723200087389484,
    "netIncomeLatest": 41063000.0
@@ -2173,7 +2203,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.04770751349856406,
    "revenueGrowth": 0.062167513039871114,
-   "roeAvg": 0.024235290241395358,
+   "roeAvg": 0.024235290241395355,
    "fcfAvg3": 3753018.0,
    "leverage": 2.6164259764258633,
    "netIncomeLatest": 7406036.0
@@ -2213,7 +2243,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.4415006060522274,
    "revenueGrowth": 0.02213661097239683,
-   "roeAvg": 0.03686165564769101,
+   "roeAvg": 0.036861655647691005,
    "fcfAvg3": 53972666.666666664,
    "leverage": 5.357068713467897,
    "netIncomeLatest": 22177000.0
@@ -2233,7 +2263,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.14927545762796646,
-   "roeAvg": -0.023246133380186773,
+   "roeAvg": -0.023246133380186777,
    "fcfAvg3": 55126666.666666664,
    "leverage": 4.476768676867687,
    "netIncomeLatest": -41190000.0
@@ -2253,7 +2283,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.9667764821532372,
    "revenueGrowth": 0.0503617377878498,
-   "roeAvg": -0.07779818261216227,
+   "roeAvg": -0.07779818261216229,
    "fcfAvg3": -99365666.66666667,
    "leverage": 2.6717750814640167,
    "netIncomeLatest": -244444000.0
@@ -2313,7 +2343,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.053920653679365715,
    "revenueGrowth": 0.12703348287490535,
-   "roeAvg": 0.03710632971520638,
+   "roeAvg": 0.037106329715206374,
    "fcfAvg3": 24147522.666666668,
    "leverage": 1.6568566438865475,
    "netIncomeLatest": 10616871.0
@@ -2353,7 +2383,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.3377956810714938,
    "revenueGrowth": 0.37888570771470587,
-   "roeAvg": 0.0823698381594592,
+   "roeAvg": 0.08236983815945921,
    "fcfAvg3": 190306333.33333334,
    "leverage": 3.106385080556303,
    "netIncomeLatest": 37090000.0

@@ -339,6 +339,7 @@ def build_index_record(summary, ttm=None):
         "leverage": leverage,
         "netIncomeLatest": latest.get("netIncome") if latest else None,
         "netIncomeTTM": ttm.get("netIncome") if ttm else None,
+        "netIncomeFY": (summary.get(str(annual_years[-1])) or {}).get("netIncome") if annual_years else None,
         "revenueTTM": ttm.get("revenue") if ttm else None,
         "fcfTTM": ttm.get("fcf") if ttm else None,
     }
@@ -404,18 +405,39 @@ def get_statements(ticker):
     return annual, quarterly
 
 
-def get_history(ticker):
+HISTORY_PERIOD = "2y"   # 200-day average needs ~1 year of warm-up before the chart window
+
+
+def get_history(ticker, period=HISTORY_PERIOD):
+    """Daily OHLCV: d (dates), c (close), h (high), l (low), v (volume)."""
     try:
-        df = ticker.history(period="1y", interval="1d", auto_adjust=False)
+        df = ticker.history(period=period, interval="1d", auto_adjust=False)
         df = df.dropna(subset=["Close"])
 
         if df.empty:
             return None
 
-        return {
-            "d": [i.strftime("%Y-%m-%d") for i in df.index],
-            "c": [round(float(v), 2) for v in df["Close"]],
-        }
+        def col(name, digits=2):
+            if name not in df:
+                return None
+            out = []
+            for v in df[name]:
+                n = clean(v)
+                out.append(None if n is None else (round(n, digits) if digits else int(n)))
+            return out if any(x is not None for x in out) else None
+
+        data = {"d": [i.strftime("%Y-%m-%d") for i in df.index], "c": col("Close")}
+        for key, name, digits in (("h", "High", 2), ("l", "Low", 2), ("v", "Volume", 0)):
+            values = col(name, digits)
+            if values:
+                data[key] = values
+
+        # Fill a missing high/low with the close so the arrays stay aligned.
+        for key in ("h", "l"):
+            if key in data:
+                data[key] = [x if x is not None else c for x, c in zip(data[key], data["c"])]
+
+        return data
 
     except Exception as error:
         print(f"  history error: {error}")
@@ -461,6 +483,14 @@ def main():
             index[code] = None
 
         time.sleep(0.5)
+
+    try:
+        tasi = get_history(yf.Ticker("^TASI.SR"))
+        if tasi:
+            write_json(f"{HISTORY_DIR}/TASI.json", tasi, compact=True)
+            print(f"TASI history: {len(tasi['d'])} days")
+    except Exception as error:
+        print(f"TASI history failed: {error}")
 
     write_json(
         INDEX_FILE,

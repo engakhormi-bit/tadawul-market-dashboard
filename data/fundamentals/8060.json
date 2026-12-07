@@ -169,11 +169,12 @@
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.5654527392770499,
   "revenueGrowth": -0.014052932619203151,
-  "roeAvg": -0.004664383334441262,
+  "roeAvg": -0.004664383334441261,
   "fcfAvg3": -235016666.66666666,
   "leverage": 3.0021851830229433,
   "netIncomeLatest": -15346000.0,
   "netIncomeTTM": -15346000.0,
+  "netIncomeFY": -175816000.0,
   "revenueTTM": 1357267000.0,
   "fcfTTM": -151714000.0
  },

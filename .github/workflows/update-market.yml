@@ -7,6 +7,12 @@ on:
         description: "Also refresh fundamentals + price history"
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "assets/technical.js"
+      - ".github/workflows/update-market.yml"
   schedule:
     # Market snapshot: Sun-Thu, after the close (Riyadh time = UTC+3)
     - cron: "0 13 * * 0-4"
@@ -42,8 +48,11 @@ jobs:
         run: python scripts/update_market.py
 
       - name: Update fundamentals and history
-        if: github.event.schedule == '0 5 * * 5' || inputs.fundamentals == true
+        if: github.event.schedule == '0 5 * * 5' || inputs.fundamentals == true || github.event_name == 'push'
         run: python scripts/update_fundamentals.py
+
+      - name: Build technical index
+        run: node scripts/build_technical.js
 
       - name: Commit data
         run: |

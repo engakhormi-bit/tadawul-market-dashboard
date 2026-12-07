@@ -21,6 +21,7 @@
    "leverage": 6.088335646237019,
    "netIncomeLatest": 10769239000.0,
    "netIncomeTTM": 10769239000.0,
+   "netIncomeFY": 10410951000.0,
    "revenueTTM": 19096317000.0,
    "fcfTTM": -475654000.0
   },
@@ -31,11 +32,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.1174058583817803,
    "revenueGrowth": 0.0916144919712425,
-   "roeAvg": 0.07103898426982791,
+   "roeAvg": 0.0710389842698279,
    "fcfAvg3": 1456657666.6666667,
    "leverage": 7.815599240159692,
    "netIncomeLatest": 1681733000.0,
    "netIncomeTTM": 1681733000.0,
+   "netIncomeFY": 1505544000.0,
    "revenueTTM": 4764406000.0,
    "fcfTTM": 4084493000.0
   },
@@ -51,6 +53,7 @@
    "leverage": 7.726649864201567,
    "netIncomeLatest": 2454835000.0,
    "netIncomeTTM": 2454835000.0,
+   "netIncomeFY": 2431485000.0,
    "revenueTTM": 4824196000.0,
    "fcfTTM": 2033876000.0
   },
@@ -66,6 +69,7 @@
    "leverage": 6.718290094342898,
    "netIncomeLatest": 5636115000.0,
    "netIncomeTTM": 5636115000.0,
+   "netIncomeFY": 5353419000.0,
    "revenueTTM": 10980604000.0,
    "fcfTTM": 11112533000.0
   },
@@ -76,11 +80,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.16750418882130713,
    "revenueGrowth": 0.12467735965548576,
-   "roeAvg": 0.10629427560748375,
+   "roeAvg": 0.10629427560748377,
    "fcfAvg3": -1402090000.0,
    "leverage": 5.89138941193286,
    "netIncomeLatest": 8628810000.0,
    "netIncomeTTM": 8628810000.0,
+   "netIncomeFY": 8452094000.0,
    "revenueTTM": 14999312000.0,
    "fcfTTM": -9455096000.0
   },
@@ -91,11 +96,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.15552768464845879,
    "revenueGrowth": 0.11337799160570383,
-   "roeAvg": 0.10761285886515297,
+   "roeAvg": 0.10761285886515295,
    "fcfAvg3": 3909095333.3333335,
    "leverage": 5.584250998607915,
    "netIncomeLatest": 5279855000.0,
    "netIncomeTTM": 5279855000.0,
+   "netIncomeFY": 5116238000.0,
    "revenueTTM": 10245967000.0,
    "fcfTTM": 2003359000.0
   },
@@ -111,6 +117,7 @@
    "leverage": 2.6666143604565686,
    "netIncomeLatest": 326553356.0,
    "netIncomeTTM": 326553356.0,
+   "netIncomeFY": 395608265.0,
    "revenueTTM": 1231271219.0,
    "fcfTTM": 289253650.0
   },
@@ -121,11 +128,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.13135311036766617,
    "revenueGrowth": 0.11395957428264136,
-   "roeAvg": 0.1674169034261025,
+   "roeAvg": 0.16741690342610246,
    "fcfAvg3": -4887836000.0,
    "leverage": 6.961081917988025,
    "netIncomeLatest": 27244458000.0,
    "netIncomeTTM": 27244458000.0,
+   "netIncomeFY": 24791754000.0,
    "revenueTTM": 42797640000.0,
    "fcfTTM": -18861323000.0
   },
@@ -141,6 +149,7 @@
    "leverage": 7.992706828890969,
    "netIncomeLatest": 3084235000.0,
    "netIncomeTTM": 3084235000.0,
+   "netIncomeFY": 3049353000.0,
    "revenueTTM": 6405479000.0,
    "fcfTTM": 6644496000.0
   },
@@ -156,6 +165,7 @@
    "leverage": 6.507284067293433,
    "netIncomeLatest": 6585879000.0,
    "netIncomeTTM": 6585879000.0,
+   "netIncomeFY": 6397149000.0,
    "revenueTTM": 12380852000.0,
    "fcfTTM": 963776000.0
   },
@@ -171,6 +181,7 @@
    "leverage": 6.031402997115765,
    "netIncomeLatest": 25864322000.0,
    "netIncomeTTM": 25864322000.0,
+   "netIncomeFY": 25013279000.0,
    "revenueTTM": 42455916000.0,
    "fcfTTM": 2340892000.0
   },
@@ -181,11 +192,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.07385494489351818,
    "revenueGrowth": 0.15964982860674692,
-   "roeAvg": 0.049934537089959735,
+   "roeAvg": 0.04993453708995973,
    "fcfAvg3": -215891333.33333334,
    "leverage": 3.7243973099924457,
    "netIncomeLatest": 72539000.0,
    "netIncomeTTM": 72539000.0,
+   "netIncomeFY": 65226000.0,
    "revenueTTM": 390812000.0,
    "fcfTTM": -231209000.0
   },
@@ -201,6 +213,7 @@
    "leverage": 2.904687239596999,
    "netIncomeLatest": 63327000.0,
    "netIncomeTTM": 63327000.0,
+   "netIncomeFY": 50676000.0,
    "revenueTTM": 246242000.0,
    "fcfTTM": 13534000.0
   },
@@ -216,6 +229,7 @@
    "leverage": 9.80501190522659,
    "netIncomeLatest": -228652000.0,
    "netIncomeTTM": -228652000.0,
+   "netIncomeFY": -202030000.0,
    "revenueTTM": 740893000.0,
    "fcfTTM": 39693000.0
   },
@@ -231,6 +245,7 @@
    "leverage": 1.9291080451848093,
    "netIncomeLatest": 24734258.0,
    "netIncomeTTM": 24734258.0,
+   "netIncomeFY": 23410074.0,
    "revenueTTM": 1074322573.0,
    "fcfTTM": -507753584.0
   },
@@ -246,6 +261,7 @@
    "leverage": 1.9281279509672813,
    "netIncomeLatest": 7164378109.0,
    "netIncomeTTM": 7164378109.0,
+   "netIncomeFY": 7347878280.0,
    "revenueTTM": 41505829486.0,
    "fcfTTM": -705252827.0
   },
@@ -261,6 +277,7 @@
    "leverage": 1.5451199503281554,
    "netIncomeLatest": 652486014.0,
    "netIncomeTTM": 652486014.0,
+   "netIncomeFY": 666812348.0,
    "revenueTTM": 2944731959.0,
    "fcfTTM": 540218745.0
   },
@@ -276,6 +293,7 @@
    "leverage": null,
    "netIncomeLatest": -67085000.0,
    "netIncomeTTM": -67085000.0,
+   "netIncomeFY": -34013000.0,
    "revenueTTM": 34855000.0,
    "fcfTTM": 10954000.0
   },
@@ -291,6 +309,7 @@
    "leverage": 2.0817121107423224,
    "netIncomeLatest": 64244000.0,
    "netIncomeTTM": 64244000.0,
+   "netIncomeFY": 81749000.0,
    "revenueTTM": 1368912000.0,
    "fcfTTM": null
   },
@@ -301,11 +320,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.2701523014445839,
    "revenueGrowth": -0.07386609853666126,
-   "roeAvg": 0.0581009102993858,
+   "roeAvg": 0.05810091029938581,
    "fcfAvg3": 22890066.666666668,
    "leverage": 1.3630545791238728,
    "netIncomeLatest": 18823783.0,
    "netIncomeTTM": 18823783.0,
+   "netIncomeFY": 5182654.0,
    "revenueTTM": 784619417.0,
    "fcfTTM": 21417525.0
   },
@@ -321,6 +341,7 @@
    "leverage": 3.236559926145735,
    "netIncomeLatest": 237288000.0,
    "netIncomeTTM": 237288000.0,
+   "netIncomeFY": 218299000.0,
    "revenueTTM": 4195171000.0,
    "fcfTTM": 167020000.0
   },
@@ -336,6 +357,7 @@
    "leverage": 1.9694061350519434,
    "netIncomeLatest": 788705181.0,
    "netIncomeTTM": 788705181.0,
+   "netIncomeFY": 629929051.0,
    "revenueTTM": 2698666486.0,
    "fcfTTM": 286465544.0
   },
@@ -351,6 +373,7 @@
    "leverage": 2.952717442615217,
    "netIncomeLatest": 165958279.0,
    "netIncomeTTM": 165958279.0,
+   "netIncomeFY": 59687481.0,
    "revenueTTM": 1975502611.0,
    "fcfTTM": null
   },
@@ -361,11 +384,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.344266252058822,
    "revenueGrowth": 0.17470125040950824,
-   "roeAvg": 0.18848535686940862,
+   "roeAvg": 0.18848535686940865,
    "fcfAvg3": 213763477.0,
    "leverage": 1.8091069995626305,
    "netIncomeLatest": 152666252.0,
    "netIncomeTTM": 152666252.0,
+   "netIncomeFY": 191533818.0,
    "revenueTTM": 1313495452.0,
    "fcfTTM": 320692181.0
   },
@@ -381,6 +405,7 @@
    "leverage": 1.2596596045226092,
    "netIncomeLatest": 573262283.0,
    "netIncomeTTM": 605911973.0,
+   "netIncomeFY": 573262283.0,
    "revenueTTM": 2433212986.0,
    "fcfTTM": 930230782.0
   },
@@ -396,6 +421,7 @@
    "leverage": 1.2452753038024469,
    "netIncomeLatest": 225251673.0,
    "netIncomeTTM": 225251673.0,
+   "netIncomeFY": 280597983.0,
    "revenueTTM": 1019789426.0,
    "fcfTTM": -58081955.0
   },
@@ -411,6 +437,7 @@
    "leverage": 1.7448990412560241,
    "netIncomeLatest": 113712502.0,
    "netIncomeTTM": 113712502.0,
+   "netIncomeFY": 79124665.0,
    "revenueTTM": 1492772203.0,
    "fcfTTM": 109502589.0
   },
@@ -426,6 +453,7 @@
    "leverage": null,
    "netIncomeLatest": null,
    "netIncomeTTM": null,
+   "netIncomeFY": null,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -436,11 +464,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.36984507793075005,
    "revenueGrowth": -0.05293537250264668,
-   "roeAvg": 0.04799015674825048,
+   "roeAvg": 0.047990156748250475,
    "fcfAvg3": 6187121.0,
    "leverage": 1.5635976328236756,
    "netIncomeLatest": 9843113.0,
    "netIncomeTTM": 9843113.0,
+   "netIncomeFY": -14867888.0,
    "revenueTTM": 492395583.0,
    "fcfTTM": -23030106.0
   },
@@ -451,11 +480,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.009758979327123996,
    "revenueGrowth": 0.12581987841396036,
-   "roeAvg": 0.29426481898390916,
+   "roeAvg": 0.2942648189839091,
    "fcfAvg3": 410669496.3333333,
    "leverage": 3.9453479089379058,
    "netIncomeLatest": 264207320.0,
    "netIncomeTTM": 264207320.0,
+   "netIncomeFY": 304870401.0,
    "revenueTTM": 1662185807.0,
    "fcfTTM": 637786208.0
   },
@@ -471,6 +501,7 @@
    "leverage": 6.015500163350858,
    "netIncomeLatest": -93548966.0,
    "netIncomeTTM": -93548966.0,
+   "netIncomeFY": -479662530.0,
    "revenueTTM": 573997697.0,
    "fcfTTM": 19834618.0
   },
@@ -486,6 +517,7 @@
    "leverage": 1.9959921409442707,
    "netIncomeLatest": -21258044000.0,
    "netIncomeTTM": -21258044000.0,
+   "netIncomeFY": -25779231000.0,
    "revenueTTM": 91159634000.0,
    "fcfTTM": 7267028000.0
   },
@@ -496,11 +528,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.23761519947093424,
    "revenueGrowth": -0.12277782868922738,
-   "roeAvg": 0.25559110589789474,
+   "roeAvg": 0.2555911058978947,
    "fcfAvg3": 3996098333.3333335,
    "leverage": 1.2582887062874646,
    "netIncomeLatest": 3883323000.0,
    "netIncomeTTM": 3883323000.0,
+   "netIncomeFY": 4322068000.0,
    "revenueTTM": 12000485000.0,
    "fcfTTM": 4132065000.0
   },
@@ -511,11 +544,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.7271829229422166,
    "revenueGrowth": -0.4835989561712978,
-   "roeAvg": -0.08699539596031888,
+   "roeAvg": -0.0869953959603189,
    "fcfAvg3": -654176.0,
    "leverage": 1.0847306991380041,
    "netIncomeLatest": -41443644.0,
    "netIncomeTTM": -41443644.0,
+   "netIncomeFY": -60182955.0,
    "revenueTTM": 3412000.0,
    "fcfTTM": null
   },
@@ -531,6 +565,7 @@
    "leverage": 1.8782843557438824,
    "netIncomeLatest": 89429000.0,
    "netIncomeTTM": 89429000.0,
+   "netIncomeFY": 180687000.0,
    "revenueTTM": 1576512000.0,
    "fcfTTM": 52632000.0
   },
@@ -546,6 +581,7 @@
    "leverage": 3.6787954261967997,
    "netIncomeLatest": 723595000.0,
    "netIncomeTTM": 723595000.0,
+   "netIncomeFY": 874462000.0,
    "revenueTTM": 25930636000.0,
    "fcfTTM": 1120239000.0
   },
@@ -561,6 +597,7 @@
    "leverage": 2.805344980816605,
    "netIncomeLatest": -3364585000.0,
    "netIncomeTTM": -3364585000.0,
+   "netIncomeFY": -1765250000.0,
    "revenueTTM": 1276884000.0,
    "fcfTTM": -88692000.0
   },
@@ -576,6 +613,7 @@
    "leverage": 2.5838173226928722,
    "netIncomeLatest": 214394000.0,
    "netIncomeTTM": 214394000.0,
+   "netIncomeFY": 184363000.0,
    "revenueTTM": 1737806000.0,
    "fcfTTM": 104901000.0
   },
@@ -591,6 +629,7 @@
    "leverage": 1.517030575422423,
    "netIncomeLatest": 274626914.0,
    "netIncomeTTM": 274626914.0,
+   "netIncomeFY": 249131528.0,
    "revenueTTM": 3529930670.0,
    "fcfTTM": 264520957.0
   },
@@ -606,6 +645,7 @@
    "leverage": 2.333637559729444,
    "netIncomeLatest": 1860334000.0,
    "netIncomeTTM": 1860334000.0,
+   "netIncomeFY": 1852225000.0,
    "revenueTTM": 8275835000.0,
    "fcfTTM": 2064014000.0
   },
@@ -616,11 +656,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.250778473557454,
    "revenueGrowth": 0.03207607733689821,
-   "roeAvg": 0.07893657620750039,
+   "roeAvg": 0.0789365762075004,
    "fcfAvg3": 1249629333.3333333,
    "leverage": 4.0054537117938525,
    "netIncomeLatest": 286404000.0,
    "netIncomeTTM": 286404000.0,
+   "netIncomeFY": 449428000.0,
    "revenueTTM": 7322720000.0,
    "fcfTTM": 1299882000.0
   },
@@ -636,6 +677,7 @@
    "leverage": 1.1195591644585141,
    "netIncomeLatest": -35963481.0,
    "netIncomeTTM": -35963481.0,
+   "netIncomeFY": -30801789.0,
    "revenueTTM": 63287319.0,
    "fcfTTM": -9623037.0
   },
@@ -651,6 +693,7 @@
    "leverage": 1.736874654574818,
    "netIncomeLatest": -69055176.0,
    "netIncomeTTM": -69055176.0,
+   "netIncomeFY": -46762474.0,
    "revenueTTM": 100434105.0,
    "fcfTTM": -11009325.0
   },
@@ -666,6 +709,7 @@
    "leverage": null,
    "netIncomeLatest": 163124000.0,
    "netIncomeTTM": 163124000.0,
+   "netIncomeFY": 201925000.0,
    "revenueTTM": 129964000.0,
    "fcfTTM": -123939000.0
   },
@@ -681,6 +725,7 @@
    "leverage": 1.1743741230137204,
    "netIncomeLatest": -37467917.0,
    "netIncomeTTM": -37467917.0,
+   "netIncomeFY": -162508451.0,
    "revenueTTM": -1310118.0,
    "fcfTTM": null
   },
@@ -696,6 +741,7 @@
    "leverage": 1.7374196017407526,
    "netIncomeLatest": -96005177.0,
    "netIncomeTTM": -96005177.0,
+   "netIncomeFY": -89058923.0,
    "revenueTTM": 89475791.0,
    "fcfTTM": -56445677.0
   },
@@ -711,6 +757,7 @@
    "leverage": 1.4978950895647896,
    "netIncomeLatest": -112644277.0,
    "netIncomeTTM": -112644277.0,
+   "netIncomeFY": 359733625.0,
    "revenueTTM": -83793414.0,
    "fcfTTM": null
   },
@@ -726,6 +773,7 @@
    "leverage": 1.1190168455311487,
    "netIncomeLatest": 111638258.0,
    "netIncomeTTM": 111638258.0,
+   "netIncomeFY": 83660329.0,
    "revenueTTM": 135046416.0,
    "fcfTTM": -39871097.0
   },
@@ -736,11 +784,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.0005723475490544416,
-   "roeAvg": -0.18471332280289204,
+   "roeAvg": -0.18471332280289207,
    "fcfAvg3": -13402333.333333334,
    "leverage": 2.4089606797757073,
    "netIncomeLatest": -191441000.0,
    "netIncomeTTM": -191441000.0,
+   "netIncomeFY": -78100000.0,
    "revenueTTM": 509837000.0,
    "fcfTTM": 5165000.0
   },
@@ -756,6 +805,7 @@
    "leverage": 1.7266963349547093,
    "netIncomeLatest": -712384000.0,
    "netIncomeTTM": -712384000.0,
+   "netIncomeFY": -833850000.0,
    "revenueTTM": 1638298000.0,
    "fcfTTM": -289571000.0
   },
@@ -771,6 +821,7 @@
    "leverage": 2.426060960422168,
    "netIncomeLatest": 1967143.0,
    "netIncomeTTM": 1967143.0,
+   "netIncomeFY": -19107882.0,
    "revenueTTM": 275965482.0,
    "fcfTTM": -10661598.0
   },
@@ -786,6 +837,7 @@
    "leverage": 4.418187974968234,
    "netIncomeLatest": 183152769.0,
    "netIncomeTTM": 183152769.0,
+   "netIncomeFY": 96398279.0,
    "revenueTTM": 2475014880.0,
    "fcfTTM": 548106942.0
   },
@@ -796,11 +848,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.2471019709350989,
    "revenueGrowth": 0.12573549464897282,
-   "roeAvg": 0.24860326823423975,
+   "roeAvg": 0.24860326823423978,
    "fcfAvg3": 168196000.0,
    "leverage": 1.3708580628605957,
    "netIncomeLatest": 64977000.0,
    "netIncomeTTM": 64977000.0,
+   "netIncomeFY": 110474000.0,
    "revenueTTM": 725114000.0,
    "fcfTTM": 209545000.0
   },
@@ -811,11 +864,12 @@
    "yearsAvailable": 3,
    "netIncomeGrowth": -0.43733418024155446,
    "revenueGrowth": -0.188298339817491,
-   "roeAvg": -0.17991981343888006,
+   "roeAvg": -0.17991981343888,
    "fcfAvg3": -8328333.333333333,
    "leverage": 4.502361514482454,
    "netIncomeLatest": 11719000.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 11719000.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -831,6 +885,7 @@
    "leverage": 1.6837480446187711,
    "netIncomeLatest": -21384941.0,
    "netIncomeTTM": -21384941.0,
+   "netIncomeFY": -22294769.0,
    "revenueTTM": 194739012.0,
    "fcfTTM": -24804327.0
   },
@@ -846,6 +901,7 @@
    "leverage": 1.6936198137249565,
    "netIncomeLatest": 448494000000.0,
    "netIncomeTTM": 448494000000.0,
+   "netIncomeFY": 348042000000.0,
    "revenueTTM": 1932167000000.0,
    "fcfTTM": 324639000000.0
   },
@@ -861,6 +917,7 @@
    "leverage": 2.1018560402516058,
    "netIncomeLatest": 1638037000.0,
    "netIncomeTTM": 1638037000.0,
+   "netIncomeFY": 855315000.0,
    "revenueTTM": 9921998000.0,
    "fcfTTM": 1871849000.0
   },
@@ -876,6 +933,7 @@
    "leverage": 2.545628489524837,
    "netIncomeLatest": 351859000.0,
    "netIncomeTTM": 351859000.0,
+   "netIncomeFY": 335318000.0,
    "revenueTTM": 7040384000.0,
    "fcfTTM": 674585000.0
   },
@@ -891,6 +949,7 @@
    "leverage": 11.153418128527472,
    "netIncomeLatest": 127409000.0,
    "netIncomeTTM": 127409000.0,
+   "netIncomeFY": 101027000.0,
    "revenueTTM": 5988220000.0,
    "fcfTTM": 24900000.0
   },
@@ -906,6 +965,7 @@
    "leverage": 1.0243466731978568,
    "netIncomeLatest": 52277000.0,
    "netIncomeTTM": 52277000.0,
+   "netIncomeFY": -103672000.0,
    "revenueTTM": 0.0,
    "fcfTTM": null
   },
@@ -921,6 +981,7 @@
    "leverage": 1.599731743467899,
    "netIncomeLatest": 403876000.0,
    "netIncomeTTM": 403876000.0,
+   "netIncomeFY": 477389000.0,
    "revenueTTM": 2923042000.0,
    "fcfTTM": 308961000.0
   },
@@ -936,6 +997,7 @@
    "leverage": 2.041388329596853,
    "netIncomeLatest": 2450462000.0,
    "netIncomeTTM": 2450462000.0,
+   "netIncomeFY": 2456093000.0,
    "revenueTTM": 23672441000.0,
    "fcfTTM": 38210000.0
   },
@@ -951,6 +1013,7 @@
    "leverage": 1.2643785950129411,
    "netIncomeLatest": 290923000.0,
    "netIncomeTTM": 290923000.0,
+   "netIncomeFY": 79098000.0,
    "revenueTTM": 5894184000.0,
    "fcfTTM": 484043000.0
   },
@@ -966,6 +1029,7 @@
    "leverage": 2.102496955603965,
    "netIncomeLatest": 116607235.0,
    "netIncomeTTM": 116607235.0,
+   "netIncomeFY": 66696285.0,
    "revenueTTM": 914682375.0,
    "fcfTTM": 45626739.0
   },
@@ -976,11 +1040,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.6557225184175217,
    "revenueGrowth": -0.18450632870462003,
-   "roeAvg": 0.027130287165428035,
+   "roeAvg": 0.02713028716542803,
    "fcfAvg3": 478529333.3333333,
    "leverage": 1.633502159733636,
    "netIncomeLatest": -1693785000.0,
    "netIncomeTTM": -1693785000.0,
+   "netIncomeFY": -860459000.0,
    "revenueTTM": 5021687000.0,
    "fcfTTM": 76325000.0
   },
@@ -996,6 +1061,7 @@
    "leverage": 2.037588974436735,
    "netIncomeLatest": 561930807.0,
    "netIncomeTTM": 561930807.0,
+   "netIncomeFY": 453058537.0,
    "revenueTTM": 3096512680.0,
    "fcfTTM": 400525653.0
   },
@@ -1006,11 +1072,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.6990439969637335,
    "revenueGrowth": 0.09845799757645168,
-   "roeAvg": 0.025674331532505333,
+   "roeAvg": 0.02567433153250534,
    "fcfAvg3": -1255186000.0,
    "leverage": 5.014607215215371,
    "netIncomeLatest": 4404000.0,
    "netIncomeTTM": 4404000.0,
+   "netIncomeFY": 226226000.0,
    "revenueTTM": 4095802000.0,
    "fcfTTM": -509012000.0
   },
@@ -1026,6 +1093,7 @@
    "leverage": 1.4641205705114844,
    "netIncomeLatest": 30791000.0,
    "netIncomeTTM": 30791000.0,
+   "netIncomeFY": 21318000.0,
    "revenueTTM": 548871000.0,
    "fcfTTM": -62406000.0
   },
@@ -1041,6 +1109,7 @@
    "leverage": 3.0302867395829116,
    "netIncomeLatest": -2067064000.0,
    "netIncomeTTM": -2067064000.0,
+   "netIncomeFY": -2293883000.0,
    "revenueTTM": 7697454000.0,
    "fcfTTM": 842866000.0
   },
@@ -1056,6 +1125,7 @@
    "leverage": 3.128675390761985,
    "netIncomeLatest": -35923149.0,
    "netIncomeTTM": -35923149.0,
+   "netIncomeFY": -32492500.0,
    "revenueTTM": 68028741.0,
    "fcfTTM": -50050071.0
   },
@@ -1071,6 +1141,7 @@
    "leverage": 2.6773886235500837,
    "netIncomeLatest": 117392477.0,
    "netIncomeTTM": 117392477.0,
+   "netIncomeFY": 101663090.0,
    "revenueTTM": 1730184660.0,
    "fcfTTM": 6688747.0
   },
@@ -1086,6 +1157,7 @@
    "leverage": 4.045507170438299,
    "netIncomeLatest": 2284915000.0,
    "netIncomeTTM": 2284915000.0,
+   "netIncomeFY": -3898704000.0,
    "revenueTTM": 55064444000.0,
    "fcfTTM": 8948768000.0
   },
@@ -1101,6 +1173,7 @@
    "leverage": 1.734002444206525,
    "netIncomeLatest": -182379595.0,
    "netIncomeTTM": -182379595.0,
+   "netIncomeFY": -75250331.0,
    "revenueTTM": 3246077163.0,
    "fcfTTM": 506872543.0
   },
@@ -1111,11 +1184,12 @@
    "yearsAvailable": 3,
    "netIncomeGrowth": 0.1698210433485312,
    "revenueGrowth": 0.2917957503139339,
-   "roeAvg": 0.10517726525029823,
+   "roeAvg": 0.10517726525029822,
    "fcfAvg3": 1104365000.0,
    "leverage": 4.8669384385129,
    "netIncomeLatest": 680528000.0,
    "netIncomeTTM": 680528000.0,
+   "netIncomeFY": 818016000.0,
    "revenueTTM": 8759147000.0,
    "fcfTTM": 1550926000.0
   },
@@ -1126,11 +1200,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.3354235110942384,
    "revenueGrowth": -0.01783220227422666,
-   "roeAvg": 0.030035899584798825,
+   "roeAvg": 0.030035899584798832,
    "fcfAvg3": 40013666.666666664,
    "leverage": 1.219994557722099,
    "netIncomeLatest": 26993000.0,
    "netIncomeTTM": 26993000.0,
+   "netIncomeFY": 36746000.0,
    "revenueTTM": 502991000.0,
    "fcfTTM": 9166000.0
   },
@@ -1146,6 +1221,7 @@
    "leverage": 1.0527813715465466,
    "netIncomeLatest": 85777964.0,
    "netIncomeTTM": 85777964.0,
+   "netIncomeFY": 128925087.0,
    "revenueTTM": 456441850.0,
    "fcfTTM": 13186328.0
   },
@@ -1161,6 +1237,7 @@
    "leverage": 1.6555359817782236,
    "netIncomeLatest": 66149046.0,
    "netIncomeTTM": 66149046.0,
+   "netIncomeFY": 56062016.0,
    "revenueTTM": 781908292.0,
    "fcfTTM": -7157898.0
   },
@@ -1176,6 +1253,7 @@
    "leverage": 1.2595949046662331,
    "netIncomeLatest": 49065174.0,
    "netIncomeTTM": 49065174.0,
+   "netIncomeFY": 45775125.0,
    "revenueTTM": 309547809.0,
    "fcfTTM": 92082528.0
   },
@@ -1191,6 +1269,7 @@
    "leverage": 1.7253913652712158,
    "netIncomeLatest": 41636135.0,
    "netIncomeTTM": 41636135.0,
+   "netIncomeFY": 3196552.0,
    "revenueTTM": 527638597.0,
    "fcfTTM": 20691287.0
   },
@@ -1206,6 +1285,7 @@
    "leverage": 12.350108523879184,
    "netIncomeLatest": -69870601.0,
    "netIncomeTTM": -69870601.0,
+   "netIncomeFY": -40838914.0,
    "revenueTTM": 201260744.0,
    "fcfTTM": null
   },
@@ -1216,11 +1296,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.010770302050262748,
    "revenueGrowth": 0.009795200674224347,
-   "roeAvg": 0.06373663002964955,
+   "roeAvg": 0.06373663002964956,
    "fcfAvg3": 170872666.66666666,
    "leverage": 1.20938932201788,
    "netIncomeLatest": 173803000.0,
    "netIncomeTTM": 173803000.0,
+   "netIncomeFY": 165015000.0,
    "revenueTTM": 1007097000.0,
    "fcfTTM": null
   },
@@ -1236,6 +1317,7 @@
    "leverage": 1.4926629046762616,
    "netIncomeLatest": 485179758.0,
    "netIncomeTTM": 485179758.0,
+   "netIncomeFY": 482877524.0,
    "revenueTTM": 1406555096.0,
    "fcfTTM": 120349201.0
   },
@@ -1246,11 +1328,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.02735436196548957,
    "revenueGrowth": 0.04185609218690711,
-   "roeAvg": 0.17422586032798268,
+   "roeAvg": 0.17422586032798265,
    "fcfAvg3": 407049333.3333333,
    "leverage": 1.4793677634842883,
    "netIncomeLatest": 361941000.0,
    "netIncomeTTM": 361941000.0,
+   "netIncomeFY": 363683000.0,
    "revenueTTM": 1638931000.0,
    "fcfTTM": 341951000.0
   },
@@ -1266,6 +1349,7 @@
    "leverage": 1.1783278938824608,
    "netIncomeLatest": 230750120.0,
    "netIncomeTTM": 230750120.0,
+   "netIncomeFY": 259932859.0,
    "revenueTTM": 1104509348.0,
    "fcfTTM": 50449929.0
   },
@@ -1281,6 +1365,7 @@
    "leverage": 1.6041357549577664,
    "netIncomeLatest": -70467582.0,
    "netIncomeTTM": -70467582.0,
+   "netIncomeFY": -48512243.0,
    "revenueTTM": 856038350.0,
    "fcfTTM": -189835956.0
   },
@@ -1291,11 +1376,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.1504456846847686,
    "revenueGrowth": 0.014130260993779897,
-   "roeAvg": 0.0548636173912298,
+   "roeAvg": 0.054863617391229816,
    "fcfAvg3": 268581048.0,
    "leverage": 1.2233435479810995,
    "netIncomeLatest": 121739019.0,
    "netIncomeTTM": 121739019.0,
+   "netIncomeFY": 104467957.0,
    "revenueTTM": 1030556173.0,
    "fcfTTM": 253339010.0
   },
@@ -1311,6 +1397,7 @@
    "leverage": 1.4076130703521756,
    "netIncomeLatest": 218147000.0,
    "netIncomeTTM": 218147000.0,
+   "netIncomeFY": 202465000.0,
    "revenueTTM": 1350648000.0,
    "fcfTTM": -181853000.0
   },
@@ -1321,11 +1408,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.09600983058059942,
    "revenueGrowth": -0.03450482369587182,
-   "roeAvg": 0.02779614944650064,
+   "roeAvg": 0.027796149446500634,
    "fcfAvg3": 97050657.0,
    "leverage": 1.18104202740201,
    "netIncomeLatest": 14726962.0,
    "netIncomeTTM": 14726962.0,
+   "netIncomeFY": 37290045.0,
    "revenueTTM": 263138595.0,
    "fcfTTM": 76809849.0
   },
@@ -1341,6 +1429,7 @@
    "leverage": 2.0805670232810196,
    "netIncomeLatest": -213922574.0,
    "netIncomeTTM": -213922574.0,
+   "netIncomeFY": -206564677.0,
    "revenueTTM": 190715311.0,
    "fcfTTM": 43278528.0
   },
@@ -1356,6 +1445,7 @@
    "leverage": 1.1003211727607833,
    "netIncomeLatest": 184626596.0,
    "netIncomeTTM": 184626596.0,
+   "netIncomeFY": 207826625.0,
    "revenueTTM": 764684182.0,
    "fcfTTM": 129621990.0
   },
@@ -1371,6 +1461,7 @@
    "leverage": 6.990873681575181,
    "netIncomeLatest": 79129071.0,
    "netIncomeTTM": 79129071.0,
+   "netIncomeFY": 250097452.0,
    "revenueTTM": 10901164779.0,
    "fcfTTM": 455590292.0
   },
@@ -1386,6 +1477,7 @@
    "leverage": 1.6686129702939312,
    "netIncomeLatest": 850410316.0,
    "netIncomeTTM": 850410316.0,
+   "netIncomeFY": 822041282.0,
    "revenueTTM": 3372119277.0,
    "fcfTTM": 643765233.0
   },
@@ -1401,6 +1493,7 @@
    "leverage": 3.7546929556367408,
    "netIncomeLatest": 483128000.0,
    "netIncomeTTM": 483128000.0,
+   "netIncomeFY": 497002000.0,
    "revenueTTM": 7754444000.0,
    "fcfTTM": 266675000.0
   },
@@ -1416,6 +1509,7 @@
    "leverage": 2.317684753277326,
    "netIncomeLatest": 442975497.0,
    "netIncomeTTM": 442975497.0,
+   "netIncomeFY": 538268320.0,
    "revenueTTM": 4292862655.0,
    "fcfTTM": -67381701.0
   },
@@ -1426,11 +1520,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.17558882692504518,
    "revenueGrowth": 0.1847484588764876,
-   "roeAvg": 0.1629280074740582,
+   "roeAvg": 0.16292800747405817,
    "fcfAvg3": -89836457.0,
    "leverage": 1.6275946161395707,
    "netIncomeLatest": 299594722.0,
    "netIncomeTTM": 299594722.0,
+   "netIncomeFY": 318469575.0,
    "revenueTTM": 1661511747.0,
    "fcfTTM": -285868190.0
   },
@@ -1446,6 +1541,7 @@
    "leverage": 3.395633462863703,
    "netIncomeLatest": 24080834.0,
    "netIncomeTTM": 24080834.0,
+   "netIncomeFY": 24676360.0,
    "revenueTTM": 1732749469.0,
    "fcfTTM": 2241210.0
   },
@@ -1461,6 +1557,7 @@
    "leverage": 1.3966118792790814,
    "netIncomeLatest": 234096220.0,
    "netIncomeTTM": 234096220.0,
+   "netIncomeFY": 241859844.0,
    "revenueTTM": 1275250228.0,
    "fcfTTM": 54569604.0
   },
@@ -1476,6 +1573,7 @@
    "leverage": 2.6837140633849152,
    "netIncomeLatest": 35671445.0,
    "netIncomeTTM": 35671445.0,
+   "netIncomeFY": 45587606.0,
    "revenueTTM": 1026286090.0,
    "fcfTTM": 36033612.0
   },
@@ -1486,11 +1584,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.18980619607931049,
    "revenueGrowth": 0.11892115872031606,
-   "roeAvg": 0.09873597324539561,
+   "roeAvg": 0.0987359732453956,
    "fcfAvg3": 110904176.66666667,
    "leverage": 3.347068665563711,
    "netIncomeLatest": 138129163.0,
    "netIncomeTTM": 138129163.0,
+   "netIncomeFY": 301884250.0,
    "revenueTTM": 3188517095.0,
    "fcfTTM": null
   },
@@ -1506,6 +1605,7 @@
    "leverage": 10.119174536335944,
    "netIncomeLatest": -31285648.0,
    "netIncomeTTM": -31285648.0,
+   "netIncomeFY": -42172333.0,
    "revenueTTM": 3445185361.0,
    "fcfTTM": -2666009.0
   },
@@ -1521,6 +1621,7 @@
    "leverage": 1.2734952254031244,
    "netIncomeLatest": 109603402.0,
    "netIncomeTTM": 109603402.0,
+   "netIncomeFY": 100112096.0,
    "revenueTTM": 572100059.0,
    "fcfTTM": 125330149.0
   },
@@ -1531,11 +1632,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.11688700938235175,
    "revenueGrowth": 0.17561713189429318,
-   "roeAvg": 0.30352117217632396,
+   "roeAvg": 0.303521172176324,
    "fcfAvg3": 425559387.0,
    "leverage": 2.9549232248658335,
    "netIncomeLatest": 2498710645.0,
    "netIncomeTTM": 2498710645.0,
+   "netIncomeFY": 2401470273.0,
    "revenueTTM": 15245327791.0,
    "fcfTTM": 1716228445.0
   },
@@ -1551,6 +1653,7 @@
    "leverage": 2.022645876467633,
    "netIncomeLatest": 27544080.0,
    "netIncomeTTM": 27544080.0,
+   "netIncomeFY": 28439471.0,
    "revenueTTM": 786453170.0,
    "fcfTTM": 75062260.0
   },
@@ -1566,6 +1669,7 @@
    "leverage": 1.2455104865018005,
    "netIncomeLatest": 480585800.0,
    "netIncomeTTM": 480585800.0,
+   "netIncomeFY": 463803602.0,
    "revenueTTM": 1573574776.0,
    "fcfTTM": 346319776.0
   },
@@ -1581,6 +1685,7 @@
    "leverage": 1.7580486070745824,
    "netIncomeLatest": 115656025.0,
    "netIncomeTTM": 115656025.0,
+   "netIncomeFY": 97009465.0,
    "revenueTTM": 528485774.0,
    "fcfTTM": -46048360.0
   },
@@ -1596,6 +1701,7 @@
    "leverage": 2.6213291372077423,
    "netIncomeLatest": 199306000.0,
    "netIncomeTTM": 199306000.0,
+   "netIncomeFY": 290182000.0,
    "revenueTTM": 3253443000.0,
    "fcfTTM": -1042000.0
   },
@@ -1611,6 +1717,7 @@
    "leverage": 2.2319139707563,
    "netIncomeLatest": 112300282.0,
    "netIncomeTTM": 112300282.0,
+   "netIncomeFY": 236541397.0,
    "revenueTTM": 1545416025.0,
    "fcfTTM": -836380396.0
   },
@@ -1621,11 +1728,12 @@
    "yearsAvailable": 2,
    "netIncomeGrowth": 0.1967027713979992,
    "revenueGrowth": 0.05917064311974851,
-   "roeAvg": 0.23197900706566918,
+   "roeAvg": 0.2319790070656692,
    "fcfAvg3": 266927147.66666666,
    "leverage": 2.147720695904518,
    "netIncomeLatest": 253607862.0,
    "netIncomeTTM": 253607862.0,
+   "netIncomeFY": 266226640.0,
    "revenueTTM": 1589997768.0,
    "fcfTTM": 282983868.0
   },
@@ -1636,11 +1744,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.6554956489015102,
    "revenueGrowth": -0.08453605996580704,
-   "roeAvg": 0.04936728909257035,
+   "roeAvg": 0.049367289092570356,
    "fcfAvg3": 550186000.0,
    "leverage": 1.7240794559249613,
    "netIncomeLatest": 645303000.0,
    "netIncomeTTM": 645303000.0,
+   "netIncomeFY": 295965000.0,
    "revenueTTM": 1505804000.0,
    "fcfTTM": null
   },
@@ -1656,6 +1765,7 @@
    "leverage": 1.9107742385991489,
    "netIncomeLatest": 10959364000.0,
    "netIncomeTTM": 10959364000.0,
+   "netIncomeFY": 2431341000.0,
    "revenueTTM": 29359360000.0,
    "fcfTTM": 3262604000.0
   },
@@ -1671,6 +1781,7 @@
    "leverage": 1.657482471283972,
    "netIncomeLatest": 211584000.0,
    "netIncomeTTM": 211584000.0,
+   "netIncomeFY": 404709000.0,
    "revenueTTM": 2676909000.0,
    "fcfTTM": 73365000.0
   },
@@ -1681,11 +1792,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.11634257547098947,
-   "roeAvg": 0.006756257316832617,
+   "roeAvg": 0.006756257316832615,
    "fcfAvg3": 722333.3333333334,
    "leverage": 3.736950071811928,
    "netIncomeLatest": 126616000.0,
    "netIncomeTTM": 126616000.0,
+   "netIncomeFY": 58287000.0,
    "revenueTTM": 1993605000.0,
    "fcfTTM": 73565000.0
   },
@@ -1696,11 +1808,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.04747828116437347,
    "revenueGrowth": 0.13987609395714995,
-   "roeAvg": 0.08532777492518899,
+   "roeAvg": 0.08532777492518898,
    "fcfAvg3": 389558185.0,
    "leverage": 7.8204819605209455,
    "netIncomeLatest": 63408675.0,
    "netIncomeTTM": 63408675.0,
+   "netIncomeFY": 64285721.0,
    "revenueTTM": 12416343748.0,
    "fcfTTM": 534915448.0
   },
@@ -1716,6 +1829,7 @@
    "leverage": 2.214788381303755,
    "netIncomeLatest": -10250515.0,
    "netIncomeTTM": -10250515.0,
+   "netIncomeFY": -20042173.0,
    "revenueTTM": 37022948.0,
    "fcfTTM": null
   },
@@ -1726,11 +1840,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.26070532119231193,
-   "roeAvg": -0.1967952512540482,
+   "roeAvg": -0.19679525125404818,
    "fcfAvg3": -56118333.666666664,
    "leverage": 1.517777851438108,
    "netIncomeLatest": -52793393.0,
    "netIncomeTTM": -58220285.0,
+   "netIncomeFY": -52793393.0,
    "revenueTTM": 41719865.0,
    "fcfTTM": null
   },
@@ -1741,11 +1856,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.3127637706356792,
    "revenueGrowth": 0.09553263185910299,
-   "roeAvg": 0.20175459627331063,
+   "roeAvg": 0.20175459627331058,
    "fcfAvg3": 114645847.0,
    "leverage": 7.518830545721611,
    "netIncomeLatest": 67298599.0,
    "netIncomeTTM": 67298599.0,
+   "netIncomeFY": 188042598.0,
    "revenueTTM": 1585636630.0,
    "fcfTTM": -90579226.0
   },
@@ -1761,6 +1877,7 @@
    "leverage": 2.2660614425251566,
    "netIncomeLatest": -26577234.0,
    "netIncomeTTM": -26577234.0,
+   "netIncomeFY": -14813601.0,
    "revenueTTM": 1750773198.0,
    "fcfTTM": 172530330.0
   },
@@ -1776,6 +1893,7 @@
    "leverage": 1.5249246718506857,
    "netIncomeLatest": -103441000.0,
    "netIncomeTTM": -103441000.0,
+   "netIncomeFY": -126337000.0,
    "revenueTTM": 259043000.0,
    "fcfTTM": null
   },
@@ -1791,6 +1909,7 @@
    "leverage": 1.6012475181891392,
    "netIncomeLatest": -52922357.0,
    "netIncomeTTM": -52922357.0,
+   "netIncomeFY": 1010641.0,
    "revenueTTM": 174575754.0,
    "fcfTTM": null
   },
@@ -1806,6 +1925,7 @@
    "leverage": 2.1054691924432496,
    "netIncomeLatest": 198927678.0,
    "netIncomeTTM": 198927678.0,
+   "netIncomeFY": 272156844.0,
    "revenueTTM": 820720441.0,
    "fcfTTM": 38976388.0
   },
@@ -1816,11 +1936,12 @@
    "yearsAvailable": 3,
    "netIncomeGrowth": -0.09108065294338963,
    "revenueGrowth": 0.07181331481662045,
-   "roeAvg": 0.37985263418614923,
+   "roeAvg": 0.3798526341861492,
    "fcfAvg3": 453466393.0,
    "leverage": 2.186135819799114,
    "netIncomeLatest": 384658676.0,
    "netIncomeTTM": 384658676.0,
+   "netIncomeFY": 400155751.0,
    "revenueTTM": 1062486810.0,
    "fcfTTM": 577324678.0
   },
@@ -1831,11 +1952,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.3364908580850843,
    "revenueGrowth": 0.5568557183752736,
-   "roeAvg": 0.04165079719415244,
+   "roeAvg": 0.041650797194152434,
    "fcfAvg3": 487342154.6666667,
    "leverage": 1.4612304907668041,
    "netIncomeLatest": 358246199.0,
    "netIncomeTTM": 358246199.0,
+   "netIncomeFY": 364807954.0,
    "revenueTTM": 1392177473.0,
    "fcfTTM": 424201878.0
   },
@@ -1851,6 +1973,7 @@
    "leverage": 1.405410804379739,
    "netIncomeLatest": 514586473.0,
    "netIncomeTTM": 514586473.0,
+   "netIncomeFY": 474116690.0,
    "revenueTTM": 1401104127.0,
    "fcfTTM": -482277184.0
   },
@@ -1866,6 +1989,7 @@
    "leverage": 3.8036336174725003,
    "netIncomeLatest": -56556790.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -56556790.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -1881,6 +2005,7 @@
    "leverage": 1.1205767205361385,
    "netIncomeLatest": 7043844.0,
    "netIncomeTTM": 7043844.0,
+   "netIncomeFY": 6778423.0,
    "revenueTTM": 17116391.0,
    "fcfTTM": null
   },
@@ -1896,6 +2021,7 @@
    "leverage": 1.0886886789106427,
    "netIncomeLatest": -20729987.0,
    "netIncomeTTM": -20729987.0,
+   "netIncomeFY": -24924510.0,
    "revenueTTM": 0.0,
    "fcfTTM": null
   },
@@ -1911,6 +2037,7 @@
    "leverage": 1.8257575777384019,
    "netIncomeLatest": -15606206.0,
    "netIncomeTTM": -15606206.0,
+   "netIncomeFY": -8258896.0,
    "revenueTTM": 96651497.0,
    "fcfTTM": -23023177.0
   },
@@ -1926,6 +2053,7 @@
    "leverage": 2.682558204400483,
    "netIncomeLatest": 1177358143.0,
    "netIncomeTTM": 1177358143.0,
+   "netIncomeFY": 1080396042.0,
    "revenueTTM": 11664335361.0,
    "fcfTTM": 690700399.0
   },
@@ -1941,6 +2069,7 @@
    "leverage": 1.5655904262176132,
    "netIncomeLatest": 92546537.0,
    "netIncomeTTM": 92546537.0,
+   "netIncomeFY": 84484323.0,
    "revenueTTM": 853701131.0,
    "fcfTTM": 80457438.0
   },
@@ -1956,6 +2085,7 @@
    "leverage": 1.502990832663593,
    "netIncomeLatest": -13247603.0,
    "netIncomeTTM": -13247603.0,
+   "netIncomeFY": -4636829.0,
    "revenueTTM": 100474284.0,
    "fcfTTM": 7238190.0
   },
@@ -1971,6 +2101,7 @@
    "leverage": 1.6894631761030898,
    "netIncomeLatest": 63156885.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 63156885.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -1986,6 +2117,7 @@
    "leverage": 1.6828350080628767,
    "netIncomeLatest": 46602502.0,
    "netIncomeTTM": 62084244.0,
+   "netIncomeFY": 46602502.0,
    "revenueTTM": 528848428.0,
    "fcfTTM": null
   },
@@ -2001,6 +2133,7 @@
    "leverage": 1.3233198214577888,
    "netIncomeLatest": 30154307.0,
    "netIncomeTTM": 30154307.0,
+   "netIncomeFY": 33781506.0,
    "revenueTTM": 409587971.0,
    "fcfTTM": null
   },
@@ -2016,6 +2149,7 @@
    "leverage": 1.0816149123188326,
    "netIncomeLatest": 297228254.0,
    "netIncomeTTM": 297228254.0,
+   "netIncomeFY": 296062285.0,
    "revenueTTM": 419503131.0,
    "fcfTTM": null
   },
@@ -2026,11 +2160,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": null,
-   "roeAvg": -0.9045683161847142,
+   "roeAvg": -0.9045683161847141,
    "fcfAvg3": -35356764.666666664,
    "leverage": 8.625342490425597,
    "netIncomeLatest": -9947379.0,
    "netIncomeTTM": -9947379.0,
+   "netIncomeFY": -13027361.0,
    "revenueTTM": 858000.0,
    "fcfTTM": null
   },
@@ -2041,11 +2176,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.2657265390069814,
    "revenueGrowth": 0.09153539824960832,
-   "roeAvg": 0.16487033435932003,
+   "roeAvg": 0.16487033435932005,
    "fcfAvg3": 592611790.3333334,
    "leverage": 4.174994521309996,
    "netIncomeLatest": 270691759.0,
    "netIncomeTTM": 270691759.0,
+   "netIncomeFY": 269931705.0,
    "revenueTTM": 6653725827.0,
    "fcfTTM": 573127797.0
   },
@@ -2056,11 +2192,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.01981973116355018,
    "revenueGrowth": 0.031163992681807473,
-   "roeAvg": 0.2576619369123421,
+   "roeAvg": 0.2576619369123422,
    "fcfAvg3": 108700397.66666667,
    "leverage": 1.992612623616821,
    "netIncomeLatest": 270564603.0,
    "netIncomeTTM": 270564603.0,
+   "netIncomeFY": 159863374.0,
    "revenueTTM": 3316255561.0,
    "fcfTTM": 120171769.0
   },
@@ -2076,6 +2213,7 @@
    "leverage": 3.932492135749969,
    "netIncomeLatest": 161126215.0,
    "netIncomeTTM": 161126215.0,
+   "netIncomeFY": 321755662.0,
    "revenueTTM": 6496989327.0,
    "fcfTTM": 216891381.0
   },
@@ -2091,6 +2229,7 @@
    "leverage": 2.7128342276139152,
    "netIncomeLatest": 788079465.0,
    "netIncomeTTM": 788079465.0,
+   "netIncomeFY": 830737560.0,
    "revenueTTM": 10519418676.0,
    "fcfTTM": 1146151213.0
   },
@@ -2106,6 +2245,7 @@
    "leverage": 1.6320072642765204,
    "netIncomeLatest": 209254055.0,
    "netIncomeTTM": 209254055.0,
+   "netIncomeFY": 217605506.0,
    "revenueTTM": 1139978219.0,
    "fcfTTM": 392533200.0
   },
@@ -2121,6 +2261,7 @@
    "leverage": 1.0415633076467823,
    "netIncomeLatest": -14978878.0,
    "netIncomeTTM": -14978878.0,
+   "netIncomeFY": -11484632.0,
    "revenueTTM": 8503514.0,
    "fcfTTM": -16397569.0
   },
@@ -2131,11 +2272,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.1186066880517529,
    "revenueGrowth": -0.03786332971026196,
-   "roeAvg": -0.004405894666451009,
+   "roeAvg": -0.0044058946664510094,
    "fcfAvg3": -9741220.333333334,
    "leverage": 1.03681632984935,
    "netIncomeLatest": -184548.0,
    "netIncomeTTM": -184548.0,
+   "netIncomeFY": 4045639.0,
    "revenueTTM": 46157866.0,
    "fcfTTM": null
   },
@@ -2151,6 +2293,7 @@
    "leverage": 2.518264371755659,
    "netIncomeLatest": 1123761000.0,
    "netIncomeTTM": 1123761000.0,
+   "netIncomeFY": 1049192000.0,
    "revenueTTM": 11809148000.0,
    "fcfTTM": 1592302000.0
   },
@@ -2166,6 +2309,7 @@
    "leverage": 5.884685788023632,
    "netIncomeLatest": 458173718.0,
    "netIncomeTTM": 458173718.0,
+   "netIncomeFY": 421845770.0,
    "revenueTTM": 27880302419.0,
    "fcfTTM": 771001532.0
   },
@@ -2176,11 +2320,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.44244197127660645,
    "revenueGrowth": -0.07226564027431848,
-   "roeAvg": 0.04723075385791427,
+   "roeAvg": 0.04723075385791428,
    "fcfAvg3": -295960094.3333333,
    "leverage": 2.6631676148708547,
    "netIncomeLatest": -352697931.0,
    "netIncomeTTM": -352697931.0,
+   "netIncomeFY": -366275192.0,
    "revenueTTM": 2853236496.0,
    "fcfTTM": -757410785.0
   },
@@ -2191,11 +2336,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.2686361235190591,
-   "roeAvg": -0.08937503244801948,
+   "roeAvg": -0.08937503244801946,
    "fcfAvg3": -277806666.6666667,
    "leverage": 1.755694356647551,
    "netIncomeLatest": -151000000.0,
    "netIncomeTTM": -151000000.0,
+   "netIncomeFY": -8898000.0,
    "revenueTTM": 886625000.0,
    "fcfTTM": -150271000.0
   },
@@ -2206,11 +2352,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.7953826907526007,
-   "roeAvg": -2.235922706759161,
+   "roeAvg": -2.2359227067591614,
    "fcfAvg3": -17193000.0,
    "leverage": 7.563345689345929,
    "netIncomeLatest": -56853000.0,
    "netIncomeTTM": -56853000.0,
+   "netIncomeFY": -55021000.0,
    "revenueTTM": 3134393000.0,
    "fcfTTM": null
   },
@@ -2226,6 +2373,7 @@
    "leverage": null,
    "netIncomeLatest": -522866278.0,
    "netIncomeTTM": -522866278.0,
+   "netIncomeFY": -505506960.0,
    "revenueTTM": 5335929087.0,
    "fcfTTM": 332391228.0
   },
@@ -2236,11 +2384,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 3.6675253980010005,
    "revenueGrowth": 0.33228307263526835,
-   "roeAvg": 0.05003643012534405,
+   "roeAvg": 0.050036430125344054,
    "fcfAvg3": -519167000.0,
    "leverage": 1.6581891945569067,
    "netIncomeLatest": 1764072000.0,
    "netIncomeTTM": 1764072000.0,
+   "netIncomeFY": 2392828000.0,
    "revenueTTM": 2318738000.0,
    "fcfTTM": -345837000.0
   },
@@ -2256,6 +2405,7 @@
    "leverage": 1.8133829463500204,
    "netIncomeLatest": 305212000.0,
    "netIncomeTTM": 305212000.0,
+   "netIncomeFY": 345767000.0,
    "revenueTTM": 2521630000.0,
    "fcfTTM": 183225000.0
   },
@@ -2271,6 +2421,7 @@
    "leverage": 3.548662402351033,
    "netIncomeLatest": 138023395.0,
    "netIncomeTTM": 138023395.0,
+   "netIncomeFY": 180259347.0,
    "revenueTTM": 1629746329.0,
    "fcfTTM": -258077356.0
   },
@@ -2281,11 +2432,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.09237300935774473,
    "revenueGrowth": 0.21991281966506704,
-   "roeAvg": 0.1368732456751544,
+   "roeAvg": 0.13687324567515438,
    "fcfAvg3": 120476183.66666667,
    "leverage": 2.1802886589490256,
    "netIncomeLatest": 99884252.0,
    "netIncomeTTM": 99884252.0,
+   "netIncomeFY": 198085734.0,
    "revenueTTM": 1649262478.0,
    "fcfTTM": 465086802.0
   },
@@ -2301,6 +2453,7 @@
    "leverage": 2.7863496461309007,
    "netIncomeLatest": 781575000.0,
    "netIncomeTTM": 781575000.0,
+   "netIncomeFY": 697890000.0,
    "revenueTTM": 2046402000.0,
    "fcfTTM": 769841000.0
   },
@@ -2316,6 +2469,7 @@
    "leverage": 4.676719911665169,
    "netIncomeLatest": -28247540.0,
    "netIncomeTTM": -28247540.0,
+   "netIncomeFY": -526999611.0,
    "revenueTTM": 8225611208.0,
    "fcfTTM": -218435026.0
   },
@@ -2331,6 +2485,7 @@
    "leverage": 3.0270316035176874,
    "netIncomeLatest": 71036319.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 71036319.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2341,11 +2496,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.20517270613001326,
-   "roeAvg": -5.798191983748592,
+   "roeAvg": -5.798191983748593,
    "fcfAvg3": 13191623.333333334,
    "leverage": 22.29328763156112,
    "netIncomeLatest": -229313806.0,
    "netIncomeTTM": -229313806.0,
+   "netIncomeFY": -267344231.0,
    "revenueTTM": 447708660.0,
    "fcfTTM": -4169186.0
   },
@@ -2361,6 +2517,7 @@
    "leverage": 1.3116425551287247,
    "netIncomeLatest": 1418409000.0,
    "netIncomeTTM": 1418409000.0,
+   "netIncomeFY": 2143294000.0,
    "revenueTTM": 2757570000.0,
    "fcfTTM": 227581000.0
   },
@@ -2371,11 +2528,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.6255228007566391,
    "revenueGrowth": 0.08672473978554929,
-   "roeAvg": 0.017890400515182994,
+   "roeAvg": 0.017890400515182998,
    "fcfAvg3": 112524902.0,
    "leverage": 4.325420261211858,
    "netIncomeLatest": 18562945.0,
    "netIncomeTTM": 18562945.0,
+   "netIncomeFY": 15182009.0,
    "revenueTTM": 1173612379.0,
    "fcfTTM": 127177098.0
   },
@@ -2386,11 +2544,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.31101640067740544,
    "revenueGrowth": 0.0412076400875947,
-   "roeAvg": 0.0389944273343782,
+   "roeAvg": 0.038994427334378204,
    "fcfAvg3": -1005587333.3333334,
    "leverage": 1.9160939259018743,
    "netIncomeLatest": 1219488000.0,
    "netIncomeTTM": 1219488000.0,
+   "netIncomeFY": 1133920000.0,
    "revenueTTM": 4567304000.0,
    "fcfTTM": -498959000.0
   },
@@ -2406,6 +2565,7 @@
    "leverage": 2.0854068882822654,
    "netIncomeLatest": -8264573.0,
    "netIncomeTTM": -8264573.0,
+   "netIncomeFY": -34869460.0,
    "revenueTTM": 291876913.0,
    "fcfTTM": -403883678.0
   },
@@ -2421,6 +2581,7 @@
    "leverage": 2.2738953619774542,
    "netIncomeLatest": 19344612.0,
    "netIncomeTTM": 19344612.0,
+   "netIncomeFY": -18273204.0,
    "revenueTTM": 278744568.0,
    "fcfTTM": 216087967.0
   },
@@ -2431,11 +2592,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.12341173242306724,
    "revenueGrowth": 0.0309632302554399,
-   "roeAvg": 0.07995553301195953,
+   "roeAvg": 0.07995553301195951,
    "fcfAvg3": 1387442001.0,
    "leverage": 2.1825506708939044,
    "netIncomeLatest": 1165278653.0,
    "netIncomeTTM": 1165278653.0,
+   "netIncomeFY": 1266893372.0,
    "revenueTTM": 2266969472.0,
    "fcfTTM": 1401703074.0
   },
@@ -2451,6 +2613,7 @@
    "leverage": 5.220732542319713,
    "netIncomeLatest": 197291795.0,
    "netIncomeTTM": 197291795.0,
+   "netIncomeFY": 293305537.0,
    "revenueTTM": 2676654349.0,
    "fcfTTM": 204736238.0
   },
@@ -2461,11 +2624,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.1499519815515964,
    "revenueGrowth": 0.2696021147759091,
-   "roeAvg": 0.17574000377615656,
+   "roeAvg": 0.1757400037761566,
    "fcfAvg3": 83100780.33333333,
    "leverage": 2.290172998162136,
    "netIncomeLatest": 142908796.0,
    "netIncomeTTM": 142908796.0,
+   "netIncomeFY": 135255793.0,
    "revenueTTM": 651226551.0,
    "fcfTTM": 127731814.0
   },
@@ -2481,6 +2645,7 @@
    "leverage": 1.9181033093416466,
    "netIncomeLatest": 37570592.0,
    "netIncomeTTM": 37570592.0,
+   "netIncomeFY": 34490210.0,
    "revenueTTM": 75204422.0,
    "fcfTTM": null
   },
@@ -2491,11 +2656,12 @@
    "yearsAvailable": 2,
    "netIncomeGrowth": 0.42490643804309336,
    "revenueGrowth": 0.3077343189979542,
-   "roeAvg": 0.05100949530531226,
+   "roeAvg": 0.05100949530531224,
    "fcfAvg3": 1757578070.6666667,
    "leverage": 1.5769650214915707,
    "netIncomeLatest": 848087538.0,
    "netIncomeTTM": 848087538.0,
+   "netIncomeFY": 983389202.0,
    "revenueTTM": 2727583340.0,
    "fcfTTM": 2843087758.0
   },
@@ -2511,6 +2677,7 @@
    "leverage": 2.7199121303066955,
    "netIncomeLatest": 130031756.0,
    "netIncomeTTM": 130031756.0,
+   "netIncomeFY": 261922760.0,
    "revenueTTM": 1031469161.0,
    "fcfTTM": 37503954.0
   },
@@ -2521,11 +2688,12 @@
    "yearsAvailable": 2,
    "netIncomeGrowth": -0.2201047738718419,
    "revenueGrowth": 0.3006168641886111,
-   "roeAvg": 0.14019991955703745,
+   "roeAvg": 0.14019991955703748,
    "fcfAvg3": -141761015.0,
    "leverage": 1.6661189072526412,
    "netIncomeLatest": 102490134.0,
    "netIncomeTTM": 102490134.0,
+   "netIncomeFY": 280985787.0,
    "revenueTTM": 1507601015.0,
    "fcfTTM": null
   },
@@ -2536,11 +2704,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.0478201126427924,
    "revenueGrowth": 0.09539493474690608,
-   "roeAvg": 0.07519100780664909,
+   "roeAvg": 0.0751910078066491,
    "fcfAvg3": null,
    "leverage": 4.773699492314691,
    "netIncomeLatest": -55396872.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -55396872.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2556,6 +2725,7 @@
    "leverage": 2.3441962703933394,
    "netIncomeLatest": -13461064.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -13461064.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2571,6 +2741,7 @@
    "leverage": 1.0313618717208537,
    "netIncomeLatest": 7361969.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 7361969.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2586,6 +2757,7 @@
    "leverage": 1.4365548676225484,
    "netIncomeLatest": 13756614.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 13756614.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2601,6 +2773,7 @@
    "leverage": 1.5557225798088994,
    "netIncomeLatest": 33736012.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 33736012.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2616,6 +2789,7 @@
    "leverage": 1.436773831490714,
    "netIncomeLatest": 34024412.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 34024412.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2631,6 +2805,7 @@
    "leverage": 2.3384195171053297,
    "netIncomeLatest": -109894005.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -109894005.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2646,6 +2821,7 @@
    "leverage": 2.0875673252950837,
    "netIncomeLatest": -28361977.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -28361977.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2661,6 +2837,7 @@
    "leverage": 1.6362154877919886,
    "netIncomeLatest": -929455.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -929455.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2676,6 +2853,7 @@
    "leverage": 1.7255785093485723,
    "netIncomeLatest": 18387000.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 18387000.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2691,6 +2869,7 @@
    "leverage": 1.7747985450450867,
    "netIncomeLatest": 8725238.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 8725238.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2706,6 +2885,7 @@
    "leverage": 1.4128780852516114,
    "netIncomeLatest": 147389966.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 147389966.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2721,6 +2901,7 @@
    "leverage": 1.3479746261642267,
    "netIncomeLatest": 64598286.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 64598286.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2736,6 +2917,7 @@
    "leverage": 2.4187795381825166,
    "netIncomeLatest": 79251451.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 79251451.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2751,6 +2933,7 @@
    "leverage": 1.8887591327170727,
    "netIncomeLatest": -21006754.0,
    "netIncomeTTM": null,
+   "netIncomeFY": -21006754.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2766,6 +2949,7 @@
    "leverage": 1.802668716305877,
    "netIncomeLatest": 356829.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 356829.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2781,6 +2965,7 @@
    "leverage": 1.567396300758768,
    "netIncomeLatest": 103694624.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 103694624.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2796,6 +2981,7 @@
    "leverage": 1.649229217636835,
    "netIncomeLatest": 37465525.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 37465525.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2811,6 +2997,7 @@
    "leverage": 1.0096633726933917,
    "netIncomeLatest": 48961126.0,
    "netIncomeTTM": null,
+   "netIncomeFY": 48961126.0,
    "revenueTTM": null,
    "fcfTTM": null
   },
@@ -2826,6 +3013,7 @@
    "leverage": 2.616484447425853,
    "netIncomeLatest": 13446021000.0,
    "netIncomeTTM": 13446021000.0,
+   "netIncomeFY": 12974811000.0,
    "revenueTTM": 107195302000.0,
    "fcfTTM": -31684926000.0
   },
@@ -2841,6 +3029,7 @@
    "leverage": 2.1439230134643745,
    "netIncomeLatest": 55542752.0,
    "netIncomeTTM": 55542752.0,
+   "netIncomeFY": 42607602.0,
    "revenueTTM": 909690638.0,
    "fcfTTM": 128398623.0
   },
@@ -2856,6 +3045,7 @@
    "leverage": 1.8057529718932919,
    "netIncomeLatest": -60725831.0,
    "netIncomeTTM": -60725831.0,
+   "netIncomeFY": -77478271.0,
    "revenueTTM": 1045047297.0,
    "fcfTTM": 146245418.0
   },
@@ -2871,6 +3061,7 @@
    "leverage": 2.661099914249704,
    "netIncomeLatest": 301427801.0,
    "netIncomeTTM": 301427801.0,
+   "netIncomeFY": 313621296.0,
    "revenueTTM": 2632403467.0,
    "fcfTTM": 387968009.0
   },
@@ -2886,6 +3077,7 @@
    "leverage": 1.2964113127816543,
    "netIncomeLatest": 252658291.0,
    "netIncomeTTM": 252658291.0,
+   "netIncomeFY": 393348637.0,
    "revenueTTM": 3545481002.0,
    "fcfTTM": -174415780.0
   },
@@ -2901,6 +3093,7 @@
    "leverage": null,
    "netIncomeLatest": -68670638.0,
    "netIncomeTTM": -68670638.0,
+   "netIncomeFY": -64729123.0,
    "revenueTTM": 66311310.0,
    "fcfTTM": -9629653.0
   },
@@ -2916,6 +3109,7 @@
    "leverage": 4.413324862915379,
    "netIncomeLatest": -9423072.0,
    "netIncomeTTM": -9423072.0,
+   "netIncomeFY": -5169605.0,
    "revenueTTM": 96101186.0,
    "fcfTTM": 12380461.0
   },
@@ -2926,11 +3120,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.1746072917924978,
    "revenueGrowth": -0.0012527090272556052,
-   "roeAvg": 0.2008241059558747,
+   "roeAvg": 0.20082410595587472,
    "fcfAvg3": 98567259.0,
    "leverage": 2.6790132046863375,
    "netIncomeLatest": 56269037.0,
    "netIncomeTTM": 56269037.0,
+   "netIncomeFY": 47572833.0,
    "revenueTTM": 1070846897.0,
    "fcfTTM": 127800375.0
   },
@@ -2946,6 +3141,7 @@
    "leverage": 4.226455240643559,
    "netIncomeLatest": 300906000.0,
    "netIncomeTTM": 300906000.0,
+   "netIncomeFY": 219123000.0,
    "revenueTTM": 2745989000.0,
    "fcfTTM": 603920000.0
   },
@@ -2961,6 +3157,7 @@
    "leverage": 2.585217778732851,
    "netIncomeLatest": 19620876.0,
    "netIncomeTTM": 19620876.0,
+   "netIncomeFY": 11138948.0,
    "revenueTTM": 423168443.0,
    "fcfTTM": 32523539.0
   },
@@ -2976,6 +3173,7 @@
    "leverage": 1.9730004174726252,
    "netIncomeLatest": -12519065.0,
    "netIncomeTTM": -12519065.0,
+   "netIncomeFY": 72974832.0,
    "revenueTTM": 2718681160.0,
    "fcfTTM": 45280737.0
   },
@@ -2986,11 +3184,12 @@
    "yearsAvailable": 3,
    "netIncomeGrowth": 0.2273166446609911,
    "revenueGrowth": 0.14637008983421596,
-   "roeAvg": 0.18105664615072947,
+   "roeAvg": 0.1810566461507295,
    "fcfAvg3": 29667513.333333332,
    "leverage": 3.465847271286634,
    "netIncomeLatest": 49090188.0,
    "netIncomeTTM": 49090188.0,
+   "netIncomeFY": 41166865.0,
    "revenueTTM": 401883683.0,
    "fcfTTM": 35265127.0
   },
@@ -3006,6 +3205,7 @@
    "leverage": 1.5552061003246156,
    "netIncomeLatest": 152859000.0,
    "netIncomeTTM": 152859000.0,
+   "netIncomeFY": 130428000.0,
    "revenueTTM": 603359000.0,
    "fcfTTM": 62467000.0
   },
@@ -3021,6 +3221,7 @@
    "leverage": 1.2184101597018473,
    "netIncomeLatest": 8235829.0,
    "netIncomeTTM": 8235829.0,
+   "netIncomeFY": 4171932.0,
    "revenueTTM": 8368734.0,
    "fcfTTM": null
   },
@@ -3031,11 +3232,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.5026154673379508,
-   "roeAvg": -0.6535828563342022,
+   "roeAvg": -0.6535828563342023,
    "fcfAvg3": -32616434.333333332,
    "leverage": 4.364222778112682,
    "netIncomeLatest": -91759386.0,
    "netIncomeTTM": -91759386.0,
+   "netIncomeFY": -95871913.0,
    "revenueTTM": 11660838.0,
    "fcfTTM": null
   },
@@ -3051,6 +3253,7 @@
    "leverage": 1.63159798901646,
    "netIncomeLatest": -17967310.0,
    "netIncomeTTM": -17967310.0,
+   "netIncomeFY": -25352027.0,
    "revenueTTM": 1966084.0,
    "fcfTTM": null
   },
@@ -3066,6 +3269,7 @@
    "leverage": 1.2166384846380023,
    "netIncomeLatest": -4814072.0,
    "netIncomeTTM": -4814072.0,
+   "netIncomeFY": -8293137.0,
    "revenueTTM": 229134172.0,
    "fcfTTM": -55860607.0
   },
@@ -3081,6 +3285,7 @@
    "leverage": 1.8115316817977691,
    "netIncomeLatest": 39716305.0,
    "netIncomeTTM": 39716305.0,
+   "netIncomeFY": 81263378.0,
    "revenueTTM": 710297994.0,
    "fcfTTM": -53782205.0
   },
@@ -3096,6 +3301,7 @@
    "leverage": 1.7315231607795285,
    "netIncomeLatest": -25602992.0,
    "netIncomeTTM": -25602992.0,
+   "netIncomeFY": 2899572.0,
    "revenueTTM": 114223008.0,
    "fcfTTM": 5423752.0
   },
@@ -3111,6 +3317,7 @@
    "leverage": 1.9664122374465842,
    "netIncomeLatest": 14167027000.0,
    "netIncomeTTM": 14167027000.0,
+   "netIncomeFY": 14828030000.0,
    "revenueTTM": 79990055000.0,
    "fcfTTM": 5334200000.0
   },
@@ -3126,6 +3333,7 @@
    "leverage": 2.0380375418103145,
    "netIncomeLatest": 3659470000.0,
    "netIncomeTTM": 3659470000.0,
+   "netIncomeFY": 3466423000.0,
    "revenueTTM": 20373892000.0,
    "fcfTTM": 3068575000.0
   },
@@ -3136,11 +3344,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.10837990929981567,
    "revenueGrowth": 0.0550273922963016,
-   "roeAvg": 0.0719420469166653,
+   "roeAvg": 0.07194204691666528,
    "fcfAvg3": 968826000.0,
    "leverage": 2.6082112652715557,
    "netIncomeLatest": 787969000.0,
    "netIncomeTTM": 787969000.0,
+   "netIncomeFY": 603531000.0,
    "revenueTTM": 10946567000.0,
    "fcfTTM": null
   },
@@ -3156,6 +3365,7 @@
    "leverage": 1.8147954590176327,
    "netIncomeLatest": 259072173.0,
    "netIncomeTTM": 265513388.0,
+   "netIncomeFY": 259072173.0,
    "revenueTTM": 2027860393.0,
    "fcfTTM": -59888518.0
   },
@@ -3171,6 +3381,7 @@
    "leverage": 10.192117921034338,
    "netIncomeLatest": 85615117.0,
    "netIncomeTTM": 85615117.0,
+   "netIncomeFY": 96090151.0,
    "revenueTTM": 1472639754.0,
    "fcfTTM": 99729596.0
   },
@@ -3181,11 +3392,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": 0.1083098494459318,
-   "roeAvg": -0.1352468760126969,
+   "roeAvg": -0.13524687601269686,
    "fcfAvg3": -8909006.0,
    "leverage": 1.9013921720478448,
    "netIncomeLatest": -15128243.0,
    "netIncomeTTM": -15128243.0,
+   "netIncomeFY": -19619975.0,
    "revenueTTM": 58543485.0,
    "fcfTTM": -11216655.0
   },
@@ -3201,6 +3413,7 @@
    "leverage": 2.956553873424092,
    "netIncomeLatest": 1519605000.0,
    "netIncomeTTM": 1519605000.0,
+   "netIncomeFY": 1502536000.0,
    "revenueTTM": 13543885000.0,
    "fcfTTM": 637877000.0
   },
@@ -3211,11 +3424,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.28665326821846593,
    "revenueGrowth": 0.24875978570123958,
-   "roeAvg": 0.4120120019298648,
+   "roeAvg": 0.41201200192986487,
    "fcfAvg3": 2215433453.0,
    "leverage": 2.5893142890679814,
    "netIncomeLatest": 2393603452.0,
    "netIncomeTTM": 2393603452.0,
+   "netIncomeFY": 2090353004.0,
    "revenueTTM": 10595687717.0,
    "fcfTTM": 2882418041.0
   },
@@ -3226,11 +3440,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.010793819086444056,
    "revenueGrowth": 0.10019120098700585,
-   "roeAvg": 0.30814379032656236,
+   "roeAvg": 0.3081437903265624,
    "fcfAvg3": -181158680.0,
    "leverage": 2.791909440513177,
    "netIncomeLatest": 136488765.0,
    "netIncomeTTM": 136488765.0,
+   "netIncomeFY": 134194689.0,
    "revenueTTM": 1295085305.0,
    "fcfTTM": -177055747.0
   },
@@ -3241,11 +3456,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.40110354725478214,
    "revenueGrowth": 0.24052220194271312,
-   "roeAvg": 0.1748806013759017,
+   "roeAvg": 0.17488060137590172,
    "fcfAvg3": 1011144000.0,
    "leverage": 5.2389901258989795,
    "netIncomeLatest": 983853000.0,
    "netIncomeTTM": 983853000.0,
+   "netIncomeFY": 1103114000.0,
    "revenueTTM": 21236966000.0,
    "fcfTTM": 991510000.0
   },
@@ -3261,6 +3477,7 @@
    "leverage": 3.2461587564445606,
    "netIncomeLatest": 19748000.0,
    "netIncomeTTM": 19748000.0,
+   "netIncomeFY": 39841000.0,
    "revenueTTM": 559537000.0,
    "fcfTTM": -11194000.0
   },
@@ -3276,6 +3493,7 @@
    "leverage": 2.3151695896210427,
    "netIncomeLatest": 13618000.0,
    "netIncomeTTM": 13618000.0,
+   "netIncomeFY": 22708000.0,
    "revenueTTM": 1321647000.0,
    "fcfTTM": null
   },
@@ -3286,11 +3504,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.23445143446103411,
    "revenueGrowth": 0.2132202975200821,
-   "roeAvg": -0.03092959297885246,
+   "roeAvg": -0.03092959297885245,
    "fcfAvg3": -11561333.333333334,
    "leverage": 2.426342706364685,
    "netIncomeLatest": 103311000.0,
    "netIncomeTTM": 103311000.0,
+   "netIncomeFY": 41063000.0,
    "revenueTTM": 4361464000.0,
    "fcfTTM": 50893000.0
   },
@@ -3301,11 +3520,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.04770751349856406,
    "revenueGrowth": 0.04908622297059795,
-   "roeAvg": 0.011092218023962815,
+   "roeAvg": 0.011092218023962814,
    "fcfAvg3": -47413287.333333336,
    "leverage": 2.6085834170613724,
    "netIncomeLatest": -29140106.0,
    "netIncomeTTM": -29140106.0,
+   "netIncomeFY": 7406036.0,
    "revenueTTM": 544800437.0,
    "fcfTTM": -14558432.0
   },
@@ -3316,11 +3536,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.4128299091653347,
    "revenueGrowth": 0.002396778463235494,
-   "roeAvg": -0.18016782560480082,
+   "roeAvg": -0.1801678256048008,
    "fcfAvg3": -37019000.0,
    "leverage": 3.236926677192111,
    "netIncomeLatest": -72774000.0,
    "netIncomeTTM": -72774000.0,
+   "netIncomeFY": -91564000.0,
    "revenueTTM": 572409000.0,
    "fcfTTM": 52054000.0
   },
@@ -3331,11 +3552,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.5654527392770499,
    "revenueGrowth": -0.014052932619203151,
-   "roeAvg": -0.004664383334441262,
+   "roeAvg": -0.004664383334441261,
    "fcfAvg3": -235016666.66666666,
    "leverage": 3.0021851830229433,
    "netIncomeLatest": -15346000.0,
    "netIncomeTTM": -15346000.0,
+   "netIncomeFY": -175816000.0,
    "revenueTTM": 1357267000.0,
    "fcfTTM": -151714000.0
   },
@@ -3346,11 +3568,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 0.06057663579324779,
    "revenueGrowth": 0.2674841090885478,
-   "roeAvg": 0.007297410368850427,
+   "roeAvg": 0.007297410368850425,
    "fcfAvg3": 122022666.66666667,
    "leverage": 4.328393931220581,
    "netIncomeLatest": -12568000.0,
    "netIncomeTTM": -12568000.0,
+   "netIncomeFY": -43753000.0,
    "revenueTTM": 1438972000.0,
    "fcfTTM": 381328000.0
   },
@@ -3366,6 +3589,7 @@
    "leverage": 5.0561985119489385,
    "netIncomeLatest": 10468000.0,
    "netIncomeTTM": 10468000.0,
+   "netIncomeFY": 22177000.0,
    "revenueTTM": 949788000.0,
    "fcfTTM": 191075000.0
   },
@@ -3381,6 +3605,7 @@
    "leverage": 1.9403311472245977,
    "netIncomeLatest": -14115274.0,
    "netIncomeTTM": -14115274.0,
+   "netIncomeFY": -83626718.0,
    "revenueTTM": 875631184.0,
    "fcfTTM": -123300908.0
   },
@@ -3396,6 +3621,7 @@
    "leverage": 3.970794751493971,
    "netIncomeLatest": -110380000.0,
    "netIncomeTTM": -110380000.0,
+   "netIncomeFY": -41190000.0,
    "revenueTTM": 1151710000.0,
    "fcfTTM": -103864000.0
   },
@@ -3406,11 +3632,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": 1.038376412054371,
    "revenueGrowth": 0.17363779691319436,
-   "roeAvg": -0.00612839351904039,
+   "roeAvg": -0.006128393519040392,
    "fcfAvg3": -21652504.0,
    "leverage": 2.058663577450737,
    "netIncomeLatest": -81497030.0,
    "netIncomeTTM": -81497030.0,
+   "netIncomeFY": -45181301.0,
    "revenueTTM": 798206524.0,
    "fcfTTM": -152793751.0
   },
@@ -3426,6 +3653,7 @@
    "leverage": 2.948778788497752,
    "netIncomeLatest": -261026000.0,
    "netIncomeTTM": -261026000.0,
+   "netIncomeFY": -244444000.0,
    "revenueTTM": 1190764000.0,
    "fcfTTM": -205038000.0
   },
@@ -3441,6 +3669,7 @@
    "leverage": 1.85069928012186,
    "netIncomeLatest": -34948490.0,
    "netIncomeTTM": -34948490.0,
+   "netIncomeFY": -70317330.0,
    "revenueTTM": 587926651.0,
    "fcfTTM": -21728166.0
   },
@@ -3456,6 +3685,7 @@
    "leverage": 49.500831255195344,
    "netIncomeLatest": -159095000.0,
    "netIncomeTTM": -159095000.0,
+   "netIncomeFY": -256219000.0,
    "revenueTTM": 452214000.0,
    "fcfTTM": null
   },
@@ -3471,6 +3701,7 @@
    "leverage": 2.0858905251852766,
    "netIncomeLatest": 215437071.0,
    "netIncomeTTM": 215437071.0,
+   "netIncomeFY": 140044427.0,
    "revenueTTM": 2302298019.0,
    "fcfTTM": null
   },
@@ -3486,6 +3717,7 @@
    "leverage": 3.2027420578181522,
    "netIncomeLatest": 1106682000.0,
    "netIncomeTTM": 1106682000.0,
+   "netIncomeFY": 1079092000.0,
    "revenueTTM": 21496406000.0,
    "fcfTTM": -1973812000.0
   },
@@ -3501,6 +3733,7 @@
    "leverage": 5.27617722892225,
    "netIncomeLatest": 460453000.0,
    "netIncomeTTM": 460453000.0,
+   "netIncomeFY": 454981000.0,
    "revenueTTM": 5401411000.0,
    "fcfTTM": -638787000.0
   },
@@ -3516,6 +3749,7 @@
    "leverage": 1.5915154238030933,
    "netIncomeLatest": 10550434.0,
    "netIncomeTTM": 10550434.0,
+   "netIncomeFY": 10616871.0,
    "revenueTTM": 207145608.0,
    "fcfTTM": null
   },
@@ -3531,6 +3765,7 @@
    "leverage": 2.608721338566412,
    "netIncomeLatest": 139141000.0,
    "netIncomeTTM": 139141000.0,
+   "netIncomeFY": 126189000.0,
    "revenueTTM": 1503864000.0,
    "fcfTTM": 349022000.0
   },
@@ -3541,11 +3776,12 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": null,
    "revenueGrowth": -0.06658621308683466,
-   "roeAvg": -0.4431917871261824,
+   "roeAvg": -0.4431917871261823,
    "fcfAvg3": -43170666.666666664,
    "leverage": 2.6296875230413046,
    "netIncomeLatest": -97115000.0,
    "netIncomeTTM": -97115000.0,
+   "netIncomeFY": -120488000.0,
    "revenueTTM": 303265000.0,
    "fcfTTM": null
   },
@@ -3561,6 +3797,7 @@
    "leverage": 2.3820241737602617,
    "netIncomeLatest": 37870000.0,
    "netIncomeTTM": 37870000.0,
+   "netIncomeFY": 26640000.0,
    "revenueTTM": 623584000.0,
    "fcfTTM": 216656000.0
   },
@@ -3576,6 +3813,7 @@
    "leverage": 3.649242298059941,
    "netIncomeLatest": 39532000.0,
    "netIncomeTTM": 39532000.0,
+   "netIncomeFY": 37090000.0,
    "revenueTTM": 1819398000.0,
    "fcfTTM": null
   },
@@ -3591,6 +3829,7 @@
    "leverage": 1.915861306560614,
    "netIncomeLatest": -36257000.0,
    "netIncomeTTM": -36257000.0,
+   "netIncomeFY": -13279000.0,
    "revenueTTM": 336512000.0,
    "fcfTTM": 35630000.0
   },
@@ -3606,6 +3845,7 @@
    "leverage": 2.174873233440524,
    "netIncomeLatest": -32389000.0,
    "netIncomeTTM": -32389000.0,
+   "netIncomeFY": -6699000.0,
    "revenueTTM": 147157000.0,
    "fcfTTM": 24160000.0
   },
@@ -3621,8 +3861,10 @@
    "leverage": 1.3022698752517219,
    "netIncomeLatest": 350732049.0,
    "netIncomeTTM": 350732049.0,
+   "netIncomeFY": 246806413.0,
    "revenueTTM": 903900631.0,
    "fcfTTM": null
   }
- }
+ },
+ "metrics_rebuilt_at": "2026-12-07T07:12:27.264374+00:00"
 }

@@ -24,42 +24,6 @@
    "operatingCash": 88961972.0,
    "capex": -11215036.0,
    "fcf": 77746936.0
-  },
-  "2024": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2023": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2022": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
   }
  },
  "quarterly_summary": [
@@ -103,6 +67,20 @@
    "fcf": null
   },
   {
+   "period": "2025-09-30",
+   "revenue": 128093084.0,
+   "grossProfit": 34347295.0,
+   "operatingIncome": 28641944.0,
+   "netIncome": 25877563.0,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null,
+   "derived": true
+  },
+  {
    "period": "2025-06-30",
    "revenue": 88240593.0,
    "grossProfit": 21586578.0,
@@ -129,15 +107,51 @@
    "fcf": 38573327.0
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": 528848428.0,
+  "grossProfit": 114470132.0,
+  "operatingIncome": 73139749.0,
+  "netIncome": 62084244.0,
+  "operatingCash": null,
+  "capex": null,
+  "fcf": null,
+  "assets": 356796735.0,
+  "liabilities": 149503078.0,
+  "equity": 207293657.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 253072880.0,
+  "grossProfit": 50531792.0,
+  "operatingIncome": 29080325.0,
+  "netIncome": 22105199.0,
+  "operatingCash": 9654183.0,
+  "capex": -4555093.0,
+  "fcf": 5099090.0,
+  "assets": 356796735.0,
+  "liabilities": 149503078.0,
+  "equity": 207293657.0
+ },
  "metrics": {
   "latestYear": 2026,
+  "latestPeriod": "2026-FY",
+  "basis": "FY",
   "yearsAvailable": 2,
   "netIncomeGrowth": -0.29624013220431145,
   "revenueGrowth": -0.05392033030159504,
   "roeAvg": 0.31991193643402305,
   "fcfAvg3": 54648997.0,
   "leverage": 1.6828350080628767,
-  "netIncomeLatest": 46602502.0
+  "netIncomeLatest": 46602502.0,
+  "netIncomeTTM": 62084244.0,
+  "revenueTTM": 528848428.0,
+  "fcfTTM": null
  },
  "available": true
 }

@@ -1,18 +1,6 @@
 {
  "symbol": "8240",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 195443254.0,
    "grossProfit": null,
@@ -130,27 +118,64 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
+   "revenue": 46367468.0,
    "grossProfit": null,
    "operatingIncome": null,
-   "netIncome": null,
+   "netIncome": 2960052.0,
    "assets": null,
    "liabilities": null,
    "equity": null,
-   "operatingCash": null,
+   "operatingCash": 25643239.0,
    "capex": -1394596.0,
-   "fcf": null
+   "fcf": 24248643.0,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": 207145608.0,
+  "grossProfit": null,
+  "operatingIncome": null,
+  "netIncome": 10550434.0,
+  "operatingCash": -16834638.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 763650919.0,
+  "liabilities": 283824643.0,
+  "equity": 479826276.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 106328873.0,
+  "grossProfit": null,
+  "operatingIncome": null,
+  "netIncome": 3905586.0,
+  "operatingCash": 11461157.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 763650919.0,
+  "liabilities": 283824643.0,
+  "equity": 479826276.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-06-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
-  "netIncomeGrowth": -0.053920653679365715,
-  "revenueGrowth": 0.12703348287490535,
-  "roeAvg": 0.037106329715206374,
+  "netIncomeGrowth": -0.0481082503840119,
+  "revenueGrowth": 0.1265046797472289,
+  "roeAvg": 0.034082669542300124,
   "fcfAvg3": 24147522.666666668,
-  "leverage": 1.6568566438865475,
-  "netIncomeLatest": 10616871.0
+  "leverage": 1.5915154238030933,
+  "netIncomeLatest": 10550434.0,
+  "netIncomeTTM": 10550434.0,
+  "revenueTTM": 207145608.0,
+  "fcfTTM": null
  },
  "available": true
 }

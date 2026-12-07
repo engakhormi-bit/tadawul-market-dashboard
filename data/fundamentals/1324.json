@@ -1,67 +1,6 @@
 {
  "symbol": "1324",
- "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2025": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2024": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2023": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
-  "2022": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  }
- },
+ "annual_summary": {},
  "quarterly_summary": [
   {
    "period": "2026-06-30",
@@ -116,15 +55,36 @@
    "fcf": -13027733.0
   }
  ],
+ "ttm": null,
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 315782024.0,
+  "grossProfit": 43280064.0,
+  "operatingIncome": 18300813.0,
+  "netIncome": 15652966.0,
+  "operatingCash": 16885587.0,
+  "capex": -26328616.0,
+  "fcf": -9443029.0,
+  "assets": 614252301.0,
+  "liabilities": 199195922.0,
+  "equity": 400045250.0
+ },
  "metrics": {
   "latestYear": null,
+  "latestPeriod": null,
+  "basis": "FY",
   "yearsAvailable": 0,
   "netIncomeGrowth": null,
   "revenueGrowth": null,
   "roeAvg": null,
   "fcfAvg3": null,
   "leverage": null,
-  "netIncomeLatest": null
+  "netIncomeLatest": null,
+  "netIncomeTTM": null,
+  "revenueTTM": null,
+  "fcfTTM": null
  },
  "available": true
 }

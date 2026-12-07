@@ -1,18 +1,6 @@
 {
  "symbol": "3005",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 279057429.0,
    "grossProfit": 76967625.0,
@@ -142,15 +130,51 @@
    "fcf": null
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-09-30",
+  "startDate": "2025-12-31",
+  "quarters": 4,
+  "revenue": 309547809.0,
+  "grossProfit": 76033647.0,
+  "operatingIncome": 60581116.0,
+  "netIncome": 49065174.0,
+  "operatingCash": 106222363.0,
+  "capex": -14139835.0,
+  "fcf": 92082528.0,
+  "assets": 1127254843.0,
+  "liabilities": 232320417.0,
+  "equity": 894934426.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-09-30",
+  "quarters": 3,
+  "revenue": 226606482.0,
+  "grossProfit": 56339563.0,
+  "operatingIncome": 45405631.0,
+  "netIncome": 35905302.0,
+  "operatingCash": 80180384.0,
+  "capex": -13783587.0,
+  "fcf": 66396797.0,
+  "assets": 1127254843.0,
+  "liabilities": 232320417.0,
+  "equity": 894934426.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-09-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
-  "netIncomeGrowth": 0.2581027173313901,
-  "revenueGrowth": 0.08050090293279433,
-  "roeAvg": 0.03681443984969667,
-  "fcfAvg3": 44481301.333333336,
-  "leverage": 1.3473894579197727,
-  "netIncomeLatest": 45775125.0
+  "netIncomeGrowth": 0.22408401923923527,
+  "revenueGrowth": 0.09372770387613993,
+  "roeAvg": 0.04041663995203136,
+  "fcfAvg3": 61904886.0,
+  "leverage": 1.2595949046662331,
+  "netIncomeLatest": 49065174.0,
+  "netIncomeTTM": 49065174.0,
+  "revenueTTM": 309547809.0,
+  "fcfTTM": 92082528.0
  },
  "available": true
 }

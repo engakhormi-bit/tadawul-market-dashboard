@@ -1,18 +1,6 @@
 {
  "symbol": "2140",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 8685756.0,
    "grossProfit": -1249708.0,
@@ -130,27 +118,64 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
+   "revenue": 9001428.0,
+   "grossProfit": 6781439.0,
+   "operatingIncome": 346055.0,
+   "netIncome": 367362461.0,
    "assets": null,
    "liabilities": null,
    "equity": null,
-   "operatingCash": null,
+   "operatingCash": -26092910.0,
    "capex": -2212391.0,
-   "fcf": null
+   "fcf": -28305301.0,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": -83793414.0,
+  "grossProfit": -94766681.0,
+  "operatingIncome": -112603920.0,
+  "netIncome": -112644277.0,
+  "operatingCash": -203309860.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 1287517315.0,
+  "liabilities": 427966253.0,
+  "equity": 859551062.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": -57421529.0,
+  "grossProfit": -62680188.0,
+  "operatingIncome": -71547393.0,
+  "netIncome": -87226534.0,
+  "operatingCash": -119990353.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 1287517315.0,
+  "liabilities": 427966253.0,
+  "equity": 859551062.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-06-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": null,
   "revenueGrowth": -0.6804648577452052,
-  "roeAvg": -0.09662863833578385,
+  "roeAvg": -0.10351293633898102,
   "fcfAvg3": -183659068.66666666,
-  "leverage": 1.0933985928425416,
-  "netIncomeLatest": 359733625.0
+  "leverage": 1.4978950895647896,
+  "netIncomeLatest": -112644277.0,
+  "netIncomeTTM": -112644277.0,
+  "revenueTTM": -83793414.0,
+  "fcfTTM": null
  },
  "available": true
 }

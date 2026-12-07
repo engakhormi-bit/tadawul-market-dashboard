@@ -1,18 +1,6 @@
 {
  "symbol": "4140",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 0.0,
    "grossProfit": 0.0,
@@ -130,27 +118,64 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
+   "revenue": 0.0,
+   "grossProfit": 0.0,
+   "operatingIncome": -3778892.0,
+   "netIncome": -980996.0,
    "assets": null,
    "liabilities": null,
    "equity": null,
-   "operatingCash": null,
+   "operatingCash": -3518752.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": 0.0,
+  "grossProfit": 0.0,
+  "operatingIncome": -9426373.0,
+  "netIncome": -20729987.0,
+  "operatingCash": -10382108.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 106837463.0,
+  "liabilities": 8703382.0,
+  "equity": 98134081.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 0.0,
+  "grossProfit": 0.0,
+  "operatingIncome": -2024284.0,
+  "netIncome": -1888980.0,
+  "operatingCash": -6615577.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 106837463.0,
+  "liabilities": 8703382.0,
+  "equity": 98134081.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-06-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": null,
   "revenueGrowth": 8.284694143696267,
-  "roeAvg": -0.16141017781250408,
+  "roeAvg": -0.1713764351748639,
   "fcfAvg3": -21841628.666666668,
-  "leverage": 1.117113112545116,
-  "netIncomeLatest": -24924510.0
+  "leverage": 1.0886886789106427,
+  "netIncomeLatest": -20729987.0,
+  "netIncomeTTM": -20729987.0,
+  "revenueTTM": 0.0,
+  "fcfTTM": null
  },
  "available": true
 }

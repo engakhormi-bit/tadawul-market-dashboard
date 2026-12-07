@@ -1,18 +1,6 @@
 {
  "symbol": "7201",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 52976457.0,
    "grossProfit": 27560261.0,
@@ -130,27 +118,64 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
+   "revenue": 11356225.0,
+   "grossProfit": 4020974.0,
+   "operatingIncome": -3515253.0,
+   "netIncome": -3477959.0,
    "assets": null,
    "liabilities": null,
    "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
+   "operatingCash": 1488457.0,
+   "capex": -3153005.0,
+   "fcf": -1664548.0,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": 58543485.0,
+  "grossProfit": 32626583.0,
+  "operatingIncome": -8532166.0,
+  "netIncome": -15128243.0,
+  "operatingCash": 1318849.0,
+  "capex": -12535504.0,
+  "fcf": -11216655.0,
+  "assets": 196917956.0,
+  "liabilities": 93352811.0,
+  "equity": 103565145.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 27219909.0,
+  "grossProfit": 13461360.0,
+  "operatingIncome": -1248452.0,
+  "netIncome": -1683060.0,
+  "operatingCash": 3606439.0,
+  "capex": -4529813.0,
+  "fcf": -923374.0,
+  "assets": 196917956.0,
+  "liabilities": 93352811.0,
+  "equity": 103565145.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-06-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": null,
-  "revenueGrowth": 0.0905347382526851,
-  "roeAvg": -0.13253993084560414,
-  "fcfAvg3": -7078702.666666667,
-  "leverage": 1.9111329547140494,
-  "netIncomeLatest": -19619975.0
+  "revenueGrowth": 0.1083098494459318,
+  "roeAvg": -0.13524687601269686,
+  "fcfAvg3": -8909006.0,
+  "leverage": 1.9013921720478448,
+  "netIncomeLatest": -15128243.0,
+  "netIncomeTTM": -15128243.0,
+  "revenueTTM": 58543485.0,
+  "fcfTTM": -11216655.0
  },
  "available": true
 }

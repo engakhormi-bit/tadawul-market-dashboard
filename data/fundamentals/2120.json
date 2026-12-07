@@ -1,18 +1,6 @@
 {
  "symbol": "2120",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": -123451429.0,
    "grossProfit": null,
@@ -130,27 +118,64 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
+   "revenue": 15199428.0,
    "grossProfit": 15199428.0,
-   "operatingIncome": null,
-   "netIncome": null,
+   "operatingIncome": 8426707.0,
+   "netIncome": 5249937.0,
    "assets": null,
    "liabilities": null,
    "equity": null,
-   "operatingCash": null,
+   "operatingCash": -36866269.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-06-30",
+  "startDate": "2025-09-30",
+  "quarters": 4,
+  "revenue": -1310118.0,
+  "grossProfit": null,
+  "operatingIncome": -20397385.0,
+  "netIncome": -37467917.0,
+  "operatingCash": 9342607.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 1202895283.0,
+  "liabilities": 178609019.0,
+  "equity": 1024286264.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-06-30",
+  "quarters": 2,
+  "revenue": 31024515.0,
+  "grossProfit": null,
+  "operatingIncome": 22018247.0,
+  "netIncome": 14897278.0,
+  "operatingCash": -15589975.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 1202895283.0,
+  "liabilities": 178609019.0,
+  "equity": 1024286264.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-06-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": 0.7159642629562997,
   "revenueGrowth": 0.7177999366089298,
-  "roeAvg": 0.0849224814721433,
+  "roeAvg": 0.060622077834843156,
   "fcfAvg3": -35011515.0,
-  "leverage": 1.181348640291412,
-  "netIncomeLatest": -162508451.0
+  "leverage": 1.1743741230137204,
+  "netIncomeLatest": -37467917.0,
+  "netIncomeTTM": -37467917.0,
+  "revenueTTM": -1310118.0,
+  "fcfTTM": null
  },
  "available": true
 }

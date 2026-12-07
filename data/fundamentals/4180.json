@@ -1,18 +1,6 @@
 {
  "symbol": "4180",
  "annual_summary": {
-  "2026": {
-   "revenue": null,
-   "grossProfit": null,
-   "operatingIncome": null,
-   "netIncome": null,
-   "assets": null,
-   "liabilities": null,
-   "equity": null,
-   "operatingCash": null,
-   "capex": null,
-   "fcf": null
-  },
   "2025": {
    "revenue": 45183292.0,
    "grossProfit": 16765947.0,
@@ -140,17 +128,67 @@
    "operatingCash": null,
    "capex": -62829.0,
    "fcf": null
+  },
+  {
+   "period": "2025-03-31",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": -738857.0,
+   "fcf": null,
+   "derived": true
   }
  ],
+ "ttm": {
+  "period": "TTM",
+  "endDate": "2026-09-30",
+  "startDate": "2025-12-31",
+  "quarters": 4,
+  "revenue": 46157866.0,
+  "grossProfit": 17963372.0,
+  "operatingIncome": -7842444.0,
+  "netIncome": -184548.0,
+  "operatingCash": -1700993.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 498814919.0,
+  "liabilities": 17712428.0,
+  "equity": 481102491.0
+ },
+ "ytd": {
+  "period": "2026-YTD",
+  "endDate": "2026-09-30",
+  "quarters": 3,
+  "revenue": 33421106.0,
+  "grossProfit": 13217629.0,
+  "operatingIncome": -7152334.0,
+  "netIncome": 157390.0,
+  "operatingCash": -3528751.0,
+  "capex": null,
+  "fcf": null,
+  "assets": 498814919.0,
+  "liabilities": 17712428.0,
+  "equity": 481102491.0
+ },
  "metrics": {
   "latestYear": 2025,
+  "latestPeriod": "2026-09-30",
+  "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.1186066880517529,
-  "revenueGrowth": -0.0538572296209312,
-  "roeAvg": -0.005411469848098319,
+  "revenueGrowth": -0.03786332971026196,
+  "roeAvg": -0.0044058946664510094,
   "fcfAvg3": -9741220.333333334,
-  "leverage": 1.0413363754780451,
-  "netIncomeLatest": 4045639.0
+  "leverage": 1.03681632984935,
+  "netIncomeLatest": -184548.0,
+  "netIncomeTTM": -184548.0,
+  "revenueTTM": 46157866.0,
+  "fcfTTM": null
  },
  "available": true
 }

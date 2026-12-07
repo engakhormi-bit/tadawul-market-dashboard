@@ -957,21 +957,43 @@ function statementHTML(type) {
   if (fin === null || !fin.available) return '<p class="note">لا تتوفر قوائم مالية لهذه الشركة في مصدر البيانات.</p>';
 
   const years = yearsWithData(fin);
-  if (!years.length) return '<p class="note">لا توجد سنوات مالية مكتملة متاحة بعد.</p>';
+  if (!years.length && !fin.ttm) return '<p class="note">لا توجد سنوات مالية مكتملة متاحة بعد.</p>';
 
-  const sum = fin.annual_summary;
-  const cell = (y, k) => fmtM(sum[y][k]);
-  const row = (label, k) => `<tr><td>${label}</td>${years.map(y => "<td>" + cell(y, k) + "</td>").join("")}</tr>`;
-  const calcRow = (label, f, suffix) => `<tr><td>${label}</td>${years.map(y => {
-    const r = f(sum[y], y); return "<td>" + (r === null ? "—" : fmt(r, 1) + suffix) + "</td>";
+  /* Columns: TTM and current-year YTD (from quarterly data) + complete fiscal years */
+  const sum = Object.assign({}, fin.annual_summary);
+  const cols = [];
+  const qs = fin.quarterly_summary || [];
+  const ytd = fin.ytd;
+  if (ytd && ytd.quarters < 4) {
+    const yr = ytd.endDate.slice(0, 4), md = ytd.endDate.slice(5);
+    const prior = qs.filter(q => q.period.startsWith(String(yr - 1)) && q.period.slice(5) <= md);
+    sum["__ytdPrev"] = prior.length === ytd.quarters ? prior.reduce((acc, q) => {
+      ["revenue", "grossProfit", "operatingIncome", "netIncome", "operatingCash", "capex", "fcf"].forEach(k => {
+        acc[k] = isNum(acc[k]) && isNum(q[k]) ? acc[k] + q[k] : null;
+      });
+      return acc;
+    }, { revenue: 0, grossProfit: 0, operatingIncome: 0, netIncome: 0, operatingCash: 0, capex: 0, fcf: 0 }) : null;
+    sum["__ytd"] = ytd;
+    cols.push({ id: "__ytd", label: yr + " حتى تاريخه<br><span class='tiny'>" + (ytd.quarters * 3) + " أشهر حتى " + ytd.endDate + "</span>", prev: "__ytdPrev" });
+  }
+  if (fin.ttm) {
+    sum["__ttm"] = fin.ttm;
+    cols.push({ id: "__ttm", label: "آخر 12 شهراً (TTM)<br><span class='tiny'>حتى " + fin.ttm.endDate + "</span>", prev: null });
+  }
+  years.forEach(y => cols.push({ id: y, label: y, prev: String(Number(y) - 1) }));
+
+  const cell = (c, k) => fmtM(sum[c.id] ? sum[c.id][k] : null);
+  const row = (label, k) => `<tr><td>${label}</td>${cols.map(c => "<td>" + cell(c, k) + "</td>").join("")}</tr>`;
+  const calcRow = (label, f, suffix) => `<tr><td>${label}</td>${cols.map(c => {
+    const r = sum[c.id] ? f(sum[c.id], c) : null; return "<td>" + (r === null ? "—" : fmt(r, 1) + suffix) + "</td>";
   }).join("")}</tr>`;
 
-  const growth = (k) => (r, y) => {
-    const prev = sum[String(Number(y) - 1)];
+  const growth = (k) => (r, c) => {
+    const prev = c.prev ? sum[c.prev] : null;
     return prev && isNum(prev[k]) && prev[k] > 0 && isNum(r[k]) ? (r[k] / prev[k] - 1) * 100 : null;
   };
 
-  const head = `<thead><tr><th>البند (مليون ريال)</th>${years.map(y => "<th>" + y + "</th>").join("")}</tr></thead>`;
+  const head = `<thead><tr><th>البند (مليون ريال)</th>${cols.map(c => "<th>" + c.label + "</th>").join("")}</tr></thead>`;
   let title = "", body = "", extra = "";
 
   if (type === "income") {
@@ -981,18 +1003,19 @@ function statementHTML(type) {
       calcRow("هامش صافي الربح", r => isNum(r.netIncome) && r.revenue > 0 ? r.netIncome / r.revenue * 100 : null, "%") +
       calcRow("نمو صافي الربح", growth("netIncome"), "%");
 
-    const q = (fin.quarterly_summary || []).filter(r => isNum(r.revenue) || isNum(r.netIncome)).slice(0, 4);
+    const q = (fin.quarterly_summary || []).filter(r => isNum(r.revenue) || isNum(r.netIncome)).slice(0, 5);
     if (q.length) {
       extra = `<h2>آخر الأرباع</h2><div class="wrap"><table class="financeTable">
-        <thead><tr><th>البند (مليون ريال)</th>${q.map(r => "<th>" + escapeHtml(r.period) + "</th>").join("")}</tr></thead>
+        <thead><tr><th>البند (مليون ريال)</th>${q.map(r => "<th>" + escapeHtml(r.period) + (r.derived ? " *" : "") + "</th>").join("")}</tr></thead>
         <tbody><tr><td>الإيرادات</td>${q.map(r => "<td>" + fmtM(r.revenue) + "</td>").join("")}</tr>
-        <tr><td>صافي الربح</td>${q.map(r => "<td>" + fmtM(r.netIncome) + "</td>").join("")}</tr></tbody></table></div>`;
+        <tr><td>صافي الربح</td>${q.map(r => "<td>" + fmtM(r.netIncome) + "</td>").join("")}</tr></tbody></table></div>
+        ${q.some(r => r.derived) ? '<p class="tiny">* ربع مشتق = السنة المالية الكاملة − الأرباع الثلاثة المعلنة (المصدر لم يوفّره مباشرة).</p>' : ""}`;
     }
   } else if (type === "balance") {
     title = "الميزانية العمومية";
     body = row("إجمالي الأصول", "assets") + row("إجمالي الالتزامات", "liabilities") + row("حقوق المساهمين", "equity") +
       calcRow("الرافعة (أصول ÷ حقوق)", r => r.assets > 0 && r.equity > 0 ? r.assets / r.equity : null, "×") +
-      calcRow("العائد على حقوق المساهمين", r => isNum(r.netIncome) && r.equity > 0 ? r.netIncome / r.equity * 100 : null, "%");
+      calcRow("العائد على حقوق المساهمين", (r, c) => c.id === "__ytd" ? null : isNum(r.netIncome) && r.equity > 0 ? r.netIncome / r.equity * 100 : null, "%");
   } else {
     title = "التدفقات النقدية";
     body = row("التدفق التشغيلي", "operatingCash") + row("الإنفاق الرأسمالي", "capex") + row("التدفق النقدي الحر", "fcf");
@@ -1002,7 +1025,7 @@ function statementHTML(type) {
   }
 
   return `<h2>${title}</h2><div class="wrap"><table class="financeTable">${head}<tbody>${body}</tbody></table></div>
-    <p class="note">الأرقام الفارغة (—) تعني أن المصدر لم يوفّر القيمة، وليست صفراً.</p>${extra}`;
+    <p class="note">الأرقام الفارغة (—) تعني أن المصدر لم يوفّر القيمة، وليست صفراً. عمود «آخر 12 شهراً» = مجموع آخر أربعة أرباع (والميزانية من آخر ربع)، وعمود «حتى تاريخه» يُقارَن بالفترة نفسها من العام السابق.</p>${extra}`;
 }
 
 /* ---------- fair value ---------- */
@@ -1062,6 +1085,9 @@ function valuationHTML() {
       <button id="aReset" class="small">إعادة الضبط</button>
     </div>
     <p class="tiny">مصدر النمو: ${escapeHtml(inp.growth.source)}.</p>
+    <p class="tiny">أساس البيانات: ${inp.basis === "TTM"
+      ? "آخر 12 شهراً حتى " + escapeHtml(inp.latestPeriod) + " (يشمل أرباع " + escapeHtml(String(inp.latestPeriod).slice(0, 4)) + " المعلنة)"
+      : "آخر سنة مالية مكتملة (لا تتوفر أرباع كافية لحساب TTM)"} — EPS المستخدم: ${fmt(inp.eps)} (${escapeHtml(inp.epsSource)}).</p>
 
     <div class="valuationGrid">${cards}</div>
 

@@ -98,7 +98,7 @@
     }
     var g = fin ? num(fin.netIncomeGrowth) : null;
     if (g === null) return { value: 4, source: "افتراضي (لا يوجد تاريخ كافٍ)" };
-    return { value: clamp(g * 100, 0, a.growthCap), source: "معدل نمو الأرباح التاريخي (محدود بين 0 و " + a.growthCap + "%)" };
+    return { value: clamp(g * 100, 0, a.growthCap), source: "معدل نمو الأرباح التاريخي" + (fin && fin.basis === "TTM" ? " شاملاً آخر 12 شهراً حتى " + fin.latestPeriod : "") + " (محدود بين 0 و " + a.growthCap + "%)" };
   }
 
   function compute(stock, fin, ctx, opts) {
@@ -106,12 +106,23 @@
     var price = num(stock.price);
     var financial = isFinancial(stock, fin);
 
-    var eps = num(stock.eps);
+    var shares = num(stock.sharesOutstanding) || (num(stock.marketCap) > 0 && price > 0 ? stock.marketCap / price : null);
+
+    /* EPS: prefer trailing-twelve-months from the latest quarters (includes
+       2026), fall back to the market feed. Guard against share-count errors. */
+    var epsFeed = num(stock.eps);
+    var eps = epsFeed, epsSource = "ربحية السهم من مصدر السوق";
+    var niTTM = fin ? num(fin.netIncomeTTM) : null;
+    if (niTTM !== null && shares > 0 && fin.basis === "TTM") {
+      var epsTTM = niTTM / shares;
+      var ok = epsFeed === null || epsFeed <= 0 || epsTTM <= 0 ||
+               (epsTTM / epsFeed > 0.5 && epsTTM / epsFeed < 2);
+      if (ok) { eps = epsTTM; epsSource = "ربحية آخر 12 شهراً (TTM حتى " + fin.latestPeriod + ")"; }
+    }
     var pb = num(stock.pb);
     var bvps = pb > 0 && price > 0 ? price / pb : num(stock.bookValue);
     var dy = num(stock.dividendYield);
     var dps = dy > 0 && price > 0 ? price * dy / 100 : null;
-    var shares = num(stock.sharesOutstanding) || (num(stock.marketCap) > 0 && price > 0 ? stock.marketCap / price : null);
 
     var g = growthPct(fin, a);
     var ke = a.costOfEquity;
@@ -119,7 +130,7 @@
     var gLong = Math.min(g.value, 4, ke - 1);       // long-run growth for Gordon models
 
     var roe = fin && num(fin.roeAvg) !== null ? num(fin.roeAvg) : num(stock.roe);
-    var roeSource = fin && num(fin.roeAvg) !== null ? "متوسط ROE التاريخي" : "ROE الحالي";
+    var roeSource = fin && num(fin.roeAvg) !== null ? (fin.basis === "TTM" ? "متوسط ROE (سنوات + TTM)" : "متوسط ROE التاريخي") : "ROE الحالي";
     if (roe !== null) roe = clamp(roe, 0.03, 0.30);
 
     var peer = peerPE(stock, financial, ctx);
@@ -154,14 +165,14 @@
         dcf = pv / shares;
       }
       add("dcf", dcf, {
-        ok: "متوسط التدفق النقدي الحر لآخر 3 سنوات، نمو يتلاشى من " + g.value.toFixed(1) + "% إلى " + tg + "%، خصم " + ke + "%.",
+        ok: (fin && fin.basis === "TTM" ? "متوسط التدفق النقدي الحر (TTM + آخر سنتين ماليتين)" : "متوسط التدفق النقدي الحر لآخر 3 سنوات") + "، نمو يتلاشى من " + g.value.toFixed(1) + "% إلى " + tg + "%، خصم " + ke + "%.",
         missing: "يتطلب تدفقاً نقدياً حراً موجباً وعدد أسهم."
       });
     }
 
     /* Peer P/E */
     add("pe", eps > 0 && peer.value ? eps * peer.value : null, {
-      ok: "EPS × " + (peer.value ? peer.value.toFixed(1) : "—") + " (" + peer.label + ").",
+      ok: "EPS " + (eps ? eps.toFixed(2) : "—") + " × " + (peer.value ? peer.value.toFixed(1) : "—") + " (" + peer.label + ").",
       missing: "يتطلب ربحية موجبة للسهم."
     });
 
@@ -185,7 +196,7 @@
     /* Graham number */
     var gn = eps > 0 && bvps > 0 ? Math.sqrt(22.5 * eps * bvps) : null;
     add("graham", gn, {
-      ok: "√(22.5 × EPS × القيمة الدفترية للسهم).",
+      ok: "√(22.5 × EPS × القيمة الدفترية للسهم) — " + epsSource + ".",
       missing: "يتطلب ربحية وقيمة دفترية موجبتين."
     });
 
@@ -213,7 +224,7 @@
       margin: margin,
       confidence: confidence,
       verdict: verdict(margin, n),
-      inputs: { price: price, eps: eps, bvps: bvps, dps: dps, shares: shares, growth: g, ke: ke, terminalGrowth: tg, roe: roe, peerPE: peer }
+      inputs: { price: price, eps: eps, epsSource: epsSource, basis: fin ? fin.basis : null, latestPeriod: fin ? fin.latestPeriod : null, bvps: bvps, dps: dps, shares: shares, growth: g, ke: ke, terminalGrowth: tg, roe: roe, peerPE: peer }
     };
   }
 

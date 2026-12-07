@@ -128,6 +128,19 @@
    "operatingCash": 153019539.0,
    "capex": -92692252.0,
    "fcf": 60327287.0
+  },
+  {
+   "period": "2025-03-31",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
   }
  ],
  "ttm": {

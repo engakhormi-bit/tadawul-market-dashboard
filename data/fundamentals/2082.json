@@ -120,13 +120,27 @@
    "period": "2025-06-30",
    "revenue": 1747464000.0,
    "grossProfit": null,
-   "operatingIncome": null,
+   "operatingIncome": 285614000.0,
    "netIncome": 481826000.0,
    "assets": 60887875000.0,
    "liabilities": 36919457000.0,
    "equity": 21472378000.0,
    "operatingCash": null,
    "capex": -1233092000.0,
+   "fcf": null,
+   "derived": true
+  },
+  {
+   "period": "2025-03-31",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": 869954000.0,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
    "fcf": null
   }
  ],

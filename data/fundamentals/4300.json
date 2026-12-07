@@ -128,6 +128,19 @@
    "operatingCash": null,
    "capex": null,
    "fcf": null
+  },
+  {
+   "period": "2025-03-31",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
   }
  ],
  "ttm": {
@@ -168,7 +181,7 @@
   "yearsAvailable": 4,
   "netIncomeGrowth": 0.31101640067740544,
   "revenueGrowth": 0.0412076400875947,
-  "roeAvg": 0.038994427334378204,
+  "roeAvg": 0.0389944273343782,
   "fcfAvg3": -1005587333.3333334,
   "leverage": 1.9160939259018743,
   "netIncomeLatest": 1219488000.0,

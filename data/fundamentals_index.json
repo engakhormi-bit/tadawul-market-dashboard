@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-07T11:25:31.590008+00:00",
+ "updated_at": "2026-12-09T12:04:26.200640+00:00",
  "source": "Yahoo Finance",
  "coverage_note": "Availability depends on Yahoo Finance coverage. Missing values are null, not zero.",
  "statistics": {
@@ -3008,7 +3008,7 @@
    "yearsAvailable": 4,
    "netIncomeGrowth": -0.03324662932809175,
    "revenueGrowth": 0.12007469123531922,
-   "roeAvg": 0.04575720666193299,
+   "roeAvg": 0.052249428418336574,
    "fcfAvg3": -29079720000.0,
    "leverage": 2.616484447425853,
    "netIncomeLatest": 13446021000.0,

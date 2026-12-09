@@ -335,6 +335,8 @@ def build_index_record(summary, ttm=None):
         "netIncomeGrowth": cagr(net),
         "revenueGrowth": cagr(rev),
         "roeAvg": sum(roes) / len(roes) if roes else None,
+        "roeMin": min(roes) if roes else None,
+        "roeCount": len(roes),
         "fcfAvg3": sum(recent_fcf) / len(recent_fcf) if recent_fcf else None,
         "leverage": leverage,
         "netIncomeLatest": latest.get("netIncome") if latest else None,

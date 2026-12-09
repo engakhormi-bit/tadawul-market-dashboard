@@ -79,6 +79,8 @@
   "netIncomeGrowth": null,
   "revenueGrowth": null,
   "roeAvg": null,
+  "roeMin": null,
+  "roeCount": 0,
   "fcfAvg3": null,
   "leverage": null,
   "netIncomeLatest": null,

@@ -171,6 +171,8 @@
   "netIncomeGrowth": null,
   "revenueGrowth": 0.13457762810590568,
   "roeAvg": -0.7863998205886626,
+  "roeMin": -3.1564037220216603,
+  "roeCount": 5,
   "fcfAvg3": -14767544.0,
   "leverage": 12.350108523879184,
   "netIncomeLatest": -69870601.0,

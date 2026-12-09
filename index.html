@@ -640,7 +640,7 @@ let ctx = null;
 let valuations = {};
 let selected = null;
 let currentTab = "overview";
-let assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+let assumptions = { costOfEquity: 9.5, terminalGrowth: 2.5, growthOverride: null };
 const finCache = {};
 const histCache = {};
 const techCache = {};
@@ -898,7 +898,7 @@ function openStock(symbol, tab) {
   selected = (payload.stocks || []).find(s => String(s.symbol) === String(symbol));
   if (!selected) return;
 
-  assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+  assumptions = { costOfEquity: 9.5, terminalGrowth: 2.5, growthOverride: null };
   currentTab = tab || "overview";
 
   $("modalStockName").textContent = nameOf(selected);
@@ -1192,6 +1192,7 @@ function valuationHTML() {
 
       <div style="margin-top:15px">القيمة العادلة (وسيط النماذج المعتمدة)</div>
       <div class="fairNumber">${v.base ? fmt(v.base) + " ريال" : "—"}</div>
+      ${inp.targetMean ? `<div class="tiny" style="margin-top:6px">مرجع للمقارنة — متوسط السعر المستهدف للمحللين: <b>${fmt(inp.targetMean)} ريال</b> (${inp.analysts || "؟"} محلل) — لا يدخل في حساب الوسيط.</div>` : ""}
       ${v.base ? `<div class="tiny">النطاق: ${fmt(v.low)} – ${fmt(v.high)} ريال — درجة الثقة: ${escapeHtml(v.confidence)} (${v.count} نماذج)</div>` : ""}
 
       <div class="safety">هامش الأمان:
@@ -1204,7 +1205,7 @@ function valuationHTML() {
 
     <p class="note">
       ملاحظة: النتائج تعتمد على البيانات المتاحة والافتراضات أعلاه، والنماذج التي تخرج عن ‎⅓–2.5×‎ السعر تُعرض باهتة ولا تدخل في الوسيط.
-      الجدول الرئيسي يستخدم الافتراضات الأصلية (خصم 10% ونمو نهائي 2.5%).
+      الجدول الرئيسي يستخدم الافتراضات الأصلية (خصم 9.5% ونمو نهائي 2.5%).
       القيمة العادلة ليست سعراً مضموناً ولا توصية شراء أو بيع.
     </p>`;
 }
@@ -1556,7 +1557,7 @@ $("modalBody").addEventListener("click", e => {
   const tab = e.target.closest("button[data-tab]");
   if (tab) { currentTab = tab.dataset.tab; renderTab(); return; }
   if (e.target.id === "aReset") {
-    assumptions = { costOfEquity: 10, terminalGrowth: 2.5, growthOverride: null };
+    assumptions = { costOfEquity: 9.5, terminalGrowth: 2.5, growthOverride: null };
     renderTab();
   }
 });

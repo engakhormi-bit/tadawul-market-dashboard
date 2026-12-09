@@ -10,15 +10,18 @@
 (function (root) {
   "use strict";
 
-  var DEFAULTS = { costOfEquity: 10, terminalGrowth: 2.5, growthCap: 10, growthOverride: null };
+  var DEFAULTS = { costOfEquity: 9.5, terminalGrowth: 2.5, growthCap: 10, growthOverride: null };
 
   var BANK_CODES = ["1010", "1020", "1030", "1050", "1060", "1080", "1120", "1140", "1150", "1180"];
 
   var MODEL_NAMES = {
     dcf: "التدفقات النقدية المخصومة (DCF)",
     pe: "مكرر الربحية للقطاع (P/E)",
-    pb: "القيمة الدفترية المبررة (P/B)",
-    ddm: "خصم التوزيعات (DDM)",
+    pb: "الدخل المتبقي (القيمة الدفترية المبررة)",
+    peg: "مكرر الربحية المعدَّل بالنمو (PEG)",
+    fpe: "مكرر الأرباح المتوقعة (Forward P/E)",
+    pbroe: "P/B المستنتج من علاقة السوق بالعائد على الحقوق",
+    ddm: "خصم التوزيعات على مرحلتين (DDM)",
     graham: "رقم جراهام"
   };
 
@@ -79,11 +82,67 @@
       if (valid.length >= 6) bySector[k] = pe(groups[k]);
     });
 
-    return { marketPE: all, typePE: byType, sectorPE: bySector };
+    var industryPE = {};
+    var byInd = {};
+    rows.forEach(function (r) {
+      var k = r.s.industry || "";
+      if (!k) return;
+      (byInd[k] = byInd[k] || []).push(r);
+    });
+    Object.keys(byInd).forEach(function (k) {
+      var valid = byInd[k].filter(function (r) { var p = num(r.s.pe); return p > 3 && p < 40; });
+      if (valid.length >= 5) industryPE[k] = pe(byInd[k]);
+    });
+
+    /* Market-implied P/B = a + b × ROE, fitted separately for financial and
+       operating companies (OLS, outliers beyond 2σ removed once). */
+    function fit(list) {
+      var pts = list.map(function (r) { return { x: num(r.s.roe), y: num(r.s.pb) }; })
+        .filter(function (q) { return q.x !== null && q.y !== null && q.x >= 0.02 && q.x <= 0.40 && q.y >= 0.3 && q.y <= 8; });
+      function ols(a) {
+        var n = a.length, mx = 0, my = 0, i;
+        for (i = 0; i < n; i++) { mx += a[i].x; my += a[i].y; }
+        mx /= n; my /= n;
+        var sxy = 0, sxx = 0, syy = 0;
+        for (i = 0; i < n; i++) { sxy += (a[i].x - mx) * (a[i].y - my); sxx += (a[i].x - mx) * (a[i].x - mx); syy += (a[i].y - my) * (a[i].y - my); }
+        if (!sxx) return null;
+        var b = sxy / sxx, c = my - b * mx;
+        var sse = 0; for (i = 0; i < n; i++) { var e = a[i].y - (c + b * a[i].x); sse += e * e; }
+        return { a: c, b: b, n: n, r2: syy ? 1 - sse / syy : 0, sd: Math.sqrt(sse / Math.max(1, n - 2)) };
+      }
+      if (pts.length < 8) return null;
+      var f = ols(pts);
+      if (!f) return null;
+      var kept = pts.filter(function (q) { return Math.abs(q.y - (f.a + f.b * q.x)) <= 2 * f.sd; });
+      if (kept.length >= 8) f = ols(kept) || f;
+      return f.b > 0 && f.r2 >= 0.2 ? f : null;
+    }
+    var regPB = { true: fit(rows.filter(function (r) { return r.financial; })),
+                  false: fit(rows.filter(function (r) { return !r.financial; })) };
+
+    /* forward P/E of peers (price / consensus forward EPS) */
+    function fwd(list) {
+      return median(list.map(function (r) {
+        var p = num(r.s.price), f = num(r.s.forwardEps);
+        return p > 0 && f > 0 && p / f > 3 && p / f < 40 ? p / f : null;
+      }));
+    }
+    var fwdPE = { true: fwd(rows.filter(function (r) { return r.financial; })),
+                  false: fwd(rows.filter(function (r) { return !r.financial; })) };
+    var fwdInd = {};
+    Object.keys(byInd).forEach(function (k) {
+      var n = byInd[k].filter(function (r) { return num(r.s.forwardEps) > 0; }).length;
+      if (n >= 5) fwdInd[k] = fwd(byInd[k]);
+    });
+
+    return { fwdPE: fwdPE, fwdInd: fwdInd, marketPE: all, typePE: byType, sectorPE: bySector, industryPE: industryPE, regPB: regPB };
   }
 
   function peerPE(stock, financial, ctx) {
     if (!ctx) return { value: null, label: "" };
+    if (stock.industry && ctx.industryPE && ctx.industryPE[stock.industry]) {
+      return { value: ctx.industryPE[stock.industry], label: "وسيط الصناعة: " + stock.industry };
+    }
     if (stock.sector && ctx.sectorPE[stock.sector]) {
       return { value: ctx.sectorPE[stock.sector], label: "وسيط القطاع" };
     }
@@ -176,26 +235,79 @@
       missing: "يتطلب ربحية موجبة للسهم."
     });
 
-    /* Justified P/B = (ROE - g) / (ke - g) */
-    var pbValue = null;
-    if (bvps > 0 && roe !== null && ke > gLong) {
-      pbValue = bvps * ((roe * 100 - gLong) / (ke - gLong));
+    var payout = num(stock.payoutRatio);
+    payout = payout === null ? (dps > 0 && eps > 0 ? dps / eps : 0.5) : payout;
+    payout = clamp(payout, 0.1, 0.9);
+
+    /* Residual income (10 years, ROE fades toward Ke, 40–70% of the excess
+       return persists) — rewards high-quality ROE without a fixed multiple. */
+    var riValue = null, roeLR = null, persist = null;
+    if (bvps > 0 && roe !== null && ke > tg) {
+      var kk = ke / 100, gg = tg / 100, N = 10, bvPrev = bvps, pvRI = 0;
+      /* persistence of excess return: 70% when every observed year (≥3) earned
+         at least Ke + 3pp (a proven franchise), otherwise 40% */
+      persist = fin && fin.roeCount >= 3 && num(fin.roeMin) !== null && fin.roeMin >= kk + 0.03 ? 0.7 : 0.4;
+      roeLR = kk + (roe - kk) * persist;
+      for (var t = 1; t <= N; t++) {
+        var roeT = roe + (roeLR - roe) * (t - 1) / (N - 1);
+        pvRI += (roeT - kk) * bvPrev / Math.pow(1 + kk, t);
+        bvPrev = bvPrev * (1 + roeT * (1 - payout));
+      }
+      var tv = (roeLR - kk) * bvPrev / (kk - gg);
+      riValue = bvps + pvRI + tv / Math.pow(1 + kk, N);
     }
-    add("pb", pbValue, {
-      ok: "القيمة الدفترية × (ROE − g) ÷ (Ke − g) باستخدام " + roeSource + " " + (roe !== null ? (roe * 100).toFixed(1) : "—") + "%.",
+    add("pb", riValue, {
+      ok: "القيمة الدفترية + القيمة الحالية للعوائد الزائدة عن الخصم لمدة 10 سنوات؛ ROE " + (roe !== null ? (roe * 100).toFixed(1) : "—") +
+          "% يتراجع تدريجياً نحو " + (roeLR !== null ? (roeLR * 100).toFixed(1) : "—") + "% (استمرار العائد الزائد " + (persist !== null ? persist * 100 : "—") + "%" + (persist === 0.7 ? " لثبات العائد تاريخياً" : "") + ")، واحتجاز أرباح " + ((1 - payout) * 100).toFixed(0) + "%.",
       missing: "يتطلب قيمة دفترية موجبة و ROE."
     });
 
-    /* DDM */
-    var ddm = dps > 0 && ke > gLong ? dps * (1 + gLong / 100) / ((ke - gLong) / 100) : null;
+    /* PEG: fair P/E = growth × 1.2 (Lynch-style, slightly above 1 for quality),
+       growth taken from the earnings CAGR (3%–15%). Needs ≥ 3 years of history. */
+    var gPeg = fin && num(fin.netIncomeGrowth) !== null && fin.yearsAvailable >= 3 ? clamp(fin.netIncomeGrowth * 100, 3, 15) : null;
+    if (a.growthOverride !== null && a.growthOverride !== undefined) gPeg = clamp(a.growthOverride, 3, 15);
+    add("peg", eps > 0 && gPeg !== null ? eps * gPeg * 1.2 : null, {
+      ok: "EPS × (نمو " + (gPeg !== null ? gPeg.toFixed(1) : "—") + "% × 1.2).",
+      missing: "يتطلب ربحية موجبة وتاريخ نمو كافياً."
+    });
+
+    /* Forward P/E: consensus forward EPS × peer forward multiple */
+    var fEps = num(stock.forwardEps);
+    var fPeer = ctx && ctx.fwdPE ? ((stock.industry && ctx.fwdInd[stock.industry]) || ctx.fwdPE[financial]) : null;
+    add("fpe", fEps > 0 && fPeer ? fEps * fPeer : null, {
+      ok: "الربحية المتوقعة " + (fEps ? fEps.toFixed(2) : "—") + " × " + (fPeer ? fPeer.toFixed(1) : "—") + " (وسيط مكرر الأرباح المتوقعة للأقران).",
+      missing: "لا تتوفر تقديرات المحللين للأرباح المتوقعة بعد (تُجلب مع التحديث القادم)."
+    });
+
+    /* Market-implied P/B from the ROE regression across peers of the same type */
+    var reg = ctx && ctx.regPB ? ctx.regPB[financial] : null;
+    var roeNow = num(stock.roe);
+    var pbReg = reg && bvps > 0 && roeNow !== null ? bvps * Math.max(0.3, reg.a + reg.b * clamp(roeNow, 0.02, 0.40)) : null;
+    add("pbroe", pbReg, {
+      ok: reg ? "P/B = " + reg.a.toFixed(2) + " + " + reg.b.toFixed(1) + " × ROE الحالي (" + (roeNow * 100).toFixed(1) + "%) من " + reg.n + " شركة، R² = " + reg.r2.toFixed(2) + "." : "",
+      missing: "لا تتوفر عينة كافية لعلاقة P/B والعائد على الحقوق."
+    });
+
+    /* Two-stage DDM: dividend growth fades from g to terminal growth over 5 years */
+    var ddm = null;
+    if (dps > 0 && ke > tg) {
+      var pvD = 0, d = dps;
+      for (var y2 = 1; y2 <= 5; y2++) {
+        d = d * (1 + (g.value + (tg - g.value) * (y2 - 1) / 4) / 100);
+        pvD += d / Math.pow(1 + ke / 100, y2);
+      }
+      pvD += d * (1 + tg / 100) / ((ke - tg) / 100) / Math.pow(1 + ke / 100, 5);
+      ddm = pvD;
+    }
     add("ddm", ddm, {
-      ok: "توزيع " + (dps ? dps.toFixed(2) : "—") + " ريال، نمو طويل الأجل " + gLong.toFixed(1) + "%، خصم " + ke + "%.",
+      ok: "توزيع " + (dps ? dps.toFixed(2) : "—") + " ريال، نمو يتلاشى من " + g.value.toFixed(1) + "% إلى " + tg + "% خلال 5 سنوات، خصم " + ke + "%.",
       missing: "لا توجد توزيعات."
     });
 
-    /* Graham number */
-    var gn = eps > 0 && bvps > 0 ? Math.sqrt(22.5 * eps * bvps) : null;
-    add("graham", gn, {
+    /* Graham number: a rule of thumb for ordinary operating companies; it
+       assumes P/B ≈ 1.5 and does not suit banks or high-ROE franchises. */
+    var gn = !financial && eps > 0 && bvps > 0 ? Math.sqrt(22.5 * eps * bvps) : null;
+    if (!financial) add("graham", gn, {
       ok: "√(22.5 × EPS × القيمة الدفترية للسهم) — " + epsSource + ".",
       missing: "يتطلب ربحية وقيمة دفترية موجبتين."
     });
@@ -224,7 +336,7 @@
       margin: margin,
       confidence: confidence,
       verdict: verdict(margin, n),
-      inputs: { price: price, eps: eps, epsSource: epsSource, basis: fin ? fin.basis : null, latestPeriod: fin ? fin.latestPeriod : null, bvps: bvps, dps: dps, shares: shares, growth: g, ke: ke, terminalGrowth: tg, roe: roe, peerPE: peer }
+      inputs: { targetMean: num(stock.targetMeanPrice), analysts: num(stock.analystCount), price: price, eps: eps, epsSource: epsSource, basis: fin ? fin.basis : null, latestPeriod: fin ? fin.latestPeriod : null, bvps: bvps, dps: dps, shares: shares, growth: g, ke: ke, terminalGrowth: tg, roe: roe, peerPE: peer }
     };
   }
 

@@ -424,6 +424,11 @@ def get_stock(symbol, arabic_names):
             # dividendYield is already a percentage (5.07 = 5.07%).
             "dividendYield": clean_number(info.get("dividendYield")),
             "payoutRatio": clean_number(info.get("payoutRatio")),
+            # Forward-looking reference data (analyst consensus, may be null).
+            "forwardEps": clean_number(info.get("forwardEps")),
+            "targetMeanPrice": clean_number(info.get("targetMeanPrice")),
+            "analystCount": clean_number(info.get("numberOfAnalystOpinions")),
+            "beta": clean_number(info.get("beta")),
             "fiftyTwoWeekHigh": clean_number(info.get("fiftyTwoWeekHigh")),
             "fiftyTwoWeekLow": clean_number(info.get("fiftyTwoWeekLow")),
             "stale": False

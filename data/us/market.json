@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T12:27:26.895256+00:00",
+ "updated_at": "2026-12-10T12:48:27.924852+00:00",
  "source": "Yahoo Finance",
  "market": "US",
  "currency": "USD",
@@ -128,7 +128,7 @@
    "roe": 1.17364,
    "roa": 0.56036,
    "dividendYield": 0.77,
-   "payoutRatio": 0.0354,
+   "payoutRatio": 0.0559,
    "forwardEps": 16.65307,
    "targetMeanPrice": 235.6312,
    "analystCount": 59.0,

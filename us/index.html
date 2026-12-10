@@ -1187,7 +1187,7 @@ function valuationHTML() {
     <p class="tiny">مصدر النمو: ${escapeHtml(inp.growth.source)}.</p>
     <p class="tiny">أساس البيانات: ${inp.basis === "TTM"
       ? "آخر 12 شهراً حتى " + escapeHtml(inp.latestPeriod) + " (يشمل أرباع " + escapeHtml(String(inp.latestPeriod).slice(0, 4)) + " المعلنة)"
-      : "آخر سنة مالية مكتملة (لا تتوفر أرباع كافية لحساب TTM)"} — EPS المستخدم: ${fmt(inp.eps)} (${escapeHtml(inp.epsSource)}).</p>
+      : "آخر سنة مالية مكتملة (الأحدث المتاحة، أو لا تتوفر أرباع متتالية كافية لحساب TTM)"} — EPS المستخدم: ${fmt(inp.eps)} (${escapeHtml(inp.epsSource)}).</p>
 
     <div class="valuationGrid">${cards}</div>
 
@@ -1230,12 +1230,17 @@ const TC = { price: "#edf3fc", sma20: "#4da3ff", sma50: "#e9b95c", sma200: "#b48
 
 function marketDate() { return (payload.updated_at || "").slice(0, 10) || null; }
 
+function benchLabel() {
+  return (tasiHist && tasiHist.proxy && tasiHist.name) || Technical.DEFAULTS.benchName;
+}
+
 function getTech(s) {
   if (techCache[s.symbol]) return techCache[s.symbol];
   const h = histCache[s.symbol];
   if (!h) return h;                                    // undefined = loading, null = none
+  if (tasiHist === undefined) return undefined;        // wait for the benchmark, or the analysis would be cached without it
   const live = Technical.withLivePrice(h, isStale(s) ? null : Number(s.price), marketDate());
-  const a = Technical.analyze(live, { tasi: tasiHist || null });
+  const a = Technical.analyze(live, { tasi: tasiHist || null, benchName: benchLabel() });
   techCache[s.symbol] = a ? { a, hist: live } : null;
   return techCache[s.symbol];
 }
@@ -1341,7 +1346,7 @@ function technicalHTML() {
         <tr><td>RSI(14) — أدنى قراءة في 20 جلسة</td><td class="num">${num2(c.rsi, 1)} — ${num2(c.rsiMin20, 1)}</td></tr>
         <tr><td>MACD / الإشارة / المدرّج</td><td class="num">${num2(c.macd, 3)} / ${num2(c.macdSignal, 3)} / <span class="${sign(c.macdHist)}">${num2(c.macdHist, 3)}</span></td></tr>
         <tr><td>التغير: شهر / 3 أشهر / 6 أشهر / سنة</td><td class="num">${pctS(a.change.m1)} / ${pctS(a.change.m3)} / ${pctS(a.change.m6)} / ${pctS(a.change.y1)}</td></tr>
-        <tr><td>القوة النسبية مقابل S&amp;P 500 (3 أشهر)</td><td class="num">${a.hasTasi ? pctS(a.rs3m) : "غير متاح بعد"}</td></tr>
+        <tr><td>القوة النسبية مقابل ${escapeHtml(benchLabel())} (3 أشهر)</td><td class="num">${a.hasTasi ? pctS(a.rs3m) : "غير متاح بعد"}</td></tr>
       </table>
     </div>`;
 
@@ -1363,7 +1368,7 @@ function technicalHTML() {
       <tr><td>الفترة</td><td class="num">${escapeHtml(a.from)} → ${escapeHtml(a.to)} (${a.n} جلسة)</td></tr>
       <tr><td>نوع البيانات</td><td>${a.hasOHLC ? "شموع يومية (افتتاح/أعلى/أدنى/إغلاق)" : "أسعار الإغلاق اليومية فقط — تُحسب الدعوم والمقاومات من الإغلاقات حتى يكتمل التحديث القادم بالشموع الكاملة"}</td></tr>
       <tr><td>أحجام التداول</td><td>${a.hasVolume ? "متوفرة" : "غير متوفرة بعد (تُضاف مع التحديث القادم)"}</td></tr>
-      <tr><td>مؤشر S&amp;P 500 للمقارنة</td><td>${a.hasTasi ? "متوفر" : "غير متوفر بعد (يُضاف مع التحديث القادم)"}</td></tr>
+      <tr><td>المؤشر المرجعي للمقارنة</td><td>${a.hasTasi ? escapeHtml(benchLabel()) : "غير متوفر بعد (يُضاف مع التحديث القادم)"}</td></tr>
       <tr><td>آخر سعر</td><td>${a.live ? "سعر السوق اليومي (" + escapeHtml(marketDate()) + ") أُضيف إلى السلسلة التاريخية" : "آخر إغلاق في السلسلة التاريخية"}</td></tr>
       <tr><td>القيمة العادلة</td><td>${escapeHtml(v.count + " نماذج — أساس " + ((finIndex[s.symbol] || {}).basis === "TTM" ? "آخر 12 شهراً حتى " + finIndex[s.symbol].latestPeriod : "آخر سنة مالية"))}</td></tr>
       <tr><td>المصدر</td><td>Yahoo Finance عبر GitHub Actions — الحسابات في assets/technical.js</td></tr>

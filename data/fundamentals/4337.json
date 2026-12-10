@@ -11,7 +11,8 @@
    "equity": 242106467.0,
    "operatingCash": 4436008.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "_end": "2025-12-31"
   },
   "2024": {
    "revenue": 17685265.0,
@@ -23,7 +24,8 @@
    "equity": 243035922.0,
    "operatingCash": 9478488.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "_end": "2024-12-31"
   },
   "2023": {
    "revenue": 19953417.0,
@@ -35,7 +37,8 @@
    "equity": 357958060.0,
    "operatingCash": 19888835.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "_end": "2023-12-31"
   },
   "2022": {
    "revenue": 36786301.0,
@@ -47,7 +50,8 @@
    "equity": 410189955.0,
    "operatingCash": 8900651.0,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "_end": "2022-12-31"
   }
  },
  "quarterly_summary": [

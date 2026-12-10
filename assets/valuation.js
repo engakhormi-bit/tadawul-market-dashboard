@@ -10,7 +10,7 @@
 (function (root) {
   "use strict";
 
-  var DEFAULTS = { costOfEquity: 9.5, terminalGrowth: 2.5, growthCap: 10, growthOverride: null };
+  var DEFAULTS = { costOfEquity: 9.5, terminalGrowth: 2.5, growthCap: 10, growthOverride: null, currency: "ريال" };
 
   var BANK_CODES = ["1010", "1020", "1030", "1050", "1060", "1080", "1120", "1140", "1150", "1180"];
 
@@ -43,6 +43,10 @@
   /* Banks, insurers and other leveraged financials are valued on book value
      and dividends: free cash flow is meaningless for them. */
   function isFinancial(stock, fin) {
+    /* a market feed may state the type explicitly (e.g. payment networks are
+       operating businesses even though Yahoo files them under Financial Services) */
+    if (stock.valuationType === "financial") return true;
+    if (stock.valuationType === "operating") return false;
     var code = String(stock.symbol || "");
     if (BANK_CODES.indexOf(code) !== -1) return true;
     if (code.charAt(0) === "8") return true;
@@ -264,8 +268,8 @@
 
     /* PEG: fair P/E = growth × 1.2 (Lynch-style, slightly above 1 for quality),
        growth taken from the earnings CAGR (3%–15%). Needs ≥ 3 years of history. */
-    var gPeg = fin && num(fin.netIncomeGrowth) !== null && fin.yearsAvailable >= 3 ? clamp(fin.netIncomeGrowth * 100, 3, 15) : null;
-    if (a.growthOverride !== null && a.growthOverride !== undefined) gPeg = clamp(a.growthOverride, 3, 15);
+    var gPeg = fin && num(fin.netIncomeGrowth) !== null && fin.yearsAvailable >= 3 ? clamp(fin.netIncomeGrowth * 100, 3, Math.max(15, a.growthCap)) : null;
+    if (a.growthOverride !== null && a.growthOverride !== undefined) gPeg = clamp(a.growthOverride, 3, Math.max(15, a.growthCap));
     add("peg", eps > 0 && gPeg !== null ? eps * gPeg * 1.2 : null, {
       ok: "EPS × (نمو " + (gPeg !== null ? gPeg.toFixed(1) : "—") + "% × 1.2).",
       missing: "يتطلب ربحية موجبة وتاريخ نمو كافياً."
@@ -300,7 +304,7 @@
       ddm = pvD;
     }
     add("ddm", ddm, {
-      ok: "توزيع " + (dps ? dps.toFixed(2) : "—") + " ريال، نمو يتلاشى من " + g.value.toFixed(1) + "% إلى " + tg + "% خلال 5 سنوات، خصم " + ke + "%.",
+      ok: "توزيع " + (dps ? dps.toFixed(2) : "—") + " " + a.currency + "، نمو يتلاشى من " + g.value.toFixed(1) + "% إلى " + tg + "% خلال 5 سنوات، خصم " + ke + "%.",
       missing: "لا توجد توزيعات."
     });
 

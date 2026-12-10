@@ -132,7 +132,8 @@
     levelLookback: 250,   // ~1 trading year for S/R
     clusterPct: 1.5,      // pivots within 1.5% form one level
     zonePct: 0.5,         // levels within ±0.5% of price are "at price", not above/below
-    rsiLow: 40, rsiHigh: 70
+    rsiLow: 40, rsiHigh: 70,
+    benchName: "تاسي"     // label of the benchmark index (overridable per market)
   };
 
   /* Put today's market price at the end when history is older than the snapshot. */
@@ -228,7 +229,7 @@
         value: distSupport, unit: "%", why: "قرب الدعم يقلّل المخاطرة حتى مستوى الإبطال." },
       { key: "rr", label: "العائد/المخاطرة ≥ 1.5", pass: rr !== null ? rr >= 1.5 : (res === null && sup ? true : null),
         value: rr, why: "المسافة لأقرب مقاومة مقابل المسافة لمستوى الإبطال." },
-      { key: "rs", label: "أداء أفضل من تاسي (3 أشهر)", pass: rs3m !== null ? rs3m > 0 : null,
+      { key: "rs", label: "أداء أفضل من " + o.benchName + " (3 أشهر)", pass: rs3m !== null ? rs3m > 0 : null,
         value: rs3m, unit: "%", why: "القوة النسبية مقابل السوق." },
       { key: "volume", label: "سيولة آخر 20 جلسة أعلى من متوسط 50", pass: v20 && v50 ? v20 > v50 : null,
         value: v20 && v50 ? (v20 / v50 - 1) * 100 : null, unit: "%", why: "ارتفاع السيولة يدعم صحة الحركة." }

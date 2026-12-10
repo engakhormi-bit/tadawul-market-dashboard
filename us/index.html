@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ميزان المرافق | عمالقة السوق الأمريكي</title>
+<style>
+
+
+:root{
+--bg:#0b1120;
+--panel:#131d30;
+--panel2:#172338;
+--line:#26364e;
+--text:#edf3fc;
+--muted:#91a2ba;
+--green:#25c995;
+--red:#ff647c;
+--gold:#e9b95c;
+--blue:#4da3ff;
+}
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Tahoma,Arial;
+}
+
+header{
+padding:24px 5%;
+background:#142b42;
+border-bottom:1px solid var(--line);
+}
+
+.head{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+h1{
+margin:0;
+font-size:25px;
+}
+
+.sub,
+.note{
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+}
+
+button,
+input,
+select{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+background:#19263b;
+color:white;
+border:1px solid var(--line);
+padding:10px 15px;
+border-radius:9px;
+}
+
+button.primary{
+background:#176a57;
+}
+
+button.blue{
+background:#174c76;
+}
+
+button:disabled{
+opacity:.5;
+cursor:wait;
+}
+
+main{
+max-width:1500px;
+margin:auto;
+padding:22px 4%;
+}
+
+.status{
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+margin:20px 0;
+}
+
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+padding:16px;
+}
+
+.label{
+font-size:12px;
+color:var(--muted);
+}
+
+.value{
+font-size:24px;
+font-weight:bold;
+margin:12px 0;
+direction:ltr;
+text-align:right;
+}
+
+.green{
+color:var(--green);
+}
+
+.red{
+color:var(--red);
+}
+
+.gold{
+color:var(--gold);
+}
+
+.blueText{
+color:var(--blue);
+}
+
+h2{
+font-size:18px;
+margin:26px 0 14px;
+}
+
+.toolbar{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-bottom:14px;
+}
+
+input,
+select{
+background:var(--panel);
+color:white;
+border:1px solid var(--line);
+border-radius:9px;
+padding:11px;
+}
+
+input{
+flex:1;
+min-width:180px;
+}
+
+.wrap{
+overflow-x:auto;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:13px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:900px;
+}
+
+th,
+td{
+text-align:right;
+padding:13px;
+border-bottom:1px solid var(--line);
+font-size:13px;
+white-space:nowrap;
+}
+
+th{
+color:var(--muted);
+background:#172338;
+font-weight:normal;
+}
+
+.sym{
+color:var(--muted);
+font-size:11px;
+direction:ltr;
+margin-top:4px;
+}
+
+.price{
+direction:ltr;
+text-align:right;
+font-weight:bold;
+}
+
+.small{
+padding:6px 9px;
+font-size:12px;
+}
+
+.star{
+color:var(--gold);
+}
+
+.detailsBtn{
+background:#174c76;
+}
+
+.badge{
+font-size:11px;
+padding:5px 8px;
+border-radius:6px;
+background:#26364e;
+}
+
+/* MODAL */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+z-index:1000;
+overflow:auto;
+padding:30px;
+}
+
+.modalContent{
+max-width:1250px;
+margin:auto;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:16px;
+padding:22px;
+box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.modalHeader{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+.close{
+font-size:22px;
+background:#351d29;
+}
+
+.stockTitle{
+font-size:25px;
+font-weight:bold;
+}
+
+.stockCode{
+color:var(--muted);
+font-size:12px;
+margin-top:5px;
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:10px;
+margin:15px 0;
+}
+
+.metric{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:10px;
+padding:13px;
+}
+
+.metric .mLabel{
+font-size:11px;
+color:var(--muted);
+}
+
+.metric .mValue{
+font-size:17px;
+font-weight:bold;
+margin-top:7px;
+}
+
+.tabs{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin:20px 0;
+}
+
+.tab{
+background:var(--panel2);
+}
+
+.tab.active{
+background:#176a57;
+}
+
+.section{
+margin-top:20px;
+}
+
+.financeTable{
+min-width:700px;
+}
+
+.valuationGrid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.valCard{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:16px;
+}
+
+.valName{
+font-size:13px;
+color:var(--muted);
+}
+
+.valValue{
+font-size:25px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.fairValue{
+background:#102d2a;
+border:1px solid #1d5b4d;
+border-radius:13px;
+padding:20px;
+margin-top:15px;
+}
+
+.fairNumber{
+font-size:34px;
+font-weight:bold;
+color:var(--green);
+}
+
+.safety{
+font-size:18px;
+margin-top:10px;
+}
+
+.loading{
+padding:30px;
+text-align:center;
+color:var(--muted);
+}
+
+.footer{
+font-size:11px;
+color:var(--muted);
+line-height:1.9;
+margin-top:25px;
+}
+
+@media(max-width:1000px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+}
+
+.metrics{
+grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+@media(max-width:650px){
+
+.cards{
+grid-template-columns:1fr 1fr;
+}
+
+.metrics{
+grid-template-columns:1fr 1fr;
+}
+
+.valuationGrid{
+grid-template-columns:1fr;
+}
+
+.modal{
+padding:10px;
+}
+
+.modalContent{
+padding:14px;
+}
+
+}
+
+@media(max-width:450px){
+
+.cards{
+grid-template-columns:1fr;
+}
+
+.metrics{
+grid-template-columns:1fr;
+}
+
+}
+
+
+/* ===== additions ===== */
+.cards{grid-template-columns:repeat(5,1fr)}
+.badge.stale{background:#4a3a14;color:var(--gold)}
+.badge.none{background:#26364e;color:var(--muted)}
+.chip{display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:bold;direction:ltr}
+.chip.deep{background:#0f3d2f;color:#4ff0b5}
+.chip.under{background:#123a31;color:var(--green)}
+.chip.fair{background:#2b3446;color:var(--text)}
+.chip.over{background:#43242c;color:#ff9aa9}
+.chip.rich{background:#521e2a;color:var(--red)}
+.chip.none{background:transparent;color:var(--muted)}
+.sector{color:var(--muted);font-size:11px;margin-top:3px}
+.tabs button.tab{white-space:nowrap}
+.assump{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+.assump label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted)}
+.assump input{width:130px;min-width:0;flex:none;direction:ltr;text-align:right}
+.valCard.unused{opacity:.55}
+.valCard .vnote{font-size:11px;color:var(--muted);line-height:1.8;margin-top:8px}
+.valCard .vdiff{font-size:12px;margin-top:4px}
+.rangeWrap{margin:18px 0 6px;padding:0 6px}
+.rangeBar{position:relative;height:10px;border-radius:6px;background:#26364e}
+.rangeFill{position:absolute;top:0;bottom:0;border-radius:6px;background:linear-gradient(90deg,#176a57,#25c995)}
+.mark{position:absolute;top:-6px;width:2px;height:22px;background:#fff}
+.mark.base{background:var(--gold)}
+.markLabel{position:absolute;top:22px;font-size:11px;transform:translateX(50%);white-space:nowrap;color:var(--muted)}
+.rangeLegend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:34px}
+.rangeLegend i{display:inline-block;width:10px;height:10px;margin-left:5px;border-radius:2px}
+.chartBox{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.chartBox svg{width:100%;height:220px;display:block}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.tiny{font-size:11px;color:var(--muted)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:450px){.cards{grid-template-columns:1fr 1fr}.value{font-size:20px}}
+.cards{grid-template-columns:repeat(6,1fr)}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.cards{grid-template-columns:1fr 1fr}}
+/* ---------- technical ---------- */
+.techBtn{background:#3b2f63;margin-inline-start:6px}
+.sig{display:inline-block;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:bold}
+.sig.entry{background:#0f3d2f;color:#4ff0b5}
+.sig.watch{background:#3a3214;color:var(--gold)}
+.sig.watchq{background:#2b3446;color:#c9d6ea}
+.sig.trap{background:#521e2a;color:#ff9aa9}
+.sig.nodata,.sig.out{background:transparent;color:var(--muted);font-weight:normal}
+.sig.pos{background:#123a31;color:var(--green)}
+.sig.neu{background:#2b3446;color:var(--text)}
+.sig.neg{background:#43242c;color:#ff9aa9}
+.decision{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.decision>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.decision .big{font-size:20px;font-weight:bold;margin:6px 0}
+.checklist{list-style:none;margin:8px 0 0;padding:0;font-size:12px;line-height:2}
+.checklist li span{display:inline-block;width:18px;text-align:center}
+.ok{color:var(--green)}.no{color:var(--red)}.na{color:var(--muted)}
+.rangeBtns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.rangeBtns button{padding:5px 11px;font-size:12px;background:var(--panel2)}
+.rangeBtns button.active{background:#176a57}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-inline-start:auto}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-inline-end:5px;vertical-align:middle}
+.legend i.dash{height:0;border-top:2px dashed}
+#techChart{position:relative;direction:ltr}
+#techChart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#0b1120ee;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:11px;line-height:1.7;white-space:nowrap;display:none;z-index:2;direction:rtl}
+.techGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.techGrid h3{font-size:14px;margin:0 0 8px}
+.techGrid .wrap table,.techTable{min-width:0}
+.techTable td,.techTable th{padding:9px 10px;font-size:12px;white-space:normal}
+.techTable td.num{direction:ltr;text-align:right;white-space:nowrap}
+.lvlRes td:first-child{color:#ff9aa9}.lvlSup td:first-child{color:var(--green)}
+.lvlNow td{background:#172338;font-weight:bold}
+@media(max-width:850px){.decision,.techGrid{grid-template-columns:1fr}}
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head">
+    <div>
+      <h1>ميزان المرافق</h1>
+      <div class="sub">لوحة متابعة وتحليل وتقييم الشركات الأمريكية بقيمة سوقية ‎500‎ مليار دولار فأكثر — <a href="../" style="color:#8fc7ff">← السوق السعودي</a></div>
+    </div>
+    <button class="primary" id="refreshBtn">↻ تحديث البيانات</button>
+  </div>
+  <div class="status" id="status">جارٍ تحميل بيانات السوق...</div>
+</header>
+
+<main>
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">مؤشر S&amp;P 500</div>
+      <div class="value" id="tasi">—</div>
+      <div class="sub" id="tasiChange">—</div>
+    </div>
+    <div class="card">
+      <div class="label">عدد الأسهم</div>
+      <div class="value" id="count">—</div>
+      <div class="sub">500 مليار دولار فأكثر</div>
+    </div>
+    <div class="card">
+      <div class="label">الأسهم المرتفعة</div>
+      <div class="value green" id="gainers">—</div>
+    </div>
+    <div class="card">
+      <div class="label">الأسهم المنخفضة</div>
+      <div class="value red" id="losers">—</div>
+    </div>
+    <div class="card">
+      <div class="label">أقل من القيمة العادلة</div>
+      <div class="value gold" id="underCount">—</div>
+      <div class="sub">هامش ‎+10%‎ فأكثر وثقة متوسطة أو أعلى</div>
+    </div>
+    <div class="card">
+      <div class="label">فرص مؤكدة (قيمة + فني)</div>
+      <div class="value green" id="entryCount">—</div>
+      <div class="sub" id="watchCount">—</div>
+    </div>
+  </div>
+
+  <h2>قائمة الشركات الأمريكية العملاقة</h2>
+
+  <div class="toolbar">
+    <input id="search" placeholder="ابحث باسم الشركة أو رقم السهم...">
+    <select id="filter">
+      <option value="all">كل الأسهم</option>
+      <option value="favorites">قائمة المتابعة ★</option>
+      <option value="under">أقل من القيمة العادلة</option>
+      <option value="entry">فرص مؤكدة (قيمة + فني)</option>
+      <option value="watch">قيمة تحت المراقبة</option>
+      <option value="trap">فخ قيمة محتمل</option>
+      <option value="available">الأسعار المتاحة</option>
+      <option value="unavailable">غير المتاحة / محفوظة</option>
+    </select>
+    <select id="sector" style="display:none"></select>
+    <select id="sort">
+      <option value="default">الترتيب الافتراضي</option>
+      <option value="margin">الأعلى هامش أمان</option>
+      <option value="tech">الأقوى فنياً</option>
+      <option value="change">الأعلى ارتفاعًا</option>
+      <option value="down">الأعلى انخفاضًا</option>
+      <option value="div">الأعلى توزيعات</option>
+      <option value="pe">الأقل مكرر ربحية</option>
+      <option value="price">السعر الأعلى</option>
+      <option value="name">الاسم</option>
+    </select>
+  </div>
+
+  <div class="wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>الشركة</th>
+          <th>آخر سعر</th>
+          <th>التغير %</th>
+          <th>حجم التداول</th>
+          <th>P/E</th>
+          <th>القيمة العادلة</th>
+          <th>هامش الأمان</th>
+          <th>القيمة + الفني</th>
+          <th>حالة البيانات</th>
+          <th>التحليل</th>
+          <th>متابعة</th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr><td colspan="11" class="loading">جارٍ التحميل...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="note">
+    المصدر: Yahoo Finance عبر GitHub Actions، تُحدَّث يومياً بعد إغلاق السوق الأمريكي. تدخل الشركة أو تخرج تلقائياً حسب قيمتها السوقية (حد ‎500‎ مليار دولار مع هامش 5% لتفادي التذبذب).<br>المبالغ بالدولار الأمريكي؛ السنوات المالية لبعض الشركات لا تنتهي في ديسمبر (مثل إنفيديا ومايكروسوفت وأبل)، ولذلك يعتمد التقييم على آخر 12 شهراً (TTM).<br>
+    القيمة العادلة وسيط عدة نماذج بافتراضات قابلة للتعديل داخل نافذة كل سهم؛ الشركات المالية والتشغيلية تُقيَّم بنماذج مختلفة.
+  </p>
+
+  <div class="footer">
+    آخر تحديث للأسعار: <span id="updated">لم يتم التحميل</span><br>
+    آخر تحديث للقوائم المالية: <span id="updatedFin">—</span><br>
+    آخر تحديث للمؤشرات الفنية: <span id="updatedTech">—</span><br>
+    ميزان المرافق — السوق الأمريكي — منصة تحليلية تعليمية وليست توصية استثمارية.
+  </div>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="stockModal">
+  <div class="modalContent">
+    <div class="modalHeader">
+      <div>
+        <div class="stockTitle" id="modalStockName">—</div>
+        <div class="stockCode" id="modalStockCode">—</div>
+      </div>
+      <button class="close" id="closeBtn" aria-label="إغلاق">×</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="../assets/valuation.js"></script>
+<script src="../assets/technical.js"></script>
+<script>
+/* US market configuration */
+Object.assign(Valuation.DEFAULTS, { costOfEquity: 9, terminalGrowth: 3, growthCap: 20, currency: "دولار" });
+Technical.DEFAULTS.benchName = "S&P 500";
+</script>
+<script>
+"use strict";
+
+/* ============================== STATE ============================== */
+
+let payload = { stocks: [], tasi: null };
+let arNames = {};
+let finIndex = {};
+let ctx = null;
+let valuations = {};
+let selected = null;
+let currentTab = "overview";
+let assumptions = { costOfEquity: 9, terminalGrowth: 3, growthOverride: null };
+const finCache = {};
+const histCache = {};
+const techCache = {};
+let techIndex = {};
+let decisions = {};
+let tasiHist;            // undefined = not loaded yet, null = unavailable
+let techRange = 126;     // bars shown in the technical chart
+
+const favorites = new Set(safeParse(localStorage.getItem("mizan_us_favorites"), []));
+
+const SECTORS_AR = {
+  "Financial Services": "الخدمات المالية", "Basic Materials": "المواد الأساسية",
+  "Energy": "الطاقة", "Utilities": "المرافق", "Industrials": "الصناعة",
+  "Consumer Cyclical": "السلع الكمالية", "Consumer Defensive": "السلع الأساسية",
+  "Healthcare": "الرعاية الصحية", "Communication Services": "الاتصالات",
+  "Real Estate": "العقارات", "Technology": "التقنية"
+};
+
+const $ = id => document.getElementById(id);
+
+/* ============================== HELPERS ============================== */
+
+function safeParse(text, fallback) {
+  try { const v = JSON.parse(text); return Array.isArray(v) ? v : fallback; }
+  catch (e) { return fallback; }
+}
+
+function isNum(x) {
+  return x !== null && x !== undefined && x !== "" && Number.isFinite(Number(x));
+}
+
+function fmt(x, d = 2) {
+  if (!isNum(x)) return "—";
+  return Number(x).toLocaleString("en-US", { maximumFractionDigits: d });
+}
+
+/* statements are stored in dollars; show millions */
+function fmtM(x) { return isNum(x) ? fmt(Number(x) / 1e6, 0) : "—"; }
+
+function fmtBn(x) { return !isNum(x) ? "—" : Number(x) >= 1e12 ? fmt(Number(x) / 1e12, 2) + " تريليون" : fmt(Number(x) / 1e9, 1) + " مليار"; }
+
+/* LRI/PDI isolate keeps the sign and % in the right order inside RTL text */
+function pctText(x, d = 1) { return isNum(x) ? "\u2066" + (Number(x) > 0 ? "+" : "") + fmt(x, d) + "%\u2069" : "—"; }
+
+function sign(x) { return !isNum(x) ? "" : Number(x) > 0 ? "green" : Number(x) < 0 ? "red" : ""; }
+
+function escapeHtml(v) {
+  return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+function setStatus(m) { $("status").textContent = m; }
+
+function nameOf(s) { return arNames[s.symbol] || s.name || s.symbol; }
+
+function sectorOf(s) { return s.sector ? (SECTORS_AR[s.sector] || s.sector) : ""; }
+
+function isStale(s) { return s.price == null || !!s.stale; }
+
+async function fetchJSON(path, optional) {
+  try {
+    const r = await fetch(path + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(path + " (" + r.status + ")");
+    return await r.json();
+  } catch (e) {
+    if (optional) return null;
+    throw e;
+  }
+}
+
+/* ============================== LOAD ============================== */
+
+async function loadData() {
+  const btn = $("refreshBtn");
+  btn.disabled = true;
+  btn.textContent = "جارٍ التحديث...";
+
+  try {
+    const [market, companies, fin, tech] = await Promise.all([
+      fetchJSON("../data/us/market.json", false),
+      fetchJSON("../data/us/companies.json", true),
+      fetchJSON("../data/us/fundamentals_index.json", true),
+      fetchJSON("../data/us/technical_index.json", true)
+    ]);
+
+    if (!market || !Array.isArray(market.stocks)) throw new Error("تنسيق ملف الأسعار غير صحيح.");
+
+    payload = market;
+    arNames = {};
+    ((companies && companies.stocks) || []).forEach(c => { if (c.symbol && c.name) arNames[c.symbol] = c.name; });
+    finIndex = (fin && fin.stocks) || {};
+
+    ctx = Valuation.buildContext(payload.stocks, finIndex);
+    valuations = {};
+    payload.stocks.forEach(s => { valuations[s.symbol] = Valuation.compute(s, finIndex[s.symbol] || null, ctx); });
+
+    techIndex = (tech && tech.stocks) || {};
+    decisions = {};
+    payload.stocks.forEach(s => {
+      decisions[s.symbol] = Technical.decide(valuations[s.symbol], finIndex[s.symbol] || null, techIndex[s.symbol] || null);
+    });
+    for (const k in techCache) delete techCache[k];
+    $("updatedTech").textContent = tech && tech.updated_at ? new Date(tech.updated_at).toLocaleString("ar-SA") : "—";
+
+    updateCards(fin);
+    buildSectorFilter();
+    render();
+
+    const fresh = payload.stocks.filter(s => !isStale(s));
+    setStatus("تم تحميل البيانات. الأسهم المحدّثة: " + fresh.length + " من " + payload.stocks.length +
+      (fin ? "" : " — ملف القوائم المالية غير متوفر بعد."));
+  } catch (error) {
+    setStatus("تعذر تحميل البيانات: " + error.message);
+    $("rows").innerHTML = '<tr><td colspan="11" style="text-align:center;color:#ff647c">' + escapeHtml(error.message) + "</td></tr>";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ تحديث البيانات";
+  }
+}
+
+function updateCards(fin) {
+  const t = payload.benchmark || {};
+  $("tasi").textContent = isNum(t.price) ? fmt(t.price) : "—";
+  const tc = $("tasiChange");
+  tc.textContent = isNum(t.changePct) ? pctText(t.changePct, 2) : "غير متاح";
+  tc.className = "sub " + sign(t.changePct);
+
+  const fresh = payload.stocks.filter(s => !isStale(s));
+  $("count").textContent = payload.stocks.length;
+  $("gainers").textContent = fresh.filter(s => Number(s.changePct) > 0).length;
+  $("losers").textContent = fresh.filter(s => Number(s.changePct) < 0).length;
+  $("underCount").textContent = Object.values(valuations).filter(isUnder).length;
+  const dk = Object.values(decisions).map(d => d.key);
+  $("entryCount").textContent = dk.filter(k => k === "entry").length;
+  $("watchCount").textContent = "مراقبة: " + dk.filter(k => k === "watch" || k === "watchq").length + " — فخ محتمل: " + dk.filter(k => k === "trap").length;
+
+  $("updated").textContent = payload.updated_at ? new Date(payload.updated_at).toLocaleString("ar-SA") : "غير محدد";
+  $("updatedFin").textContent = fin && fin.updated_at ? new Date(fin.updated_at).toLocaleString("ar-SA") : "—";
+}
+
+function buildSectorFilter() {
+  const sel = $("sector");
+  const sectors = [...new Set(payload.stocks.map(sectorOf).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ar"));
+  if (!sectors.length) { sel.style.display = "none"; return; }
+  const keep = sel.value;
+  sel.innerHTML = '<option value="">كل القطاعات</option>' +
+    sectors.map(x => '<option value="' + escapeHtml(x) + '">' + escapeHtml(x) + "</option>").join("");
+  sel.value = sectors.includes(keep) ? keep : "";
+  sel.style.display = "";
+}
+
+/* ============================== TABLE ============================== */
+
+function marginChip(v) {
+  if (!v || v.margin === null) return '<span class="chip none">—</span>';
+  return '<span class="chip ' + v.verdict.key + '" title="درجة الثقة: ' + escapeHtml(v.confidence) + '">' + pctText(v.margin, 0) + "</span>";
+}
+
+function decisionChip(symbol) {
+  const d = decisions[symbol];
+  const t = techIndex[symbol];
+  if (!d) return '<span class="sig out">—</span>';
+  if (d.key === "out") {
+    return t ? '<span class="sig out" title="الإشارة الفنية وحدها">فني: ' + ({ pos: "إيجابي", neu: "محايد", neg: "سلبي" }[t.signal] || "—") + "</span>"
+             : '<span class="sig out">—</span>';
+  }
+  return '<span class="sig ' + d.key + '" title="' + escapeHtml(d.note) + '">' + escapeHtml(d.text) + "</span>";
+}
+
+/* "undervalued" = margin of safety >= 10% with at least medium confidence */
+function isUnder(v) {
+  return !!v && v.margin !== null && v.margin >= 10 && v.confidence !== "منخفضة";
+}
+
+function render() {
+  const query = $("search").value.toLowerCase().trim();
+  const filter = $("filter").value;
+  const sector = $("sector").value;
+  const sort = $("sort").value;
+
+  let list = (payload.stocks || []).filter(s => {
+    const hay = (nameOf(s) + " " + (s.name_en || s.name || "") + " " + s.symbol).toLowerCase();
+    if (query && !hay.includes(query)) return false;
+    if (sector && sectorOf(s) !== sector) return false;
+    if (filter === "favorites" && !favorites.has(s.symbol)) return false;
+    if (filter === "available" && s.price == null) return false;
+    if (filter === "unavailable" && !isStale(s)) return false;
+    if (filter === "under") {
+      if (!isUnder(valuations[s.symbol])) return false;
+    }
+    const dkey = (decisions[s.symbol] || {}).key;
+    if (filter === "entry" && dkey !== "entry") return false;
+    if (filter === "watch" && dkey !== "watch" && dkey !== "watchq") return false;
+    if (filter === "trap" && dkey !== "trap") return false;
+    return true;
+  });
+
+  const key = {
+    margin: s => (valuations[s.symbol] || {}).margin,
+    change: s => isNum(s.changePct) ? Number(s.changePct) : null,
+    div: s => isNum(s.dividendYield) ? Number(s.dividendYield) : null,
+    price: s => isNum(s.price) ? Number(s.price) : null,
+    tech: s => { const t = techIndex[s.symbol]; return t && t.of ? t.score / t.of + ({ pos: 1, neu: 0, neg: -1 }[t.signal] || 0) : null; }
+  };
+
+  const desc = (f) => list.sort((a, b) => {
+    const x = f(a), y = f(b);
+    if (x === null || x === undefined) return (y === null || y === undefined) ? 0 : 1;
+    if (y === null || y === undefined) return -1;
+    return y - x;
+  });
+
+  if (sort === "margin") desc(key.margin);
+  else if (sort === "change") desc(key.change);
+  else if (sort === "div") desc(key.div);
+  else if (sort === "price") desc(key.price);
+  else if (sort === "tech") desc(key.tech);
+  else if (sort === "down") list.sort((a, b) => (isNum(a.changePct) ? a.changePct : Infinity) - (isNum(b.changePct) ? b.changePct : Infinity));
+  else if (sort === "pe") list.sort((a, b) => (Number(a.pe) > 0 ? Number(a.pe) : Infinity) - (Number(b.pe) > 0 ? Number(b.pe) : Infinity));
+  else if (sort === "name") list.sort((a, b) => nameOf(a).localeCompare(nameOf(b), "ar"));
+
+  $("rows").innerHTML = list.length ? list.map(s => {
+    const v = valuations[s.symbol];
+    const status = s.stale ? '<span class="badge stale">بيانات محفوظة</span>'
+      : s.price == null ? '<span class="badge none">غير متاحة</span>'
+      : '<span class="badge">محدثة</span>';
+
+    return `<tr>
+      <td><b>${escapeHtml(nameOf(s))}</b>
+        <div class="sym">${escapeHtml(s.symbol)}</div>
+        ${sectorOf(s) ? '<div class="sector">' + escapeHtml(sectorOf(s)) + "</div>" : ""}</td>
+      <td class="price">${fmt(s.price)}</td>
+      <td class="${sign(s.changePct)}" style="direction:ltr;text-align:right">${isNum(s.changePct) ? pctText(s.changePct, 2) : "—"}</td>
+      <td>${fmt(s.volume, 0)}</td>
+      <td>${Number(s.pe) > 0 ? fmt(s.pe, 1) : "—"}</td>
+      <td class="price">${v && v.base ? fmt(v.base) : "—"}</td>
+      <td>${marginChip(v)}</td>
+      <td>${decisionChip(s.symbol)}</td>
+      <td>${status}</td>
+      <td><button class="small detailsBtn" data-act="open" data-sym="${escapeHtml(s.symbol)}">تحليل</button><button class="small techBtn" data-act="tech" data-sym="${escapeHtml(s.symbol)}" title="الحركة الفنية: الشارت والدعوم والمقاومات">فني</button></td>
+      <td><button class="small star" data-act="fav" data-sym="${escapeHtml(s.symbol)}">${favorites.has(s.symbol) ? "★" : "☆"}</button></td>
+    </tr>`;
+  }).join("") : '<tr><td colspan="11" style="text-align:center">لا توجد نتائج</td></tr>';
+}
+
+function toggleFavorite(symbol) {
+  favorites.has(symbol) ? favorites.delete(symbol) : favorites.add(symbol);
+  try { localStorage.setItem("mizan_us_favorites", JSON.stringify([...favorites])); } catch (e) { /* private mode */ }
+  render();
+}
+
+/* ============================== MODAL ============================== */
+
+function openStock(symbol, tab) {
+  selected = (payload.stocks || []).find(s => String(s.symbol) === String(symbol));
+  if (!selected) return;
+
+  assumptions = { costOfEquity: 9, terminalGrowth: 3, growthOverride: null };
+  currentTab = tab || "overview";
+
+  $("modalStockName").textContent = nameOf(selected);
+  $("modalStockCode").textContent = "الرمز: " + selected.symbol +
+    (sectorOf(selected) ? " — " + sectorOf(selected) : "") +
+    (selected.name_en && selected.name_en !== nameOf(selected) ? " — " + selected.name_en : "");
+
+  renderStockModal();
+  $("stockModal").style.display = "block";
+  document.body.style.overflow = "hidden";
+
+  loadFin(selected.symbol).then(() => { if (selected && selected.symbol === symbol) renderTab(); });
+  Promise.all([loadHistory(selected.symbol), loadTasi()]).then(() => {
+    if (selected && selected.symbol === symbol && (currentTab === "overview" || currentTab === "technical")) renderTab();
+  });
+}
+
+function closeModal() {
+  $("stockModal").style.display = "none";
+  document.body.style.overflow = "auto";
+  selected = null;
+}
+
+async function loadFin(symbol) {
+  if (symbol in finCache) return finCache[symbol];
+  finCache[symbol] = await fetchJSON("../data/us/fundamentals/" + symbol + ".json", true);
+  return finCache[symbol];
+}
+
+async function loadTasi() {
+  if (tasiHist !== undefined) return tasiHist;
+  tasiHist = await fetchJSON("../data/us/history/SPX.json", true);
+  return tasiHist;
+}
+
+async function loadHistory(symbol) {
+  if (symbol in histCache) return histCache[symbol];
+  histCache[symbol] = await fetchJSON("../data/us/history/" + symbol + ".json", true);
+  return histCache[symbol];
+}
+
+function renderStockModal() {
+  const s = selected;
+  const m = (label, value, cls) =>
+    `<div class="metric"><div class="mLabel">${label}</div><div class="mValue ${cls || ""}">${value}</div></div>`;
+
+  const hi = isNum(s.fiftyTwoWeekHigh), lo = isNum(s.fiftyTwoWeekLow);
+
+  $("modalBody").innerHTML = `
+    ${s.stale ? '<p class="note" style="color:var(--gold)">⚠ هذه بيانات محفوظة من آخر تحديث ناجح وليست أسعاراً حالية.</p>' : ""}
+    <div class="metrics">
+      ${m("السعر", fmt(s.price) + " دولار")}
+      ${m("التغير", isNum(s.changePct) ? pctText(s.changePct, 2) : "—", sign(s.changePct))}
+      ${m("P/E", Number(s.pe) > 0 ? fmt(s.pe, 1) : "—")}
+      ${m("P/B", isNum(s.pb) ? fmt(s.pb, 2) : "—")}
+      ${m("EPS", fmt(s.eps))}
+      ${m("ROE", isNum(s.roe) ? fmt(Number(s.roe) * 100, 1) + "%" : "—")}
+      ${m("ROA", isNum(s.roa) ? fmt(Number(s.roa) * 100, 1) + "%" : "—")}
+      ${m("عائد التوزيعات", isNum(s.dividendYield) ? fmt(s.dividendYield, 2) + "%" : "—")}
+      ${m("القيمة السوقية", fmtBn(s.marketCap))}
+      ${m("حجم التداول", fmt(s.volume, 0))}
+      ${hi && lo ? m("أعلى / أدنى 52 أسبوع", fmt(s.fiftyTwoWeekHigh) + " / " + fmt(s.fiftyTwoWeekLow)) : ""}
+    </div>
+
+    <div class="tabs">
+      <button class="tab" data-tab="overview">نظرة عامة</button>
+      <button class="tab" data-tab="income">قائمة الدخل</button>
+      <button class="tab" data-tab="balance">الميزانية</button>
+      <button class="tab" data-tab="cashflow">التدفقات النقدية</button>
+      <button class="tab" data-tab="valuation">القيمة العادلة</button>
+      <button class="tab" data-tab="technical">الحركة الفنية</button>
+    </div>
+
+    <div id="financialContent" class="section"></div>`;
+
+  renderTab();
+}
+
+function renderTab() {
+  if (!selected) return;
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+
+  const box = $("financialContent");
+  if (!box) return;
+
+  if (currentTab === "overview") box.innerHTML = overviewHTML();
+  else if (currentTab === "valuation") { box.innerHTML = valuationHTML(); }
+  else if (currentTab === "technical") { box.innerHTML = technicalHTML(); drawTechChart(); }
+  else box.innerHTML = statementHTML(currentTab);
+}
+
+/* ---------- overview (chart + valuation summary) ---------- */
+
+function chartSVG(h, price) {
+  if (!h || !h.c || h.c.length < 2) {
+    return '<p class="note">الرسم البياني يظهر بعد أول تحديث أسبوعي للبيانات التاريخية.</p>';
+  }
+
+  const closes = h.c.slice();
+  if (isNum(price)) closes[closes.length - 1] = Number(price);   // today's price at the end
+
+  const W = 800, H = 220, P = 12;
+  const mn = Math.min(...closes), mx = Math.max(...closes);
+  const span = (mx - mn) || 1;
+  const x = i => P + i * (W - 2 * P) / (closes.length - 1);
+  const y = v => H - P - (v - mn) / span * (H - 2 * P);
+  const pts = closes.map((v, i) => x(i).toFixed(1) + "," + y(v).toFixed(1)).join(" ");
+  const up = closes[closes.length - 1] >= closes[0];
+  const col = up ? "#25c995" : "#ff647c";
+  const chg = (closes[closes.length - 1] / closes[0] - 1) * 100;
+
+  return `<div class="chartBox">
+    <div class="tiny" style="margin-bottom:8px">آخر سنة تقريباً — الأدنى ${fmt(mn)} / الأعلى ${fmt(mx)} —
+      <span class="${up ? "pos" : "neg"}" style="direction:ltr;display:inline-block">${pctText(chg, 1)}</span></div>
+    <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="الرسم البياني للسعر">
+      <polyline fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke" points="${pts}"/>
+    </svg>
+    <div class="tiny" style="display:flex;justify-content:space-between;direction:ltr"><span>${escapeHtml(h.d[0])}</span><span>${escapeHtml(h.d[h.d.length - 1])}</span></div>
+  </div>`;
+}
+
+function overviewHTML() {
+  const s = selected;
+  const v = Valuation.compute(s, finIndex[s.symbol] || null, ctx, assumptions);
+  const hist = histCache[s.symbol];
+
+  const summary = v.base ? `
+    <div class="fairValue">
+      <div class="tiny">القيمة العادلة التقديرية (وسيط ${v.count} نماذج)</div>
+      <div class="fairNumber">${fmt(v.base)} دولار</div>
+      <div class="safety">هامش الأمان: <span class="${sign(v.margin)}" style="direction:ltr;display:inline-block">${pctText(v.margin, 1)}</span></div>
+      <div style="margin-top:10px">${escapeHtml(v.verdict.text)}</div>
+      <div class="tiny" style="margin-top:8px">التفاصيل والافتراضات في تبويب «القيمة العادلة».</div>
+    </div>` : `<div class="fairValue"><div>${escapeHtml(v.verdict.text)}</div></div>`;
+
+  return (hist === undefined ? '<p class="note">جارٍ تحميل الرسم البياني...</p>' : chartSVG(hist, s.price)) + summary;
+}
+
+/* ---------- statements ---------- */
+
+function yearsWithData(fin) {
+  const sum = fin.annual_summary || {};
+  return Object.keys(sum).filter(y => Object.values(sum[y] || {}).some(isNum)).sort((a, b) => b - a).slice(0, 4);
+}
+
+function statementHTML(type) {
+  const s = selected;
+  const fin = finCache[s.symbol];
+
+  if (fin === undefined) return '<div class="loading">جارٍ تحميل القوائم المالية...</div>';
+  if (fin === null || !fin.available) return '<p class="note">لا تتوفر قوائم مالية لهذه الشركة في مصدر البيانات.</p>';
+
+  const years = yearsWithData(fin);
+  if (!years.length && !fin.ttm) return '<p class="note">لا توجد سنوات مالية مكتملة متاحة بعد.</p>';
+
+  /* Columns: TTM and current-year YTD (from quarterly data) + complete fiscal years */
+  const sum = Object.assign({}, fin.annual_summary);
+  const cols = [];
+  const qs = fin.quarterly_summary || [];
+  const ytd = fin.ytd;
+  if (ytd && ytd.quarters < 4) {
+    const yr = ytd.endDate.slice(0, 4), md = ytd.endDate.slice(5);
+    const prior = qs.filter(q => q.period.startsWith(String(yr - 1)) && q.period.slice(5) <= md);
+    sum["__ytdPrev"] = prior.length === ytd.quarters ? prior.reduce((acc, q) => {
+      ["revenue", "grossProfit", "operatingIncome", "netIncome", "operatingCash", "capex", "fcf"].forEach(k => {
+        acc[k] = isNum(acc[k]) && isNum(q[k]) ? acc[k] + q[k] : null;
+      });
+      return acc;
+    }, { revenue: 0, grossProfit: 0, operatingIncome: 0, netIncome: 0, operatingCash: 0, capex: 0, fcf: 0 }) : null;
+    sum["__ytd"] = ytd;
+    cols.push({ id: "__ytd", label: yr + " حتى تاريخه<br><span class='tiny'>" + (ytd.quarters * 3) + " أشهر حتى " + ytd.endDate + "</span>", prev: "__ytdPrev" });
+  }
+  if (fin.ttm) {
+    sum["__ttm"] = fin.ttm;
+    cols.push({ id: "__ttm", label: "آخر 12 شهراً (TTM)<br><span class='tiny'>حتى " + fin.ttm.endDate + "</span>", prev: null });
+  }
+  years.forEach(y => cols.push({ id: y, label: y, prev: String(Number(y) - 1) }));
+
+  const cell = (c, k) => fmtM(sum[c.id] ? sum[c.id][k] : null);
+  const row = (label, k) => `<tr><td>${label}</td>${cols.map(c => "<td>" + cell(c, k) + "</td>").join("")}</tr>`;
+  const calcRow = (label, f, suffix) => `<tr><td>${label}</td>${cols.map(c => {
+    const r = sum[c.id] ? f(sum[c.id], c) : null; return "<td>" + (r === null ? "—" : fmt(r, 1) + suffix) + "</td>";
+  }).join("")}</tr>`;
+
+  const growth = (k) => (r, c) => {
+    const prev = c.prev ? sum[c.prev] : null;
+    return prev && isNum(prev[k]) && prev[k] > 0 && isNum(r[k]) ? (r[k] / prev[k] - 1) * 100 : null;
+  };
+
+  const head = `<thead><tr><th>البند (مليون دولار)</th>${cols.map(c => "<th>" + c.label + "</th>").join("")}</tr></thead>`;
+  let title = "", body = "", extra = "";
+
+  if (type === "income") {
+    title = "قائمة الدخل";
+    body = row("الإيرادات", "revenue") + row("مجمل الربح", "grossProfit") + row("الدخل التشغيلي", "operatingIncome") +
+      row("صافي الربح", "netIncome") +
+      calcRow("هامش صافي الربح", r => isNum(r.netIncome) && r.revenue > 0 ? r.netIncome / r.revenue * 100 : null, "%") +
+      calcRow("نمو صافي الربح", growth("netIncome"), "%");
+
+    const q = (fin.quarterly_summary || []).filter(r => isNum(r.revenue) || isNum(r.netIncome)).slice(0, 5);
+    if (q.length) {
+      extra = `<h2>آخر الأرباع</h2><div class="wrap"><table class="financeTable">
+        <thead><tr><th>البند (مليون دولار)</th>${q.map(r => "<th>" + escapeHtml(r.period) + (r.derived ? " *" : "") + "</th>").join("")}</tr></thead>
+        <tbody><tr><td>الإيرادات</td>${q.map(r => "<td>" + fmtM(r.revenue) + "</td>").join("")}</tr>
+        <tr><td>صافي الربح</td>${q.map(r => "<td>" + fmtM(r.netIncome) + "</td>").join("")}</tr></tbody></table></div>
+        ${q.some(r => r.derived) ? '<p class="tiny">* ربع مشتق = السنة المالية الكاملة − الأرباع الثلاثة المعلنة (المصدر لم يوفّره مباشرة).</p>' : ""}`;
+    }
+  } else if (type === "balance") {
+    title = "الميزانية العمومية";
+    body = row("إجمالي الأصول", "assets") + row("إجمالي الالتزامات", "liabilities") + row("حقوق المساهمين", "equity") +
+      calcRow("الرافعة (أصول ÷ حقوق)", r => r.assets > 0 && r.equity > 0 ? r.assets / r.equity : null, "×") +
+      calcRow("العائد على حقوق المساهمين", (r, c) => c.id === "__ytd" ? null : isNum(r.netIncome) && r.equity > 0 ? r.netIncome / r.equity * 100 : null, "%");
+  } else {
+    title = "التدفقات النقدية";
+    body = row("التدفق التشغيلي", "operatingCash") + row("الإنفاق الرأسمالي", "capex") + row("التدفق النقدي الحر", "fcf");
+    if (Valuation.isFinancial(s, finIndex[s.symbol])) {
+      extra = '<p class="note">تُصنَّف هذه الشركة كمؤسسة مالية: التدفق النقدي الحر لا يعبّر عن أدائها ولا يُستخدم في تقييمها.</p>';
+    }
+  }
+
+  return `<h2>${title}</h2><div class="wrap"><table class="financeTable">${head}<tbody>${body}</tbody></table></div>
+    <p class="note">الأرقام الفارغة (—) تعني أن المصدر لم يوفّر القيمة، وليست صفراً. عمود «آخر 12 شهراً» = مجموع آخر أربعة أرباع (والميزانية من آخر ربع)، وعمود «حتى تاريخه» يُقارَن بالفترة نفسها من العام السابق.</p>${extra}`;
+}
+
+/* ---------- fair value ---------- */
+
+function rangeBar(v, price) {
+  if (!v.base) return "";
+  const lo = Math.min(v.low, price) * 0.9;
+  const hi = Math.max(v.high, price) * 1.1;
+  const pos = x => ((x - lo) / (hi - lo) * 100).toFixed(1);   // RTL: right-anchored
+
+  return `<div class="rangeWrap">
+    <div class="rangeBar">
+      <div class="rangeFill" style="right:${pos(v.low)}%;left:${(100 - pos(v.high)).toFixed(1)}%"></div>
+      <div class="mark base" style="right:${pos(v.base)}%"><span class="markLabel" style="color:var(--gold)">${fmt(v.base)}</span></div>
+      <div class="mark" style="right:${pos(price)}%"><span class="markLabel" style="top:-22px;color:#fff">${fmt(price)}</span></div>
+    </div>
+    <div class="rangeLegend">
+      <span><i style="background:#25c995"></i>نطاق النماذج: ${fmt(v.low)} – ${fmt(v.high)}</span>
+      <span><i style="background:var(--gold)"></i>الوسيط (القيمة العادلة)</span>
+      <span><i style="background:#fff"></i>السعر الحالي</span>
+    </div>
+  </div>`;
+}
+
+function valuationHTML() {
+  const s = selected;
+  const price = Number(s.price);
+  const fin = finIndex[s.symbol] || null;
+  const v = Valuation.compute(s, fin, ctx, assumptions);
+  const inp = v.inputs;
+
+  const cards = v.models.map(m => {
+    const diff = m.value && price > 0 ? (m.value - price) / price * 100 : null;
+    return `<div class="valCard ${m.used ? "" : "unused"}">
+      <div class="valName">${escapeHtml(m.name)}</div>
+      <div class="valValue">${m.value ? fmt(m.value) + " دولار" : "—"}</div>
+      ${diff !== null ? '<div class="vdiff ' + sign(diff) + '">' + pctText(diff, 0) + " عن السعر</div>" : ""}
+      <div class="vnote">${escapeHtml(m.note)}</div>
+    </div>`;
+  }).join("");
+
+  const gOver = assumptions.growthOverride;
+
+  return `
+    <h2>القيمة العادلة التقديرية</h2>
+    <p class="note">${v.type === "financial"
+      ? "صُنّفت كمؤسسة مالية: تُقيَّم بالقيمة الدفترية والتوزيعات ومكرر الربحية (دون DCF)."
+      : "صُنّفت كشركة تشغيلية: تُقيَّم بالتدفقات النقدية والأرباح والقيمة الدفترية والتوزيعات."}</p>
+
+    <div class="assump">
+      <label>معدل الخصم / تكلفة حقوق الملكية %
+        <input type="number" step="0.5" min="5" max="20" id="aKe" value="${assumptions.costOfEquity}"></label>
+      <label>النمو النهائي %
+        <input type="number" step="0.5" min="0" max="5" id="aTg" value="${assumptions.terminalGrowth}"></label>
+      <label>النمو المتوقع % (اتركه فارغاً للحساب التلقائي)
+        <input type="number" step="0.5" min="-5" max="25" id="aG" placeholder="${fmt(inp.growth.value, 1)}" value="${gOver === null ? "" : gOver}"></label>
+      <button id="aReset" class="small">إعادة الضبط</button>
+    </div>
+    <p class="tiny">مصدر النمو: ${escapeHtml(inp.growth.source)}.</p>
+    <p class="tiny">أساس البيانات: ${inp.basis === "TTM"
+      ? "آخر 12 شهراً حتى " + escapeHtml(inp.latestPeriod) + " (يشمل أرباع " + escapeHtml(String(inp.latestPeriod).slice(0, 4)) + " المعلنة)"
+      : "آخر سنة مالية مكتملة (لا تتوفر أرباع كافية لحساب TTM)"} — EPS المستخدم: ${fmt(inp.eps)} (${escapeHtml(inp.epsSource)}).</p>
+
+    <div class="valuationGrid">${cards}</div>
+
+    <div class="fairValue">
+      <div>السعر الحالي</div>
+      <div class="valValue">${fmt(price)} دولار</div>
+
+      <div style="margin-top:15px">القيمة العادلة (وسيط النماذج المعتمدة)</div>
+      <div class="fairNumber">${v.base ? fmt(v.base) + " دولار" : "—"}</div>
+      ${inp.targetMean ? `<div class="tiny" style="margin-top:6px">مرجع للمقارنة — متوسط السعر المستهدف للمحللين: <b>${fmt(inp.targetMean)} دولار</b> (${inp.analysts || "؟"} محلل) — لا يدخل في حساب الوسيط.</div>` : ""}
+      ${v.base ? `<div class="tiny">النطاق: ${fmt(v.low)} – ${fmt(v.high)} دولار — درجة الثقة: ${escapeHtml(v.confidence)} (${v.count} نماذج)</div>` : ""}
+
+      <div class="safety">هامش الأمان:
+        <span class="${sign(v.margin)}" style="direction:ltr;display:inline-block">${v.margin === null ? "—" : pctText(v.margin, 1)}</span></div>
+
+      ${rangeBar(v, price)}
+
+      <div style="margin-top:${v.base ? 10 : 15}px">${escapeHtml(v.verdict.text)}</div>
+    </div>
+
+    <p class="note">
+      ملاحظة: النتائج تعتمد على البيانات المتاحة والافتراضات أعلاه، والنماذج التي تخرج عن ‎⅓–2.5×‎ السعر تُعرض باهتة ولا تدخل في الوسيط.
+      الجدول الرئيسي يستخدم الافتراضات الأصلية (خصم 9% ونمو نهائي 3%).
+      القيمة العادلة ليست سعراً مضموناً ولا توصية شراء أو بيع.
+    </p>`;
+}
+
+function readAssumptions() {
+  const f = id => { const el = $(id); return el && el.value !== "" ? Number(el.value) : null; };
+  const ke = f("aKe"), tg = f("aTg"), g = f("aG");
+  if (ke !== null && ke > 0) assumptions.costOfEquity = ke;
+  if (tg !== null && tg >= 0) assumptions.terminalGrowth = tg;
+  assumptions.growthOverride = g;
+}
+
+/* ============================== TECHNICAL ============================== */
+
+const TC = { price: "#edf3fc", sma20: "#4da3ff", sma50: "#e9b95c", sma200: "#b48cff",
+             sup: "#25c995", res: "#ff647c", grid: "#26364e", muted: "#91a2ba", vol: "#3a4e6e" };
+
+function marketDate() { return (payload.updated_at || "").slice(0, 10) || null; }
+
+function getTech(s) {
+  if (techCache[s.symbol]) return techCache[s.symbol];
+  const h = histCache[s.symbol];
+  if (!h) return h;                                    // undefined = loading, null = none
+  const live = Technical.withLivePrice(h, isStale(s) ? null : Number(s.price), marketDate());
+  const a = Technical.analyze(live, { tasi: tasiHist || null });
+  techCache[s.symbol] = a ? { a, hist: live } : null;
+  return techCache[s.symbol];
+}
+
+const mark = (p) => p === true ? '<span class="ok">✓</span>' : p === false ? '<span class="no">✗</span>' : '<span class="na">–</span>';
+const num2 = (x, d = 2) => isNum(x) ? fmt(x, d) : "—";
+const pctS = (x, d = 1) => isNum(x) ? pctText(x, d) : "—";
+
+function technicalHTML() {
+  const s = selected;
+  const t = getTech(s);
+
+  if (t === undefined) return '<div class="loading">جارٍ تحميل البيانات السعرية...</div>';
+  if (t === null) return '<p class="note">لا تتوفر بيانات سعرية تاريخية كافية (60 جلسة على الأقل) لهذا السهم.</p>';
+
+  const a = t.a, c = a.current;
+  const v = Valuation.compute(s, finIndex[s.symbol] || null, ctx, assumptions);
+  const d = Technical.decide(v, finIndex[s.symbol] || null, a);
+
+  /* ---- decision cards ---- */
+  const valueList = d.value.tests.map(x => `<li>${mark(x.pass)} ${escapeHtml(x.label)}</li>`).join("");
+  const techList = a.checks.map(x => `<li>${mark(x.pass)} ${escapeHtml(x.label)}</li>`).join("");
+
+  const decision = `
+    <div class="decision">
+      <div>
+        <div class="tiny">القرار المركّب (القيمة + الفني)</div>
+        <div class="big"><span class="sig ${d.key}">${escapeHtml(d.text)}</span></div>
+        <div class="note" style="margin:0">${escapeHtml(d.note)}</div>
+        <div class="tiny" style="margin-top:10px">
+          القيمة العادلة: <b>${v.base ? fmt(v.base) + " دولار" : "—"}</b> — هامش الأمان:
+          <span class="${sign(v.margin)}" style="direction:ltr;display:inline-block">${pctS(v.margin, 1)}</span>
+          — الثقة: ${escapeHtml(v.confidence)}<br>
+          الاتجاه: <b>${escapeHtml(a.trend.text)}</b>
+        </div>
+      </div>
+      <div>
+        <div class="tiny">المرحلة 1 — فلتر القيمة</div>
+        <ul class="checklist">${valueList}</ul>
+      </div>
+      <div>
+        <div class="tiny">المرحلة 2 — التوقيت الفني: <span class="sig ${a.signal.key}">${escapeHtml(a.signal.text)}</span>
+          (${a.score} من ${a.applicable})</div>
+        <ul class="checklist">${techList}</ul>
+      </div>
+    </div>`;
+
+  /* ---- chart controls ---- */
+  const ranges = [[63, "3 أشهر"], [126, "6 أشهر"], [250, "سنة"], [9999, "الكل"]];
+  const controls = `
+    <div class="rangeBtns">
+      ${ranges.map(([n, l]) => `<button data-range="${n}" class="${techRange === n ? "active" : ""}">${l}</button>`).join("")}
+      <div class="legend">
+        <span><i style="background:${TC.price}"></i>السعر</span>
+        <span><i style="background:${TC.sma20}"></i>م20</span>
+        <span><i style="background:${TC.sma50}"></i>م50</span>
+        <span><i style="background:${TC.sma200}"></i>م200</span>
+        <span><i class="dash" style="border-color:${TC.sup}"></i>دعم</span>
+        <span><i class="dash" style="border-color:${TC.res}"></i>مقاومة</span>
+      </div>
+    </div>`;
+
+  /* ---- levels table ---- */
+  const lvRow = (cls, label, L) => `<tr class="${cls}"><td>${label}</td><td class="num">${num2(L.price)}</td>
+      <td class="num">${pctS((L.price / c.price - 1) * 100, 1)}</td><td>${L.touches}</td><td class="num">${escapeHtml(L.lastDate || "")}</td></tr>`;
+  const resRows = a.resistances.slice().reverse().map((L, i) => lvRow("lvlRes", "مقاومة " + (a.resistances.length - i), L)).join("");
+  const supRows = a.supports.map((L, i) => lvRow("lvlSup", "دعم " + (i + 1), L)).join("");
+
+  const levelsTable = `
+    <div><h3>الدعوم والمقاومات</h3><div class="wrap"><table class="techTable">
+      <thead><tr><th>المستوى</th><th>السعر</th><th>البعد</th><th>مرات الارتداد</th><th>آخر اختبار</th></tr></thead>
+      <tbody>
+        ${resRows || '<tr class="lvlRes"><td>مقاومة</td><td colspan="4">لا توجد مقاومة تاريخية أعلى من السعر (منطقة قمم جديدة)</td></tr>'}
+        <tr class="lvlNow"><td>السعر الحالي</td><td class="num">${num2(c.price)}</td><td class="num">—</td><td colspan="2">${a.live ? "سعر اليوم من بيانات السوق" : "آخر إغلاق"}</td></tr>
+        ${supRows || '<tr class="lvlSup"><td>دعم</td><td colspan="4">لا يوجد دعم تاريخي أدنى من السعر</td></tr>'}
+      </tbody></table></div>
+      <table class="techTable" style="margin-top:8px">
+        <tr><td>أعلى / أدنى 52 أسبوعاً</td><td class="num">${num2(a.high52)} / ${num2(a.low52)}</td></tr>
+        <tr><td>البعد عن القمة / عن القاع</td><td class="num">${pctS(a.fromHigh)} / ${pctS(a.fromLow)}</td></tr>
+        <tr><td>مستوى الإبطال المقترح (أقرب دعم − ½ ATR)</td><td class="num">${num2(a.invalidation)}</td></tr>
+        <tr><td>الصعود لأقرب مقاومة / الهبوط لمستوى الإبطال</td><td class="num">${pctS(a.upside)} / ${isNum(a.downside) ? pctS(-a.downside) : "—"}</td></tr>
+        <tr><td>العائد إلى المخاطرة (المقاومة ÷ الإبطال)</td><td class="num">${isNum(a.rr) ? fmt(a.rr, 2) + "×" : "—"}</td></tr>
+        <tr><td>متوسط المدى الحقيقي ATR(14)</td><td class="num">${num2(a.atr)} (${pctS(a.atrPct)})</td></tr>
+      </table>
+      <p class="tiny">المستويات = قمم وقيعان متأرجحة (${a.options.pivotWindow} جلسات على كل جانب) خلال آخر ${a.options.levelLookback} جلسة، وتُدمج المستويات المتقاربة ضمن ±${a.options.clusterPct}%. كثرة مرات الارتداد تعني مستوى أقوى.</p>
+    </div>`;
+
+  /* ---- moving averages ---- */
+  const maRow = (label, val, meaning) => `<tr><td>${label}</td><td class="num">${num2(val)}</td>
+      <td class="num ${val ? (c.price > val ? "pos" : "neg") : ""}">${val ? pctS((c.price / val - 1) * 100) : "—"}</td><td>${meaning}</td></tr>`;
+  const cross = c.sma50 && c.sma200 ? (c.sma50 > c.sma200 ? "م50 فوق م200 (تقاطع ذهبي قائم)" : "م50 تحت م200 (تقاطع الموت قائم)") : "م200 غير متاح";
+  const maTable = `
+    <div><h3>المتوسطات المتحركة</h3><div class="wrap"><table class="techTable">
+      <thead><tr><th>المتوسط</th><th>القيمة</th><th>السعر مقابله</th><th>الدلالة</th></tr></thead>
+      <tbody>
+        ${maRow("م20 (قصير)", c.sma20, "زخم الأسابيع الأخيرة؛ أول دعم ديناميكي")}
+        ${maRow("م50 (متوسط)", c.sma50, "الاتجاه المتوسط؛ عبوره صعوداً بداية التحوّل")}
+        ${maRow("م200 (طويل)", c.sma200, "الاتجاه العام؛ فوقه = سوق صاعد للسهم")}
+      </tbody></table></div>
+      <table class="techTable" style="margin-top:8px">
+        <tr><td>العلاقة بين المتوسطات</td><td>${cross}</td></tr>
+        <tr><td>ميل م50 (آخر 20 جلسة)</td><td class="num ${c.sma50 > c.sma50Prev ? "pos" : "neg"}">${c.sma50 && c.sma50Prev ? pctS((c.sma50 / c.sma50Prev - 1) * 100, 2) : "—"}</td></tr>
+        <tr><td>RSI(14) — أدنى قراءة في 20 جلسة</td><td class="num">${num2(c.rsi, 1)} — ${num2(c.rsiMin20, 1)}</td></tr>
+        <tr><td>MACD / الإشارة / المدرّج</td><td class="num">${num2(c.macd, 3)} / ${num2(c.macdSignal, 3)} / <span class="${sign(c.macdHist)}">${num2(c.macdHist, 3)}</span></td></tr>
+        <tr><td>التغير: شهر / 3 أشهر / 6 أشهر / سنة</td><td class="num">${pctS(a.change.m1)} / ${pctS(a.change.m3)} / ${pctS(a.change.m6)} / ${pctS(a.change.y1)}</td></tr>
+        <tr><td>القوة النسبية مقابل S&amp;P 500 (3 أشهر)</td><td class="num">${a.hasTasi ? pctS(a.rs3m) : "غير متاح بعد"}</td></tr>
+      </table>
+    </div>`;
+
+  /* ---- indicator checks with values ---- */
+  const checksTable = `
+    <div style="grid-column:1/-1"><h3>المؤشرات المستخدمة في القرار</h3><div class="wrap"><table class="techTable">
+      <thead><tr><th>الشرط</th><th>القراءة</th><th>النتيجة</th><th>لماذا يهم</th></tr></thead>
+      <tbody>${a.checks.map(x => `<tr><td>${escapeHtml(x.label)}</td>
+        <td class="num">${isNum(x.value) ? fmt(x.value, x.unit === "%" ? 1 : 2) + (x.unit || "") : "—"}</td>
+        <td>${x.pass === null ? '<span class="na">بيانات غير متاحة</span>' : x.pass ? '<span class="ok">متحقق</span>' : '<span class="no">غير متحقق</span>'}</td>
+        <td>${escapeHtml(x.why)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="tiny">قاعدة الإشارة الفنية: «إيجابي» إذا كان السعر فوق م50 و MACD فوق خط الإشارة و60% على الأقل من الشروط المتاحة متحققة؛
+        «سلبي» إذا كان السعر تحت م50 و MACD سلبي مع اتجاه هابط أو أقل من 35% من الشروط؛ وما عدا ذلك «محايد».</p>
+    </div>`;
+
+  /* ---- data used ---- */
+  const dataTable = `
+    <div style="grid-column:1/-1"><h3>البيانات المستخدمة</h3><div class="wrap"><table class="techTable">
+      <tr><td>الفترة</td><td class="num">${escapeHtml(a.from)} → ${escapeHtml(a.to)} (${a.n} جلسة)</td></tr>
+      <tr><td>نوع البيانات</td><td>${a.hasOHLC ? "شموع يومية (افتتاح/أعلى/أدنى/إغلاق)" : "أسعار الإغلاق اليومية فقط — تُحسب الدعوم والمقاومات من الإغلاقات حتى يكتمل التحديث القادم بالشموع الكاملة"}</td></tr>
+      <tr><td>أحجام التداول</td><td>${a.hasVolume ? "متوفرة" : "غير متوفرة بعد (تُضاف مع التحديث القادم)"}</td></tr>
+      <tr><td>مؤشر S&amp;P 500 للمقارنة</td><td>${a.hasTasi ? "متوفر" : "غير متوفر بعد (يُضاف مع التحديث القادم)"}</td></tr>
+      <tr><td>آخر سعر</td><td>${a.live ? "سعر السوق اليومي (" + escapeHtml(marketDate()) + ") أُضيف إلى السلسلة التاريخية" : "آخر إغلاق في السلسلة التاريخية"}</td></tr>
+      <tr><td>القيمة العادلة</td><td>${escapeHtml(v.count + " نماذج — أساس " + ((finIndex[s.symbol] || {}).basis === "TTM" ? "آخر 12 شهراً حتى " + finIndex[s.symbol].latestPeriod : "آخر سنة مالية"))}</td></tr>
+      <tr><td>المصدر</td><td>Yahoo Finance عبر GitHub Actions — الحسابات في assets/technical.js</td></tr>
+    </table></div></div>`;
+
+  return decision + `<div class="chartBox">${controls}<div id="techChart"></div></div>
+    <div class="techGrid">${levelsTable}${maTable}${checksTable}${dataTable}</div>
+    <p class="note">التحليل الفني أداة لتوقيت الدخول وإدارة المخاطرة، والإشارات متأخرة بطبيعتها. هذه مخرجات تعليمية وليست توصية شراء أو بيع.</p>`;
+}
+
+/* ---------- chart (SVG drawn at the container's real pixel width) ---------- */
+
+function drawTechChart() {
+  const box = $("techChart");
+  if (!box || !selected) return;
+  const t = techCache[selected.symbol];
+  if (!t) return;
+
+  const a = t.a, h = t.hist, S = a.series;
+  const N = h.c.length, from = Math.max(0, N - Math.min(techRange, N)), idx = [];
+  for (let i = from; i < N; i++) idx.push(i);
+
+  const W = Math.max(320, box.clientWidth), narrow = W < 560;
+  const padL = 8, padR = narrow ? 46 : 58, top = 10;
+  const mainH = narrow ? 240 : 300, volH = a.hasVolume ? 46 : 0, gap = 22, rsiH = 70, macdH = 70, axisH = 20;
+  const H = top + mainH + volH + gap + rsiH + gap + macdH + axisH;
+  const cw = W - padL - padR;
+  const X = (k) => padL + (k + 0.5) * cw / idx.length;
+
+  /* price scale: visible prices, MAs and nearby levels */
+  const vis = [];
+  idx.forEach(i => {
+    vis.push(h.l ? h.l[i] : h.c[i], h.h ? h.h[i] : h.c[i]);
+    ["sma20", "sma50", "sma200"].forEach(k => { if (isNum(S[k][i])) vis.push(S[k][i]); });
+  });
+  let lo = Math.min(...vis), hi = Math.max(...vis);
+  const lv = a.supports.concat(a.resistances).filter(L => L.price >= lo * 0.9 && L.price <= hi * 1.1);
+  lv.forEach(L => { lo = Math.min(lo, L.price); hi = Math.max(hi, L.price); });
+  const padP = (hi - lo) * 0.06 || hi * 0.02; lo -= padP; hi += padP;
+  const Y = (p) => top + (hi - p) / (hi - lo) * mainH;
+
+  const parts = [];
+  const line = (arr, color, wdt, dash) => {
+    let d = "", pen = false;
+    idx.forEach((i, k) => {
+      const v = arr[i];
+      if (!isNum(v)) { pen = false; return; }
+      d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + Y(v).toFixed(1);
+      pen = true;
+    });
+    return d ? `<path d="${d}" fill="none" stroke="${color}" stroke-width="${wdt}" ${dash ? 'stroke-dasharray="' + dash + '"' : ""} stroke-linejoin="round"/>` : "";
+  };
+
+  /* grid + price axis */
+  for (let g = 0; g <= 4; g++) {
+    const p = lo + (hi - lo) * g / 4, y = Y(p);
+    parts.push(`<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="${TC.grid}" stroke-width="1"/>`);
+    parts.push(`<text x="${W - padR + 6}" y="${y + 4}" fill="${TC.muted}" font-size="10">${fmt(p, 2)}</text>`);
+  }
+
+  /* support / resistance lines with labels */
+  const tagH = 14;
+  a.resistances.forEach((L, i) => drawLevel(L, TC.res, "م" + (i + 1)));
+  a.supports.forEach((L, i) => drawLevel(L, TC.sup, "د" + (i + 1)));
+  function drawLevel(L, col, tag) {
+    if (L.price < lo || L.price > hi) return;
+    const y = Y(L.price);
+    parts.push(`<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="${col}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".85"/>`);
+    parts.push(`<rect x="${padL + 2}" y="${y - tagH / 2}" width="${narrow ? 54 : 66}" height="${tagH}" rx="3" fill="${col}" opacity=".9"/>`);
+    parts.push(`<text x="${padL + 6}" y="${y + 4}" fill="#0b1120" font-size="10" font-weight="bold">${tag} ${fmt(L.price, 2)}</text>`);
+  }
+
+  /* price: candles when OHLC is available and bars are wide enough, else a line */
+  const barW = cw / idx.length;
+  if (a.hasOHLC && barW >= 3) {
+    const o = (i) => i > 0 ? h.c[i - 1] : h.c[i];    // open ≈ previous close (no open stored)
+    idx.forEach((i, k) => {
+      const up = h.c[i] >= o(i), col = up ? TC.sup : TC.res, x = X(k);
+      parts.push(`<line x1="${x}" x2="${x}" y1="${Y(h.h[i])}" y2="${Y(h.l[i])}" stroke="${col}" stroke-width="1"/>`);
+      const y1 = Y(Math.max(h.c[i], o(i))), y2 = Y(Math.min(h.c[i], o(i)));
+      parts.push(`<rect x="${x - barW * 0.35}" y="${y1}" width="${barW * 0.7}" height="${Math.max(1, y2 - y1)}" fill="${col}"/>`);
+    });
+  } else parts.push(line(h.c, TC.price, 1.8));
+
+  parts.push(line(S.sma200, TC.sma200, 1.6));
+  parts.push(line(S.sma50, TC.sma50, 1.6));
+  parts.push(line(S.sma20, TC.sma20, 1.3));
+
+  /* last price tag */
+  const lp = h.c[N - 1], ly = Y(lp);
+  parts.push(`<rect x="${W - padR + 2}" y="${ly - 8}" width="${padR - 4}" height="16" rx="3" fill="${TC.price}"/>`);
+  parts.push(`<text x="${W - padR + 6}" y="${ly + 4}" fill="#0b1120" font-size="10" font-weight="bold">${fmt(lp, 2)}</text>`);
+
+  /* volume */
+  let yb = top + mainH;
+  if (volH) {
+    const vmax = Math.max(...idx.map(i => h.v[i] || 0)) || 1;
+    idx.forEach((i, k) => {
+      if (!isNum(h.v[i])) return;
+      const bh = h.v[i] / vmax * (volH - 6);
+      parts.push(`<rect x="${X(k) - barW * 0.35}" y="${yb + volH - bh}" width="${Math.max(1, barW * 0.7)}" height="${bh}" fill="${TC.vol}"/>`);
+    });
+    parts.push(`<text x="${W - padR + 6}" y="${yb + 12}" fill="${TC.muted}" font-size="10">الحجم</text>`);
+    yb += volH;
+  }
+
+  /* RSI panel */
+  const rTop = yb + gap, RY = (v) => rTop + (100 - v) / 100 * rsiH;
+  parts.push(`<rect x="${padL}" y="${RY(70)}" width="${cw}" height="${RY(30) - RY(70)}" fill="#4da3ff" opacity=".06"/>`);
+  [30, 50, 70].forEach(lv2 => {
+    parts.push(`<line x1="${padL}" x2="${W - padR}" y1="${RY(lv2)}" y2="${RY(lv2)}" stroke="${TC.grid}" ${lv2 === 50 ? 'stroke-dasharray="2 3"' : ""}/>`);
+    parts.push(`<text x="${W - padR + 6}" y="${RY(lv2) + 4}" fill="${TC.muted}" font-size="10">${lv2}</text>`);
+  });
+  let rd = "", rpen = false;
+  idx.forEach((i, k) => { const v = S.rsi[i]; if (!isNum(v)) { rpen = false; return; } rd += (rpen ? "L" : "M") + X(k).toFixed(1) + "," + RY(v).toFixed(1); rpen = true; });
+  parts.push(`<path d="${rd}" fill="none" stroke="#c9a0ff" stroke-width="1.4"/>`);
+  parts.push(`<text x="${padL + 4}" y="${rTop - 6}" fill="${TC.muted}" font-size="10">RSI(14): ${num2(a.current.rsi, 1)}</text>`);
+
+  /* MACD panel */
+  const mTop = rTop + rsiH + gap;
+  const mv = idx.flatMap(i => [S.macd.line[i], S.macd.signal[i], S.macd.hist[i]]).filter(isNum);
+  const mAbs = Math.max(...mv.map(Math.abs)) || 1;
+  const MY = (v) => mTop + macdH / 2 - v / mAbs * (macdH / 2 - 2);
+  parts.push(`<line x1="${padL}" x2="${W - padR}" y1="${MY(0)}" y2="${MY(0)}" stroke="${TC.grid}"/>`);
+  idx.forEach((i, k) => {
+    const v = S.macd.hist[i]; if (!isNum(v)) return;
+    const y0 = MY(0), y1 = MY(v);
+    parts.push(`<rect x="${X(k) - barW * 0.35}" y="${Math.min(y0, y1)}" width="${Math.max(1, barW * 0.7)}" height="${Math.abs(y1 - y0)}" fill="${v >= 0 ? TC.sup : TC.res}" opacity=".55"/>`);
+  });
+  const mline = (arr, col) => { let d = "", pen = false; idx.forEach((i, k) => { const v = arr[i]; if (!isNum(v)) { pen = false; return; } d += (pen ? "L" : "M") + X(k).toFixed(1) + "," + MY(v).toFixed(1); pen = true; }); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="1.3"/>`; };
+  parts.push(mline(S.macd.line, TC.sma20), mline(S.macd.signal, TC.sma50));
+  parts.push(`<text x="${padL + 4}" y="${mTop - 6}" fill="${TC.muted}" font-size="10">MACD(12,26,9) — الأزرق: MACD، الذهبي: الإشارة</text>`);
+
+  /* date axis */
+  const ticks = narrow ? 3 : 6;
+  for (let tI = 0; tI <= ticks; tI++) {
+    const k = Math.round(tI * (idx.length - 1) / ticks), x = X(k);
+    const anchor = tI === 0 ? "start" : tI === ticks ? "end" : "middle";
+    parts.push(`<text x="${x}" y="${H - 5}" fill="${TC.muted}" font-size="10" text-anchor="${anchor}">${h.d[idx[k]].slice(2)}</text>`);
+  }
+
+  /* hover layer */
+  parts.push(`<line id="xh" x1="0" x2="0" y1="${top}" y2="${mTop + macdH}" stroke="${TC.muted}" stroke-dasharray="3 3" visibility="hidden"/>`);
+  parts.push(`<rect id="hov" x="${padL}" y="0" width="${cw}" height="${H}" fill="transparent"/>`);
+
+  box.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="الشارت الفني">${parts.join("")}</svg><div class="tip" id="tip"></div>`;
+
+  const svg = box.querySelector("svg"), tip = $("tip"), xh = svg.querySelector("#xh");
+  const move = (ev) => {
+    const r = svg.getBoundingClientRect();
+    const px = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const k = Math.max(0, Math.min(idx.length - 1, Math.floor((px - padL) / cw * idx.length)));
+    const i = idx[k], x = X(k);
+    xh.setAttribute("x1", x); xh.setAttribute("x2", x); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${escapeHtml(h.d[i])}</b><br>الإغلاق: ${num2(h.c[i])}` +
+      (h.h ? `<br>أعلى/أدنى: ${num2(h.h[i])} / ${num2(h.l[i])}` : "") +
+      `<br><span style="color:${TC.sma20}">م20</span>: ${num2(S.sma20[i])} — <span style="color:${TC.sma50}">م50</span>: ${num2(S.sma50[i])}` +
+      `<br><span style="color:${TC.sma200}">م200</span>: ${num2(S.sma200[i])}<br>RSI: ${num2(S.rsi[i], 1)}` +
+      (h.v && isNum(h.v[i]) ? `<br>الحجم: ${fmt(h.v[i], 0)}` : "");
+    tip.style.display = "block";
+    const tw = tip.offsetWidth;
+    tip.style.left = (x + 12 + tw > W ? x - tw - 12 : x + 12) + "px";
+    tip.style.top = "12px";
+  };
+  const leave = () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); };
+  const hov = svg.querySelector("#hov");
+  hov.addEventListener("mousemove", move);
+  hov.addEventListener("touchmove", move, { passive: true });
+  hov.addEventListener("mouseleave", leave);
+  hov.addEventListener("touchend", leave);
+}
+
+/* ============================== EVENTS ============================== */
+
+$("refreshBtn").addEventListener("click", loadData);
+["search", "filter", "sector", "sort"].forEach(id => $(id).addEventListener(id === "search" ? "input" : "change", render));
+$("closeBtn").addEventListener("click", closeModal);
+
+$("stockModal").addEventListener("click", e => {
+  if (e.target.id === "stockModal") closeModal();
+});
+
+document.addEventListener("keydown", e => { if (e.key === "Escape" && selected) closeModal(); });
+
+$("rows").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  if (btn.dataset.act === "open") openStock(btn.dataset.sym);
+  else if (btn.dataset.act === "tech") openStock(btn.dataset.sym, "technical");
+  else toggleFavorite(btn.dataset.sym);
+});
+
+$("modalBody").addEventListener("click", e => {
+  const rb = e.target.closest("button[data-range]");
+  if (rb) { techRange = Number(rb.dataset.range); renderTab(); return; }
+  const tab = e.target.closest("button[data-tab]");
+  if (tab) { currentTab = tab.dataset.tab; renderTab(); return; }
+  if (e.target.id === "aReset") {
+    assumptions = { costOfEquity: 9, terminalGrowth: 3, growthOverride: null };
+    renderTab();
+  }
+});
+
+$("modalBody").addEventListener("change", e => {
+  if (!["aKe", "aTg", "aG"].includes(e.target.id)) return;
+  readAssumptions();
+  renderTab();
+});
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (selected && currentTab === "technical") drawTechChart(); }, 150);
+});
+
+loadData();
+</script>
+
+</body>
+</html>

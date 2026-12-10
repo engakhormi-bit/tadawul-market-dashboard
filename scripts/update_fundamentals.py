@@ -136,12 +136,25 @@ def summarize_period(statements, period_prefix):
     return row
 
 
+def _period_end(statements, year):
+    """Fiscal period end date ('2026-01-25') of the statement column for `year`."""
+    for records in statements.values():
+        for r in records:
+            if r["period"].startswith(str(year)):
+                return r["period"]
+    return None
+
+
 def build_annual_summary(annual):
     this_year = datetime.now().year
-    return {
-        str(year): summarize_period(annual, str(year))
-        for year in range(this_year, this_year - YEARS_BACK, -1)
-    }
+    out = {}
+    for year in range(this_year, this_year - YEARS_BACK, -1):
+        row = summarize_period(annual, str(year))
+        end = _period_end(annual, year)
+        if end:
+            row["_end"] = end     # lets non-calendar fiscal years be handled correctly
+        out[str(year)] = row
+    return out
 
 
 def build_quarterly_summary(quarterly, limit=8):
@@ -290,13 +303,22 @@ def build_index_record(summary, ttm=None):
         if any(row.get(k) is not None for k in ("revenue", "netIncome", "assets"))
     )
 
-    use_ttm = bool(ttm) and (
-        not annual_years or ttm["endDate"] > f"{annual_years[-1]}-12-31"
-        or ttm["endDate"][:4] > str(annual_years[-1])
-    )
+    ends = [summary[str(y)].get("_end") for y in annual_years if summary[str(y)].get("_end")]
+
+    if ends:
+        use_ttm = bool(ttm) and ttm["endDate"] > max(ends)
+    else:
+        use_ttm = bool(ttm) and (
+            not annual_years or ttm["endDate"] > f"{annual_years[-1]}-12-31"
+            or ttm["endDate"][:4] > str(annual_years[-1])
+        )
+
+    def xpos(y):
+        e = summary[str(y)].get("_end")
+        return _year_fraction(e) if e else float(y)
 
     def series(key):
-        pts = [(float(y), summary[str(y)][key]) for y in annual_years
+        pts = [(xpos(y), summary[str(y)][key]) for y in annual_years
                if summary[str(y)].get(key) is not None]
         if use_ttm and ttm.get(key) is not None:
             pts.append((_year_fraction(ttm["endDate"]), ttm[key]))
@@ -359,21 +381,23 @@ def write_json(path, data, compact=False):
             json.dump(data, f, ensure_ascii=False, indent=1)
 
 
-def build_stock_payload(code, annual, quarterly):
+def build_stock_payload(code, annual, quarterly, fill_quarters=True):
     annual_summary = build_annual_summary(annual)
     quarterly_summary = build_quarterly_summary(quarterly)
-    return payload_from_summaries(code, annual_summary, quarterly_summary)
+    return payload_from_summaries(code, annual_summary, quarterly_summary, fill_quarters)
 
 
-def payload_from_summaries(code, annual_summary, quarterly_summary):
-    quarterly_summary = fill_missing_quarters(quarterly_summary, annual_summary)
+def payload_from_summaries(code, annual_summary, quarterly_summary, fill_quarters=True):
+    # Deriving a missing quarter assumes the fiscal year equals the calendar year.
+    if fill_quarters:
+        quarterly_summary = fill_missing_quarters(quarterly_summary, annual_summary)
     ttm = build_ttm(quarterly_summary)
     this_year = datetime.now().year
 
     # A fiscal year that has not closed yet has no annual statement; drop the
     # empty placeholder so it is not mistaken for "no data".
     annual_summary = {y: r for y, r in annual_summary.items()
-                      if any(v is not None for v in r.values())}
+                      if any(r.get(k) is not None for k in MAPPINGS)}
 
     return {
         "symbol": code,

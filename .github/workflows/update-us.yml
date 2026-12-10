@@ -1,0 +1,59 @@
+name: Update US Market Data
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/update_us.py"
+      - "scripts/update_fundamentals.py"
+      - "assets/technical.js"
+      - ".github/workflows/update-us.yml"
+  schedule:
+    # After the US close, Mon-Fri (22:00 UTC = 17:00 EST / 18:00 EDT)
+    - cron: "0 22 * * 1-5"
+
+permissions:
+  contents: write
+
+# Same group as the Saudi workflow so the two never push at the same time
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install packages
+        run: pip install yfinance pandas requests
+
+      - name: Update US market, fundamentals and history
+        run: python scripts/update_us.py
+
+      - name: Build technical index
+        run: node scripts/build_technical.js us
+
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add data/us/
+
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+
+          git commit -m "Update US market data"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

@@ -1,0 +1,147 @@
+{
+ "updated_at": "2026-12-10",
+ "market": "US",
+ "note": "Arabic display names",
+ "stocks": [
+  {
+   "symbol": "AAPL",
+   "name": "أبل"
+  },
+  {
+   "symbol": "MSFT",
+   "name": "مايكروسوفت"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "ألفابت (جوجل)"
+  },
+  {
+   "symbol": "AMZN",
+   "name": "أمازون"
+  },
+  {
+   "symbol": "NVDA",
+   "name": "إنفيديا"
+  },
+  {
+   "symbol": "META",
+   "name": "ميتا"
+  },
+  {
+   "symbol": "AVGO",
+   "name": "برودكوم"
+  },
+  {
+   "symbol": "TSLA",
+   "name": "تسلا"
+  },
+  {
+   "symbol": "BRK-B",
+   "name": "بيركشاير هاثاواي"
+  },
+  {
+   "symbol": "LLY",
+   "name": "إيلي ليلي"
+  },
+  {
+   "symbol": "WMT",
+   "name": "وول مارت"
+  },
+  {
+   "symbol": "JPM",
+   "name": "جي بي مورغان"
+  },
+  {
+   "symbol": "V",
+   "name": "فيزا"
+  },
+  {
+   "symbol": "MA",
+   "name": "ماستركارد"
+  },
+  {
+   "symbol": "XOM",
+   "name": "إكسون موبيل"
+  },
+  {
+   "symbol": "JNJ",
+   "name": "جونسون آند جونسون"
+  },
+  {
+   "symbol": "ORCL",
+   "name": "أوراكل"
+  },
+  {
+   "symbol": "NFLX",
+   "name": "نتفليكس"
+  },
+  {
+   "symbol": "COST",
+   "name": "كوستكو"
+  },
+  {
+   "symbol": "ABBV",
+   "name": "أبفي"
+  },
+  {
+   "symbol": "AMD",
+   "name": "إيه إم دي"
+  },
+  {
+   "symbol": "MU",
+   "name": "مايكرون"
+  },
+  {
+   "symbol": "PLTR",
+   "name": "بالانتير"
+  },
+  {
+   "symbol": "CSCO",
+   "name": "سيسكو"
+  },
+  {
+   "symbol": "BAC",
+   "name": "بنك أوف أمريكا"
+  },
+  {
+   "symbol": "WFC",
+   "name": "ويلز فارغو"
+  },
+  {
+   "symbol": "HD",
+   "name": "هوم ديبوت"
+  },
+  {
+   "symbol": "PG",
+   "name": "بروكتر آند غامبل"
+  },
+  {
+   "symbol": "KO",
+   "name": "كوكاكولا"
+  },
+  {
+   "symbol": "CVX",
+   "name": "شيفرون"
+  },
+  {
+   "symbol": "UNH",
+   "name": "يونايتد هيلث"
+  },
+  {
+   "symbol": "MRK",
+   "name": "ميرك"
+  },
+  {
+   "symbol": "GE",
+   "name": "جي إي إيروسبيس"
+  },
+  {
+   "symbol": "PANW",
+   "name": "بالو ألتو نتووركس"
+  },
+  {
+   "symbol": "SPCX",
+   "name": "سبيس إكس"
+  }
+ ]
+}

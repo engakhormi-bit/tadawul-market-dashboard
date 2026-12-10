@@ -26,16 +26,34 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import update_fundamentals as uf  # noqa: E402
 
 OUT = "data/us"
-MIN_MARKET_CAP = 500e9
+MIN_MARKET_CAP = 100e9
 HYSTERESIS = 0.05          # a current member stays until it falls 5% below the threshold
 
-# US-domiciled companies large enough to be near/above the threshold. Add a
-# ticker here to have it considered; the market-cap filter decides inclusion.
+# US-listed American companies from roughly $70B up (headroom below the $100B
+# threshold). Add a ticker here to have it considered; the live market-cap
+# filter decides inclusion. Foreign-domiciled ADRs are intentionally left out.
 CANDIDATES = [
-    "AAPL", "MSFT", "GOOGL", "AMZN", "NVDA", "META", "AVGO", "TSLA", "BRK-B",
-    "LLY", "WMT", "JPM", "V", "MA", "XOM", "JNJ", "ORCL", "NFLX", "COST", "ABBV",
-    "AMD", "MU", "PLTR", "CSCO", "BAC", "WFC", "HD", "PG", "KO", "CVX", "UNH",
-    "MRK", "GE", "PANW", "SPCX",
+    "NVDA", "GOOGL", "AAPL", "MSFT", "AMZN", "AVGO", "META", "TSLA", "WMT",
+    "BRK-B", "JPM", "LLY", "XOM", "V", "MU", "AMD", "JNJ", "INTC",
+    "ORCL", "COST", "MA", "CAT", "NFLX", "CVX", "BAC", "ABBV", "CSCO",
+    "PG", "KO", "UNH", "PLTR", "HD", "LRCX", "AMAT", "GE", "MS",
+    "GEV", "GS", "MRK", "PM", "TXN", "WFC", "RTX", "LIN", "KLAC",
+    "AXP", "C", "ANET", "IBM", "PEP", "TMUS", "MCD", "NEE", "VZ",
+    "ADI", "QCOM", "AMGN", "DIS", "T", "APH", "BA", "TMO", "BLK",
+    "TJX", "ETN", "GILD", "ISRG", "SNDK", "UNP", "DE", "SCHW", "ABT",
+    "BX", "WELL", "COP", "UBER", "PFE", "STX", "APP", "WDC", "PANW",
+    "MRVL", "CRM", "GLW", "DELL", "HON", "PLD", "LOW", "BKNG", "SPGI",
+    "CB", "DHR", "VRT", "BMY", "MO", "COF", "SYK", "SBUX", "LMT",
+    "NEM", "PGR", "PH", "CRWD", "CEG", "ACN", "PWR", "SO", "TT",
+    "VRTX", "INTU", "EQIX", "CVS", "CME", "MDT", "DUK", "MCK", "ADBE",
+    "HWM", "HCA", "CMCSA", "FDX", "MAR", "WM", "WMB", "GD", "KKR",
+    "CMI", "SNPS", "UPS", "BK", "NOW", "CDNS", "PNC", "ICE", "JCI",
+    "USB", "CVNA", "BSX", "ADP", "AMT", "SLB", "CSX", "ABNB", "ORLY",
+    "FCX", "NOC", "ELV", "MCO", "BE", "MPWR", "EMR", "MDLZ", "SHW",
+    "SPG", "CI", "MMM", "VLO", "MNST", "EOG", "CIEN", "AEP", "ITW",
+    "APO", "NXPI", "HLT", "ECL", "DASH", "ROST", "KMI", "MPC", "MSI",
+    "NET", "REGN", "PSX", "DLR", "NSC", "RCL", "CTAS", "GM", "BKR",
+    "CL", "APD", "AON", "NKE", "HOOD", "TDG", "TRV", "SPCX", "SOMN",
 ]
 
 # Industries valued on book value / dividends rather than free cash flow.
@@ -180,7 +198,7 @@ def main():
                 stocks.append(record)
                 index[symbol] = (load_json(f"{OUT}/fundamentals_index.json", {}).get("stocks") or {}).get(symbol)
 
-        time.sleep(0.6)
+        time.sleep(0.8)
 
     stocks.sort(key=lambda s: -(s.get("marketCap") or 0))
 

@@ -4,6 +4,14 @@
  "note": "Arabic display names",
  "stocks": [
   {
+   "symbol": "NVDA",
+   "name": "إنفيديا"
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "ألفابت (جوجل)"
+  },
+  {
    "symbol": "AAPL",
    "name": "أبل"
   },
@@ -12,104 +20,96 @@
    "name": "مايكروسوفت"
   },
   {
-   "symbol": "GOOGL",
-   "name": "ألفابت (جوجل)"
-  },
-  {
    "symbol": "AMZN",
    "name": "أمازون"
-  },
-  {
-   "symbol": "NVDA",
-   "name": "إنفيديا"
-  },
-  {
-   "symbol": "META",
-   "name": "ميتا"
   },
   {
    "symbol": "AVGO",
    "name": "برودكوم"
   },
   {
+   "symbol": "META",
+   "name": "ميتا"
+  },
+  {
    "symbol": "TSLA",
    "name": "تسلا"
-  },
-  {
-   "symbol": "BRK-B",
-   "name": "بيركشاير هاثاواي"
-  },
-  {
-   "symbol": "LLY",
-   "name": "إيلي ليلي"
   },
   {
    "symbol": "WMT",
    "name": "وول مارت"
   },
   {
+   "symbol": "BRK-B",
+   "name": "بيركشاير هاثاواي"
+  },
+  {
    "symbol": "JPM",
    "name": "جي بي مورغان"
   },
   {
-   "symbol": "V",
-   "name": "فيزا"
-  },
-  {
-   "symbol": "MA",
-   "name": "ماستركارد"
+   "symbol": "LLY",
+   "name": "إيلي ليلي"
   },
   {
    "symbol": "XOM",
    "name": "إكسون موبيل"
   },
   {
-   "symbol": "JNJ",
-   "name": "جونسون آند جونسون"
-  },
-  {
-   "symbol": "ORCL",
-   "name": "أوراكل"
-  },
-  {
-   "symbol": "NFLX",
-   "name": "نتفليكس"
-  },
-  {
-   "symbol": "COST",
-   "name": "كوستكو"
-  },
-  {
-   "symbol": "ABBV",
-   "name": "أبفي"
-  },
-  {
-   "symbol": "AMD",
-   "name": "إيه إم دي"
+   "symbol": "V",
+   "name": "فيزا"
   },
   {
    "symbol": "MU",
    "name": "مايكرون"
   },
   {
-   "symbol": "PLTR",
-   "name": "بالانتير"
+   "symbol": "AMD",
+   "name": "إيه إم دي"
   },
   {
-   "symbol": "CSCO",
-   "name": "سيسكو"
+   "symbol": "JNJ",
+   "name": "جونسون آند جونسون"
+  },
+  {
+   "symbol": "INTC",
+   "name": "إنتل"
+  },
+  {
+   "symbol": "ORCL",
+   "name": "أوراكل"
+  },
+  {
+   "symbol": "COST",
+   "name": "كوستكو"
+  },
+  {
+   "symbol": "MA",
+   "name": "ماستركارد"
+  },
+  {
+   "symbol": "CAT",
+   "name": "كاتربيلر"
+  },
+  {
+   "symbol": "NFLX",
+   "name": "نتفليكس"
+  },
+  {
+   "symbol": "CVX",
+   "name": "شيفرون"
   },
   {
    "symbol": "BAC",
    "name": "بنك أوف أمريكا"
   },
   {
-   "symbol": "WFC",
-   "name": "ويلز فارغو"
+   "symbol": "ABBV",
+   "name": "أبفي"
   },
   {
-   "symbol": "HD",
-   "name": "هوم ديبوت"
+   "symbol": "CSCO",
+   "name": "سيسكو"
   },
   {
    "symbol": "PG",
@@ -120,24 +120,636 @@
    "name": "كوكاكولا"
   },
   {
-   "symbol": "CVX",
-   "name": "شيفرون"
-  },
-  {
    "symbol": "UNH",
    "name": "يونايتد هيلث"
   },
   {
-   "symbol": "MRK",
-   "name": "ميرك"
+   "symbol": "PLTR",
+   "name": "بالانتير"
+  },
+  {
+   "symbol": "HD",
+   "name": "هوم ديبوت"
+  },
+  {
+   "symbol": "LRCX",
+   "name": "لام ريسيرش"
+  },
+  {
+   "symbol": "AMAT",
+   "name": "أبلايد ماتيريالز"
   },
   {
    "symbol": "GE",
    "name": "جي إي إيروسبيس"
   },
   {
+   "symbol": "MS",
+   "name": "مورغان ستانلي"
+  },
+  {
+   "symbol": "GEV",
+   "name": "جي إي فيرنوفا"
+  },
+  {
+   "symbol": "GS",
+   "name": "غولدمان ساكس"
+  },
+  {
+   "symbol": "MRK",
+   "name": "ميرك"
+  },
+  {
+   "symbol": "PM",
+   "name": "فيليب موريس"
+  },
+  {
+   "symbol": "TXN",
+   "name": "تكساس إنسترومنتس"
+  },
+  {
+   "symbol": "WFC",
+   "name": "ويلز فارغو"
+  },
+  {
+   "symbol": "RTX",
+   "name": "آر تي إكس"
+  },
+  {
+   "symbol": "LIN",
+   "name": "ليندي"
+  },
+  {
+   "symbol": "KLAC",
+   "name": "كيه إل إيه"
+  },
+  {
+   "symbol": "AXP",
+   "name": "أمريكان إكسبرس"
+  },
+  {
+   "symbol": "C",
+   "name": "سيتي غروب"
+  },
+  {
+   "symbol": "ANET",
+   "name": "أريستا نتووركس"
+  },
+  {
+   "symbol": "IBM",
+   "name": "آي بي إم"
+  },
+  {
+   "symbol": "PEP",
+   "name": "بيبسيكو"
+  },
+  {
+   "symbol": "TMUS",
+   "name": "تي موبايل"
+  },
+  {
+   "symbol": "MCD",
+   "name": "ماكدونالدز"
+  },
+  {
+   "symbol": "NEE",
+   "name": "نكستيرا إنرجي"
+  },
+  {
+   "symbol": "VZ",
+   "name": "فيريزون"
+  },
+  {
+   "symbol": "ADI",
+   "name": "أنالوج ديفايسز"
+  },
+  {
+   "symbol": "QCOM",
+   "name": "كوالكوم"
+  },
+  {
+   "symbol": "AMGN",
+   "name": "أمجن"
+  },
+  {
+   "symbol": "DIS",
+   "name": "ديزني"
+  },
+  {
+   "symbol": "T",
+   "name": "إيه تي آند تي"
+  },
+  {
+   "symbol": "APH",
+   "name": "أمفينول"
+  },
+  {
+   "symbol": "BA",
+   "name": "بوينغ"
+  },
+  {
+   "symbol": "TMO",
+   "name": "ثيرمو فيشر"
+  },
+  {
+   "symbol": "BLK",
+   "name": "بلاك روك"
+  },
+  {
+   "symbol": "TJX",
+   "name": "تي جي إكس"
+  },
+  {
+   "symbol": "ETN",
+   "name": "إيتون"
+  },
+  {
+   "symbol": "GILD",
+   "name": "جلعاد"
+  },
+  {
+   "symbol": "ISRG",
+   "name": "إنتويتيف سيرجيكال"
+  },
+  {
+   "symbol": "SNDK",
+   "name": "سانديسك"
+  },
+  {
+   "symbol": "UNP",
+   "name": "يونيون باسيفيك"
+  },
+  {
+   "symbol": "DE",
+   "name": "ديري"
+  },
+  {
+   "symbol": "SCHW",
+   "name": "تشارلز شواب"
+  },
+  {
+   "symbol": "ABT",
+   "name": "أبوت"
+  },
+  {
+   "symbol": "BX",
+   "name": "بلاكستون"
+  },
+  {
+   "symbol": "WELL",
+   "name": "ويلتاور"
+  },
+  {
+   "symbol": "COP",
+   "name": "كونوكو فيليبس"
+  },
+  {
+   "symbol": "UBER",
+   "name": "أوبر"
+  },
+  {
+   "symbol": "PFE",
+   "name": "فايزر"
+  },
+  {
+   "symbol": "STX",
+   "name": "سيجيت"
+  },
+  {
+   "symbol": "APP",
+   "name": "أبلوفين"
+  },
+  {
+   "symbol": "WDC",
+   "name": "ويسترن ديجيتال"
+  },
+  {
    "symbol": "PANW",
    "name": "بالو ألتو نتووركس"
+  },
+  {
+   "symbol": "MRVL",
+   "name": "مارفيل"
+  },
+  {
+   "symbol": "CRM",
+   "name": "سيلزفورس"
+  },
+  {
+   "symbol": "GLW",
+   "name": "كورنينغ"
+  },
+  {
+   "symbol": "DELL",
+   "name": "ديل"
+  },
+  {
+   "symbol": "HON",
+   "name": "هانيويل"
+  },
+  {
+   "symbol": "PLD",
+   "name": "بروليجيس"
+  },
+  {
+   "symbol": "LOW",
+   "name": "لويز"
+  },
+  {
+   "symbol": "BKNG",
+   "name": "بوكينغ"
+  },
+  {
+   "symbol": "SPGI",
+   "name": "إس آند بي غلوبال"
+  },
+  {
+   "symbol": "CB",
+   "name": "تشب"
+  },
+  {
+   "symbol": "DHR",
+   "name": "داناهر"
+  },
+  {
+   "symbol": "VRT",
+   "name": "فيرتيف"
+  },
+  {
+   "symbol": "BMY",
+   "name": "بريستول مايرز"
+  },
+  {
+   "symbol": "MO",
+   "name": "ألتريا"
+  },
+  {
+   "symbol": "COF",
+   "name": "كابيتال وان"
+  },
+  {
+   "symbol": "SYK",
+   "name": "سترايكر"
+  },
+  {
+   "symbol": "SBUX",
+   "name": "ستاربكس"
+  },
+  {
+   "symbol": "LMT",
+   "name": "لوكهيد مارتن"
+  },
+  {
+   "symbol": "NEM",
+   "name": "نيومونت"
+  },
+  {
+   "symbol": "PGR",
+   "name": "بروغريسيف"
+  },
+  {
+   "symbol": "PH",
+   "name": "باركر هانيفين"
+  },
+  {
+   "symbol": "CRWD",
+   "name": "كراود سترايك"
+  },
+  {
+   "symbol": "CEG",
+   "name": "كونستليشن إنرجي"
+  },
+  {
+   "symbol": "ACN",
+   "name": "أكسنتشر"
+  },
+  {
+   "symbol": "PWR",
+   "name": "كوانتا سيرفيسز"
+  },
+  {
+   "symbol": "SO",
+   "name": "ساذرن كومباني"
+  },
+  {
+   "symbol": "TT",
+   "name": "ترين تكنولوجيز"
+  },
+  {
+   "symbol": "VRTX",
+   "name": "فيرتكس"
+  },
+  {
+   "symbol": "INTU",
+   "name": "إنتويت"
+  },
+  {
+   "symbol": "EQIX",
+   "name": "إكوينكس"
+  },
+  {
+   "symbol": "CVS",
+   "name": "سي في إس"
+  },
+  {
+   "symbol": "CME",
+   "name": "سي إم إي"
+  },
+  {
+   "symbol": "MDT",
+   "name": "ميدترونيك"
+  },
+  {
+   "symbol": "DUK",
+   "name": "ديوك إنرجي"
+  },
+  {
+   "symbol": "MCK",
+   "name": "ماكيسون"
+  },
+  {
+   "symbol": "ADBE",
+   "name": "أدوبي"
+  },
+  {
+   "symbol": "HWM",
+   "name": "هاوميت"
+  },
+  {
+   "symbol": "HCA",
+   "name": "إتش سي إيه"
+  },
+  {
+   "symbol": "CMCSA",
+   "name": "كومكاست"
+  },
+  {
+   "symbol": "FDX",
+   "name": "فيديكس"
+  },
+  {
+   "symbol": "MAR",
+   "name": "ماريوت"
+  },
+  {
+   "symbol": "WM",
+   "name": "ويست مانجمنت"
+  },
+  {
+   "symbol": "WMB",
+   "name": "ويليامز"
+  },
+  {
+   "symbol": "GD",
+   "name": "جنرال دايناميكس"
+  },
+  {
+   "symbol": "KKR",
+   "name": "كيه كيه آر"
+  },
+  {
+   "symbol": "CMI",
+   "name": "كامنز"
+  },
+  {
+   "symbol": "SNPS",
+   "name": "سينوبسيس"
+  },
+  {
+   "symbol": "UPS",
+   "name": "يو بي إس"
+  },
+  {
+   "symbol": "BK",
+   "name": "بنك نيويورك ميلون"
+  },
+  {
+   "symbol": "NOW",
+   "name": "سيرفس ناو"
+  },
+  {
+   "symbol": "CDNS",
+   "name": "كادينس"
+  },
+  {
+   "symbol": "PNC",
+   "name": "بي إن سي"
+  },
+  {
+   "symbol": "ICE",
+   "name": "إنتركونتيننتال إكستشينج"
+  },
+  {
+   "symbol": "JCI",
+   "name": "جونسون كنترولز"
+  },
+  {
+   "symbol": "USB",
+   "name": "يو إس بنكورب"
+  },
+  {
+   "symbol": "CVNA",
+   "name": "كارفانا"
+  },
+  {
+   "symbol": "BSX",
+   "name": "بوسطن ساينتفيك"
+  },
+  {
+   "symbol": "ADP",
+   "name": "إيه دي بي"
+  },
+  {
+   "symbol": "AMT",
+   "name": "أمريكان تاور"
+  },
+  {
+   "symbol": "SLB",
+   "name": "إس إل بي (شلمبرجير)"
+  },
+  {
+   "symbol": "CSX",
+   "name": "سي إس إكس"
+  },
+  {
+   "symbol": "ABNB",
+   "name": "إير بي إن بي"
+  },
+  {
+   "symbol": "ORLY",
+   "name": "أوريلي أوتو"
+  },
+  {
+   "symbol": "FCX",
+   "name": "فريبورت ماكموران"
+  },
+  {
+   "symbol": "NOC",
+   "name": "نورثروب غرومان"
+  },
+  {
+   "symbol": "ELV",
+   "name": "إليفانس هيلث"
+  },
+  {
+   "symbol": "MCO",
+   "name": "موديز"
+  },
+  {
+   "symbol": "BE",
+   "name": "بلوم إنرجي"
+  },
+  {
+   "symbol": "MPWR",
+   "name": "مونوليثيك باور"
+  },
+  {
+   "symbol": "EMR",
+   "name": "إيمرسون"
+  },
+  {
+   "symbol": "MDLZ",
+   "name": "مونديليز"
+  },
+  {
+   "symbol": "SHW",
+   "name": "شيروين ويليامز"
+  },
+  {
+   "symbol": "SPG",
+   "name": "سايمون بروبرتي"
+  },
+  {
+   "symbol": "CI",
+   "name": "سيجنا"
+  },
+  {
+   "symbol": "MMM",
+   "name": "ثري إم"
+  },
+  {
+   "symbol": "VLO",
+   "name": "فاليرو"
+  },
+  {
+   "symbol": "MNST",
+   "name": "مونستر"
+  },
+  {
+   "symbol": "EOG",
+   "name": "إي أو جي"
+  },
+  {
+   "symbol": "CIEN",
+   "name": "سيينا"
+  },
+  {
+   "symbol": "AEP",
+   "name": "أمريكان إليكتريك"
+  },
+  {
+   "symbol": "ITW",
+   "name": "إلينوي تول"
+  },
+  {
+   "symbol": "APO",
+   "name": "أبولو"
+  },
+  {
+   "symbol": "NXPI",
+   "name": "إن إكس بي"
+  },
+  {
+   "symbol": "HLT",
+   "name": "هيلتون"
+  },
+  {
+   "symbol": "ECL",
+   "name": "إيكولاب"
+  },
+  {
+   "symbol": "DASH",
+   "name": "دور داش"
+  },
+  {
+   "symbol": "ROST",
+   "name": "روس ستورز"
+  },
+  {
+   "symbol": "KMI",
+   "name": "كيندر مورغان"
+  },
+  {
+   "symbol": "MPC",
+   "name": "ماراثون بتروليوم"
+  },
+  {
+   "symbol": "MSI",
+   "name": "موتورولا سوليوشنز"
+  },
+  {
+   "symbol": "NET",
+   "name": "كلاودفلير"
+  },
+  {
+   "symbol": "REGN",
+   "name": "ريجينيرون"
+  },
+  {
+   "symbol": "PSX",
+   "name": "فيليبس 66"
+  },
+  {
+   "symbol": "DLR",
+   "name": "ديجيتال ريالتي"
+  },
+  {
+   "symbol": "NSC",
+   "name": "نورفولك ساذرن"
+  },
+  {
+   "symbol": "RCL",
+   "name": "رويال كاريبيان"
+  },
+  {
+   "symbol": "CTAS",
+   "name": "سينتاس"
+  },
+  {
+   "symbol": "GM",
+   "name": "جنرال موتورز"
+  },
+  {
+   "symbol": "BKR",
+   "name": "بيكر هيوز"
+  },
+  {
+   "symbol": "CL",
+   "name": "كولجيت"
+  },
+  {
+   "symbol": "APD",
+   "name": "إير برودكتس"
+  },
+  {
+   "symbol": "AON",
+   "name": "أون"
+  },
+  {
+   "symbol": "NKE",
+   "name": "نايكي"
+  },
+  {
+   "symbol": "HOOD",
+   "name": "روبن هود"
+  },
+  {
+   "symbol": "TDG",
+   "name": "ترانسديجم"
+  },
+  {
+   "symbol": "TRV",
+   "name": "ترافيلرز"
   },
   {
    "symbol": "SPCX",

@@ -1,0 +1,11 @@
+{
+  "_help": "watchlist: رموز الأسهم التي تتابعها دائماً (تداول: 1120، أمريكي: NVDA). بجانبها يتابع النظام تلقائياً كل سهم قراره: فرصة مؤكدة / مراقبة / فخ قيمة.",
+  "watchlist": { "tadawul": ["1120"], "us": [] },
+  "auto_include": ["entry", "watch", "trap"],
+  "touch_pct": 0.7,
+  "move_pct": 3.0,
+  "news": true,
+  "news_max_age_hours": 12,
+  "max_news_per_stock": 2,
+  "dashboard_url": "https://engakhormi-bit.github.io/tadawul-market-dashboard"
+}

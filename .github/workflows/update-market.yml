@@ -12,6 +12,7 @@ on:
     paths:
       - "scripts/**"
       - "assets/technical.js"
+      - "assets/valuation.js"
       - ".github/workflows/update-market.yml"
   schedule:
     # Market snapshot: Sun-Thu, after the close (Riyadh time = UTC+3)
@@ -53,6 +54,9 @@ jobs:
 
       - name: Build technical index
         run: node scripts/build_technical.js
+
+      - name: Build alert levels
+        run: node scripts/build_alert_levels.js
 
       - name: Commit data
         run: |

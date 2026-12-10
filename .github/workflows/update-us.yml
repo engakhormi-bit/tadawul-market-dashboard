@@ -42,6 +42,9 @@ jobs:
       - name: Build technical index
         run: node scripts/build_technical.js us
 
+      - name: Build alert levels
+        run: node scripts/build_alert_levels.js us
+
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"

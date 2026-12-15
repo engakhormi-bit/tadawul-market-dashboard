@@ -32,6 +32,10 @@ const fin = exists(`${DIR}/fundamentals_index.json`) ? (read(`${DIR}/fundamental
 const tech = exists(`${DIR}/technical_index.json`) ? (read(`${DIR}/technical_index.json`).stocks || {}) : {};
 const names = {};
 if (exists(`${DIR}/companies.json`)) (read(`${DIR}/companies.json`).stocks || []).forEach((c) => { if (c.symbol && c.name) names[c.symbol] = c.name; });
+if (!US && exists("data/official_indicators.json")) {
+  const off = read("data/official_indicators.json");
+  console.log("official indicators applied:", Valuation.applyOfficial(market.stocks, off.stocks, fin, off.asOf));
+}
 const ctx = Valuation.buildContext(market.stocks, fin);
 const r2 = (x) => (typeof x === "number" && isFinite(x) ? Math.round(x * 100) / 100 : null);
 

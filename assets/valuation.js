@@ -164,6 +164,35 @@
     return { value: clamp(g * 100, 0, a.growthCap), source: "معدل نمو الأرباح التاريخي" + (fin && fin.basis === "TTM" ? " شاملاً آخر 12 شهراً حتى " + fin.latestPeriod : "") + " (محدود بين 0 و " + a.growthCap + "%)" };
   }
 
+  /* Overlay the Saudi Exchange official daily indicators (data/official_indicators.json)
+     on the market feed: EPS, P/E, book value and P/B become the official ones, and the
+     official trailing net income is attached to the fundamentals for the value screen.
+     The Yahoo values are kept under stock.yahoo. Mutates stocks and finIndex. */
+  function applyOfficial(stocks, official, finIndex, asOf) {
+    if (!official) return 0;
+    var n = 0;
+    stocks.forEach(function (s) {
+      var o = official[s.symbol];
+      if (!o || !isFinite(o.eps)) return;
+      /* A 2x disagreement with the feed is more likely a one-off item or a data problem
+         than a real change: keep the feed and flag it for review instead of guessing. */
+      var fe = num(s.eps);
+      if (fe !== null && fe > 0 && o.eps > 0 && (o.eps / fe > 2 || o.eps / fe < 0.5)) {
+        s.officialConflict = { eps: o.eps, pe: o.pe, date: asOf || null };
+        return;
+      }
+      if (!s.yahoo) s.yahoo = { eps: s.eps, pe: s.pe, pb: s.pb, bookValue: s.bookValue };
+      s.officialEps = o.eps; s.officialDate = asOf || null;
+      s.eps = o.eps;
+      s.pe = o.eps > 0 && isFinite(o.pe) ? o.pe : null;
+      if (isFinite(o.bv) && o.bv > 0) { s.bookValue = o.bv; if (isFinite(o.pb)) s.pb = o.pb; }
+      var f = finIndex && finIndex[s.symbol];
+      if (f && isFinite(o.ni)) f.officialNI = o.ni * 1e6;
+      n++;
+    });
+    return n;
+  }
+
   function compute(stock, fin, ctx, opts) {
     var a = Object.assign({}, DEFAULTS, opts || {});
     var price = num(stock.price);
@@ -176,7 +205,12 @@
     var epsFeed = num(stock.eps);
     var eps = epsFeed, epsSource = "ربحية السهم من مصدر السوق";
     var niTTM = fin ? num(fin.netIncomeTTM) : null;
-    if (niTTM !== null && shares > 0 && fin.basis === "TTM") {
+    var epsOfficial = num(stock.officialEps);
+    if (epsOfficial !== null) {
+      /* Saudi Exchange daily indicators: newest filings, trailing 12 months */
+      eps = epsOfficial;
+      epsSource = "ربحية السهم الرسمية من تداول (" + (stock.officialDate || "") + ")";
+    } else if (niTTM !== null && shares > 0 && fin.basis === "TTM") {
       var epsTTM = niTTM / shares;
       var ok = epsFeed === null || epsFeed <= 0 || epsTTM <= 0 ||
                (epsTTM / epsFeed > 0.5 && epsTTM / epsFeed < 2);
@@ -353,7 +387,7 @@
     return { key: "rich", text: "السعر أعلى بكثير من القيمة العادلة التقديرية." };
   }
 
-  var api = { compute: compute, buildContext: buildContext, isFinancial: isFinancial, DEFAULTS: DEFAULTS, MODEL_NAMES: MODEL_NAMES };
+  var api = { applyOfficial: applyOfficial, compute: compute, buildContext: buildContext, isFinancial: isFinancial, DEFAULTS: DEFAULTS, MODEL_NAMES: MODEL_NAMES };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Valuation = api;

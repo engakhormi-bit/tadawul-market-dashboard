@@ -607,6 +607,7 @@ grid-template-columns:1fr;
     آخر تحديث للأسعار: <span id="updated">لم يتم التحميل</span><br>
     آخر تحديث للقوائم المالية: <span id="updatedFin">—</span><br>
     آخر تحديث للمؤشرات الفنية: <span id="updatedTech">—</span><br>
+    <span id="officialLine">آخر تحديث للمؤشرات الرسمية (تداول): <span id="updatedOfficial">—</span><br></span>
     ميزان المرافق — منصة تحليلية تعليمية وليست توصية استثمارية.
   </div>
 
@@ -636,6 +637,7 @@ grid-template-columns:1fr;
 let payload = { stocks: [], tasi: null };
 let arNames = {};
 let finIndex = {};
+let officialInfo = null;
 let ctx = null;
 let valuations = {};
 let selected = null;
@@ -719,11 +721,12 @@ async function loadData() {
   btn.textContent = "جارٍ التحديث...";
 
   try {
-    const [market, companies, fin, tech] = await Promise.all([
+    const [market, companies, fin, tech, official] = await Promise.all([
       fetchJSON("data/market.json", false),
       fetchJSON("data/companies.json", true),
       fetchJSON("data/fundamentals_index.json", true),
-      fetchJSON("data/technical_index.json", true)
+      fetchJSON("data/technical_index.json", true),
+      fetchJSON("data/official_indicators.json", true)
     ]);
 
     if (!market || !Array.isArray(market.stocks)) throw new Error("تنسيق ملف الأسعار غير صحيح.");
@@ -732,6 +735,9 @@ async function loadData() {
     arNames = {};
     ((companies && companies.stocks) || []).forEach(c => { if (c.symbol && c.name) arNames[c.symbol] = c.name; });
     finIndex = (fin && fin.stocks) || {};
+
+    /* official Saudi Exchange indicators (EPS, P/E, book value) override the Yahoo feed */
+    officialInfo = (official && official.stocks) ? { asOf: official.asOf, n: Valuation.applyOfficial(payload.stocks, official.stocks, finIndex, official.asOf) } : null;
 
     ctx = Valuation.buildContext(payload.stocks, finIndex);
     valuations = {};
@@ -743,6 +749,8 @@ async function loadData() {
       decisions[s.symbol] = Technical.decide(valuations[s.symbol], finIndex[s.symbol] || null, techIndex[s.symbol] || null);
     });
     for (const k in techCache) delete techCache[k];
+    $("updatedOfficial").textContent = officialInfo ? officialInfo.asOf + " (" + officialInfo.n + " شركة)" : "—";
+    $("officialLine").style.display = officialInfo ? "" : "none";
     $("updatedTech").textContent = tech && tech.updated_at ? new Date(tech.updated_at).toLocaleString("ar-SA") : "—";
 
     updateCards(fin);

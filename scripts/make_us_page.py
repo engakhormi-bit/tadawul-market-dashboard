@@ -31,6 +31,7 @@ rep("رمز السهم: ", "الرمز: ")
 
 # ---- data paths (served from /us/, data lives in ../data/us/)
 rep('fetchJSON("data/history/TASI.json", true)', 'fetchJSON("../data/us/history/SPX.json", true)')
+rep('fetchJSON("data/official_indicators.json", true)', 'Promise.resolve(null)')  # Saudi-only layer
 s = s.replace('"data/', '"../data/us/')
 assert '"data/' not in s
 

@@ -277,15 +277,17 @@
   /* Stage 1: is the stock credibly undervalued? */
   function valueScreen(v, fin) {
     var r = VALUE_RULES;
+    /* official trailing net income (Saudi Exchange) is newer than the Yahoo-derived TTM */
+    var niT = fin ? (isNum(fin.officialNI) ? fin.officialNI : fin.netIncomeTTM) : null;
     var tests = [
       { label: "هامش أمان ≥ " + r.minMargin + "%", pass: !!v && v.margin !== null && v.margin >= r.minMargin },
       { label: r.minModels + " نماذج معتمدة على الأقل", pass: !!v && v.count >= r.minModels },
       { label: "درجة ثقة متوسطة أو عالية", pass: !!v && (v.confidence === "متوسطة" || v.confidence === "عالية") },
-      { label: "بيانات حديثة (آخر 12 شهراً TTM)", pass: !!fin && fin.basis === "TTM" },
-      { label: "صافي ربح آخر 12 شهراً موجب", pass: !!fin && isNum(fin.netIncomeTTM) && fin.netIncomeTTM > 0 },
+      { label: "بيانات حديثة (آخر 12 شهراً TTM)", pass: !!fin && (fin.basis === "TTM" || isNum(fin.officialNI)) },
+      { label: "صافي ربح آخر 12 شهراً موجب", pass: isNum(niT) && niT > 0 },
       { label: "الأرباح لم تتراجع أكثر من " + Math.abs(r.maxEarningsDrop) + "% عن آخر سنة", pass:
-          !!fin && isNum(fin.netIncomeTTM) && isNum(fin.netIncomeFY) && fin.netIncomeFY > 0
-            ? (fin.netIncomeTTM / fin.netIncomeFY - 1) * 100 >= r.maxEarningsDrop : null }
+          !!fin && isNum(niT) && isNum(fin.netIncomeFY) && fin.netIncomeFY > 0
+            ? (niT / fin.netIncomeFY - 1) * 100 >= r.maxEarningsDrop : null }
     ];
     var cheap = tests[0].pass && tests[1].pass && tests[2].pass;
     var quality = tests.slice(3).every(function (t) { return t.pass !== false; });

@@ -129,6 +129,27 @@ def parse_html(html: str) -> tuple[dict, str | None]:
     return best, asof
 
 
+def parse_text(text: str) -> tuple[dict, str | None]:
+    """Rows copied from the page (tab separated) or exported as CSV; positional columns."""
+    asof = None
+    m = re.search(r"(\d{4})/(\d{2})/(\d{2})", text)
+    if m:
+        asof = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    got = {}
+    for line in text.splitlines():
+        cells = [c.strip() for c in (line.split("\t") if "\t" in line else line.split(","))]
+        if len(cells) < 11:
+            continue
+        sym = re.sub(r"\D", "", cells[0])
+        if len(sym) != 4:
+            continue
+        rec = dict(zip(POSITIONAL, cells))
+        r = {k: to_num(rec.get(k)) for k in ("px", "sh", "ni", "eq", "mcap", "eps", "pe", "bv", "pb")}
+        r["name"] = rec.get("name", "")
+        got[sym] = r
+    return got, asof
+
+
 def sane(r: dict) -> bool:
     """Loose accounting check (EPS ~ net income / shares) used only for the log."""
     try:
@@ -178,20 +199,50 @@ def fetch_browser() -> str | None:
 
 
 # -------------------------------------------------------------------- main
+def remind(days: int, out: Path) -> None:
+    try:
+        asof = json.loads(out.read_text(encoding="utf-8")).get("asOf")
+        age = (datetime.now(timezone.utc).date() - datetime.strptime(asof, "%Y-%m-%d").date()).days
+    except (OSError, ValueError, TypeError):
+        age, asof = 999, None
+    if age < days:
+        print(f"stored indicators are {age} days old — no reminder")
+        return
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from alerts import send_telegram
+
+    send_telegram(f"📌 <b>تحديث المؤشرات الرسمية</b>\nآخر ملف بتاريخ {asof or 'غير معروف'} ({age} يوماً).\n"
+                  "افتح صفحة المؤشرات المالية اليومية في تداول، احفظها (Ctrl+S ← Webpage, Complete) "
+                  "وارفعها إلى مجلد inbox في المستودع باسم official.html.")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", help="parse a saved HTML page instead of downloading")
     ap.add_argument("--dump", help="write the downloaded HTML here (for debugging)")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--no-browser", action="store_true", help="skip the headless-browser fallback")
+    ap.add_argument("--remind", type=int, metavar="DAYS",
+                    help="if the stored data is older than DAYS, send a Telegram reminder to upload a new file")
     args = ap.parse_args(argv)
     out = Path(args.out)
 
     stocks, asof, html = {}, None, None
+    if args.remind is not None and not args.file:
+        rc = _download_and_write(args, out)
+        remind(args.remind, out)
+        return 0  # a blocked download is expected; the reminder covers it
+    return _download_and_write(args, out)
+
+
+def _download_and_write(args, out: Path) -> int:
+    stocks, asof, html = {}, None, None
     if args.file:
         html = Path(args.file).read_text(encoding="utf-8", errors="replace")
-        stocks, asof = parse_html(html)
+        stocks, asof = parse_html(html) if "<table" in html.lower() else parse_text(html)
     else:
-        for name, fn in (("requests", fetch_requests), ("browser", fetch_browser)):
+        fetchers = [("requests", fetch_requests)] + ([] if args.no_browser else [("browser", fetch_browser)])
+        for name, fn in fetchers:
             html = fn()
             if not html:
                 continue

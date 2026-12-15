@@ -1,9 +1,9 @@
 name: Update Official Indicators
 
-# Weekly (Sunday morning, Riyadh): download Saudi Exchange "Daily Financial Indicators"
-# and refresh EPS / P/E / book value used by the Saudi dashboard.
-# Manual run: Actions -> Update Official Indicators -> Run workflow.
-# If the download fails, the previous file is kept and the run goes red.
+# The Saudi Exchange site blocks GitHub's servers, so the file is uploaded by hand:
+#   upload the saved page as  inbox/official.html  (see inbox/README.md)
+# Weekly (Sunday morning, Riyadh) the workflow also tries a direct download and, if the
+# stored data is older than 6 days, sends a Telegram reminder.
 
 on:
   workflow_dispatch:
@@ -12,20 +12,19 @@ on:
   push:
     branches: [main]
     paths:
-      - "scripts/update_official.py"
-      - ".github/workflows/update-official.yml"
+      - "inbox/official.*"
 
 permissions:
   contents: write
 
 concurrency:
-  group: update-data
+  group: official-indicators
   cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
 
     steps:
       - name: Checkout
@@ -37,38 +36,36 @@ jobs:
           python-version: "3.11"
 
       - name: Install packages
+        run: pip install requests beautifulsoup4
+
+      - name: Import the uploaded file
+        id: upload
+        if: github.event_name == 'push'
         run: |
-          pip install requests beautifulsoup4 playwright
-          playwright install --with-deps chromium
+          f=$(ls inbox/official.* 2>/dev/null | head -1 || true)
+          if [ -z "$f" ]; then echo "no uploaded file (probably the cleanup commit)"; exit 0; fi
+          python scripts/update_official.py --file "$f"
+          rm -f inbox/official.*
 
-      - name: Download indicators
-        run: python scripts/update_official.py --dump "$RUNNER_TEMP/official_raw.html"
+      - name: Try a direct download and remind if stale
+        if: github.event_name != 'push'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/update_official.py --no-browser --remind 6
 
-      - name: Keep the downloaded page when it fails (for debugging)
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: official-raw-html
-          path: ${{ runner.temp }}/official_raw.html
-          if-no-files-found: ignore
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Rebuild alert levels
-        run: node scripts/build_alert_levels.js
-
-      - name: Commit data
+      - name: Commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
+          git add -A data/official_indicators.json inbox
           if git diff --cached --quiet; then
-            echo "No data changes"
+            echo "No changes"
             exit 0
           fi
           git commit -m "Update official Saudi Exchange indicators"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1

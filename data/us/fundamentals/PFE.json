@@ -28,7 +28,7 @@
    "_end": "2024-12-31"
   },
   "2023": {
-   "revenue": 59554000000.0,
+   "revenue": 59553000000.0,
    "grossProfit": 34600000000.0,
    "operatingIncome": 4417000000.0,
    "netIncome": 2119000000.0,
@@ -83,7 +83,7 @@
   },
   {
    "period": "2026-03-31",
-   "revenue": 14450000000.0,
+   "revenue": 14451000000.0,
    "grossProfit": 10902000000.0,
    "operatingIncome": 4268000000.0,
    "netIncome": 2687000000.0,
@@ -152,7 +152,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 63624000000.0,
+  "revenue": 63625000000.0,
   "grossProfit": 46684000000.0,
   "operatingIncome": 16624000000.0,
   "netIncome": 4033000000.0,
@@ -167,7 +167,7 @@
   "period": "2026-YTD",
   "endDate": "2026-09-30",
   "quarters": 3,
-  "revenue": 46067000000.0,
+  "revenue": 46068000000.0,
   "grossProfit": 34399000000.0,
   "operatingIncome": 12937000000.0,
   "netIncome": 5681000000.0,
@@ -184,7 +184,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.42134069976663835,
-  "revenueGrowth": -0.11635179069920609,
+  "revenueGrowth": -0.11634808709420652,
   "roeAvg": 0.11559669781604046,
   "roeMin": 0.023805244118902644,
   "roeCount": 5,
@@ -193,7 +193,7 @@
   "netIncomeLatest": 4033000000.0,
   "netIncomeTTM": 4033000000.0,
   "netIncomeFY": 7771000000.0,
-  "revenueTTM": 63624000000.0,
+  "revenueTTM": 63625000000.0,
   "fcfTTM": 11786000000.0
  },
  "available": true

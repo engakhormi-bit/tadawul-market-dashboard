@@ -2,7 +2,7 @@
  "symbol": "SBUX",
  "annual_summary": {
   "2026": {
-   "revenue": 35556000000.0,
+   "revenue": 37910600000.0,
    "grossProfit": 8485600000.0,
    "operatingIncome": 4084900000.0,
    "netIncome": 2526700000.0,
@@ -15,7 +15,7 @@
    "_end": "2026-09-30"
   },
   "2025": {
-   "revenue": 35095200000.0,
+   "revenue": 37184400000.0,
    "grossProfit": 8467300000.0,
    "operatingIncome": 3580800000.0,
    "netIncome": 1856400000.0,
@@ -28,7 +28,7 @@
    "_end": "2025-09-30"
   },
   "2024": {
-   "revenue": 34271000000.0,
+   "revenue": 36176200000.0,
    "grossProfit": 9709100000.0,
    "operatingIncome": 5107600000.0,
    "netIncome": 3760900000.0,
@@ -41,7 +41,7 @@
    "_end": "2024-09-30"
   },
   "2023": {
-   "revenue": 33975000000.0,
+   "revenue": 35975600000.0,
    "grossProfit": 9846200000.0,
    "operatingIncome": 5502900000.0,
    "netIncome": 4124500000.0,
@@ -57,7 +57,7 @@
  "quarterly_summary": [
   {
    "period": "2026-09-30",
-   "revenue": 8625800000.0,
+   "revenue": 9141300000.0,
    "grossProfit": 2185300000.0,
    "operatingIncome": 1159700000.0,
    "netIncome": 677100000.0,
@@ -70,7 +70,7 @@
   },
   {
    "period": "2026-06-30",
-   "revenue": 8706900000.0,
+   "revenue": 9322700000.0,
    "grossProfit": 2296700000.0,
    "operatingIncome": 1204400000.0,
    "netIncome": 1045300000.0,
@@ -83,7 +83,7 @@
   },
   {
    "period": "2026-03-31",
-   "revenue": 8904800000.0,
+   "revenue": 9531500000.0,
    "grossProfit": 1914400000.0,
    "operatingIncome": 802400000.0,
    "netIncome": 510900000.0,
@@ -96,7 +96,7 @@
   },
   {
    "period": "2025-12-31",
-   "revenue": 9318400000.0,
+   "revenue": 9915100000.0,
    "grossProfit": 2089200000.0,
    "operatingIncome": 918300000.0,
    "netIncome": 293300000.0,
@@ -109,7 +109,7 @@
   },
   {
    "period": "2025-09-30",
-   "revenue": 8955000000.0,
+   "revenue": 9569000000.0,
    "grossProfit": 2162600000.0,
    "operatingIncome": 948100000.0,
    "netIncome": 133200000.0,
@@ -152,7 +152,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 35555900000.0,
+  "revenue": 37910600000.0,
   "grossProfit": 8485600000.0,
   "operatingIncome": 4084800000.0,
   "netIncome": 2526600000.0,
@@ -167,7 +167,7 @@
   "period": "2026-YTD",
   "endDate": "2026-09-30",
   "quarters": 3,
-  "revenue": 26237500000.0,
+  "revenue": 27995500000.0,
   "grossProfit": 6396400000.0,
   "operatingIncome": 3166500000.0,
   "netIncome": 2233300000.0,
@@ -184,7 +184,7 @@
   "basis": "FY",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.15070065175790437,
-  "revenueGrowth": 0.01527683530370183,
+  "revenueGrowth": 0.017616649655350702,
   "roeAvg": null,
   "roeMin": null,
   "roeCount": 0,
@@ -193,7 +193,7 @@
   "netIncomeLatest": 2526700000.0,
   "netIncomeTTM": 2526600000.0,
   "netIncomeFY": 2526700000.0,
-  "revenueTTM": 35555900000.0,
+  "revenueTTM": 37910600000.0,
   "fcfTTM": 3724800000.0
  },
  "available": true

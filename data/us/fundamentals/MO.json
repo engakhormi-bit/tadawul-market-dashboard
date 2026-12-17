@@ -57,7 +57,7 @@
  "quarterly_summary": [
   {
    "period": "2026-09-30",
-   "revenue": 6120000000.0,
+   "revenue": 6132000000.0,
    "grossProfit": 3941000000.0,
    "operatingIncome": 3316000000.0,
    "netIncome": 2518000000.0,
@@ -70,7 +70,7 @@
   },
   {
    "period": "2026-06-30",
-   "revenue": 6105000000.0,
+   "revenue": 6111000000.0,
    "grossProfit": 3820000000.0,
    "operatingIncome": 3157000000.0,
    "netIncome": 2298000000.0,
@@ -83,7 +83,7 @@
   },
   {
    "period": "2026-03-31",
-   "revenue": 5427000000.0,
+   "revenue": 5428000000.0,
    "grossProfit": 3506000000.0,
    "operatingIncome": 2956000000.0,
    "netIncome": 2183000000.0,
@@ -96,7 +96,7 @@
   },
   {
    "period": "2025-12-31",
-   "revenue": 5817000000.0,
+   "revenue": 5846000000.0,
    "grossProfit": 3631000000.0,
    "operatingIncome": 2911000000.0,
    "netIncome": 1117000000.0,
@@ -109,7 +109,7 @@
   },
   {
    "period": "2025-09-30",
-   "revenue": 6076000000.0,
+   "revenue": 6072000000.0,
    "grossProfit": 3812000000.0,
    "operatingIncome": 3232000000.0,
    "netIncome": 2375000000.0,
@@ -152,7 +152,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 23469000000.0,
+  "revenue": 23517000000.0,
   "grossProfit": 14898000000.0,
   "operatingIncome": 12340000000.0,
   "netIncome": 8116000000.0,
@@ -167,7 +167,7 @@
   "period": "2026-YTD",
   "endDate": "2026-09-30",
   "quarters": 3,
-  "revenue": 17652000000.0,
+  "revenue": 17671000000.0,
   "grossProfit": 11267000000.0,
   "operatingIncome": 9429000000.0,
   "netIncome": 6999000000.0,
@@ -184,7 +184,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": 0.09554818659104036,
-  "revenueGrowth": -0.01771535673574398,
+  "revenueGrowth": -0.01718001967129945,
   "roeAvg": null,
   "roeMin": null,
   "roeCount": 0,
@@ -193,7 +193,7 @@
   "netIncomeLatest": 8116000000.0,
   "netIncomeTTM": 8116000000.0,
   "netIncomeFY": 6947000000.0,
-  "revenueTTM": 23469000000.0,
+  "revenueTTM": 23517000000.0,
   "fcfTTM": 9071000000.0
  },
  "available": true

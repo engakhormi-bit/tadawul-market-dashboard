@@ -57,7 +57,7 @@
  "quarterly_summary": [
   {
    "period": "2026-09-30",
-   "revenue": 526844000000.0,
+   "revenue": 464330000000.0,
    "grossProfit": 246286000000.0,
    "operatingIncome": 197342000000.0,
    "netIncome": 137387000000.0,
@@ -70,7 +70,7 @@
   },
   {
    "period": "2026-06-30",
-   "revenue": 521797000000.0,
+   "revenue": 450772000000.0,
    "grossProfit": 244279000000.0,
    "operatingIncome": 216776000000.0,
    "netIncome": 121506000000.0,
@@ -83,7 +83,7 @@
   },
   {
    "period": "2026-03-31",
-   "revenue": 467236000000.0,
+   "revenue": 433101000000.0,
    "grossProfit": 261359000000.0,
    "operatingIncome": 222839000000.0,
    "netIncome": 120131000000.0,
@@ -109,7 +109,7 @@
   },
   {
    "period": "2025-09-30",
-   "revenue": null,
+   "revenue": 386165000000.0,
    "grossProfit": 223320000000.0,
    "operatingIncome": 198865000000.0,
    "netIncome": null,
@@ -122,7 +122,7 @@
   },
   {
    "period": "2025-06-30",
-   "revenue": 407142000000.0,
+   "revenue": 378831000000.0,
    "grossProfit": null,
    "operatingIncome": 167092000000.0,
    "netIncome": 85632000000.0,
@@ -135,7 +135,7 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
+   "revenue": 489918000000.0,
    "grossProfit": null,
    "operatingIncome": 186016000000.0,
    "netIncome": null,
@@ -153,7 +153,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 1932167000000.0,
+  "revenue": 1764493000000.0,
   "grossProfit": 968303000000.0,
   "operatingIncome": 824231000000.0,
   "netIncome": 448494000000.0,
@@ -168,7 +168,7 @@
   "period": "2026-YTD",
   "endDate": "2026-09-30",
   "quarters": 3,
-  "revenue": 1515877000000.0,
+  "revenue": 1348203000000.0,
   "grossProfit": 751924000000.0,
   "operatingIncome": 636957000000.0,
   "netIncome": 379024000000.0,
@@ -185,7 +185,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.07352526330131903,
-  "revenueGrowth": -0.0416513411964895,
+  "revenueGrowth": -0.06457218277650945,
   "roeAvg": 0.29697758171933025,
   "roeMin": 0.2332727433585613,
   "roeCount": 5,
@@ -194,7 +194,7 @@
   "netIncomeLatest": 448494000000.0,
   "netIncomeTTM": 448494000000.0,
   "netIncomeFY": 348042000000.0,
-  "revenueTTM": 1932167000000.0,
+  "revenueTTM": 1764493000000.0,
   "fcfTTM": 324639000000.0
  },
  "available": true

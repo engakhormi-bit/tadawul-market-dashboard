@@ -41,7 +41,7 @@
    "_end": "2023-12-31"
   },
   "2022": {
-   "revenue": 677777549.0,
+   "revenue": 942706446.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": 76052381.0,
@@ -184,7 +184,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": 0.32004488575090706,
-  "revenueGrowth": 0.38554242893384183,
+  "revenueGrowth": 0.2688472716323489,
   "roeAvg": 0.12639387146196168,
   "roeMin": 0.06390003568469647,
   "roeCount": 5,

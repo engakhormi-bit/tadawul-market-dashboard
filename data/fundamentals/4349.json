@@ -2,7 +2,7 @@
  "symbol": "4349",
  "annual_summary": {
   "2025": {
-   "revenue": 70045586.0,
+   "revenue": 76617332.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": 48961126.0,
@@ -15,7 +15,7 @@
    "_end": "2025-12-31"
   },
   "2024": {
-   "revenue": 69811455.0,
+   "revenue": 76393982.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": 48847638.0,
@@ -104,7 +104,7 @@
   "basis": "FY",
   "yearsAvailable": 3,
   "netIncomeGrowth": 0.0023233057860443385,
-  "revenueGrowth": 0.0033537619291847953,
+  "revenueGrowth": 0.0029236596149682104,
   "roeAvg": 0.047797310062710305,
   "roeMin": 0.047360680479204595,
   "roeCount": 2,

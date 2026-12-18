@@ -1,8 +1,34 @@
 {
  "symbol": "4332",
  "annual_summary": {
+  "2025": {
+   "revenue": 41370928.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null,
+   "_end": "2025-12-31"
+  },
+  "2024": {
+   "revenue": 41202633.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null,
+   "_end": "2024-12-31"
+  },
   "2023": {
-   "revenue": 24087813.0,
+   "revenue": 46212032.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": 13756614.0,
@@ -15,7 +41,7 @@
    "_end": "2023-12-31"
   },
   "2022": {
-   "revenue": 10177668.0,
+   "revenue": 21112131.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": -48506344.0,
@@ -32,20 +58,20 @@
  "ttm": null,
  "ytd": null,
  "metrics": {
-  "latestYear": 2023,
-  "latestPeriod": "2023-FY",
+  "latestYear": 2025,
+  "latestPeriod": "2025-FY",
   "basis": "FY",
-  "yearsAvailable": 2,
+  "yearsAvailable": 4,
   "netIncomeGrowth": null,
-  "revenueGrowth": 1.3667320451010978,
+  "revenueGrowth": 0.25137573726003537,
   "roeAvg": -0.03578676183509118,
   "roeMin": -0.09884088579242623,
   "roeCount": 2,
   "fcfAvg3": null,
-  "leverage": 1.4365548676225484,
-  "netIncomeLatest": 13756614.0,
+  "leverage": null,
+  "netIncomeLatest": null,
   "netIncomeTTM": null,
-  "netIncomeFY": 13756614.0,
+  "netIncomeFY": null,
   "revenueTTM": null,
   "fcfTTM": null
  },

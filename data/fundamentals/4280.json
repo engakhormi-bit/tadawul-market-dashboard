@@ -70,7 +70,7 @@
   },
   {
    "period": "2026-06-30",
-   "revenue": 631455000.0,
+   "revenue": 458667000.0,
    "grossProfit": 349156000.0,
    "operatingIncome": 204681000.0,
    "netIncome": 333233000.0,
@@ -122,7 +122,7 @@
   },
   {
    "period": "2025-06-30",
-   "revenue": null,
+   "revenue": 397450000.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": null,
@@ -135,7 +135,7 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
+   "revenue": 967137000.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": null,
@@ -144,7 +144,8 @@
    "equity": null,
    "operatingCash": null,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
  "ttm": {
@@ -152,7 +153,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 2757570000.0,
+  "revenue": 2584782000.0,
   "grossProfit": 1412927000.0,
   "operatingIncome": 883434000.0,
   "netIncome": 1418409000.0,
@@ -167,7 +168,7 @@
   "period": "2026-YTD",
   "endDate": "2026-09-30",
   "quarters": 3,
-  "revenue": 2055194000.0,
+  "revenue": 1882406000.0,
   "grossProfit": 1037061000.0,
   "operatingIncome": 642822000.0,
   "netIncome": 906341000.0,
@@ -184,7 +185,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.3456349760114307,
-  "revenueGrowth": 0.027358406366967625,
+  "revenueGrowth": 0.009782745676480298,
   "roeAvg": 0.06914664073241764,
   "roeMin": 0.02201156083788281,
   "roeCount": 5,
@@ -193,7 +194,7 @@
   "netIncomeLatest": 1418409000.0,
   "netIncomeTTM": 1418409000.0,
   "netIncomeFY": 2143294000.0,
-  "revenueTTM": 2757570000.0,
+  "revenueTTM": 2584782000.0,
   "fcfTTM": 227581000.0
  },
  "available": true

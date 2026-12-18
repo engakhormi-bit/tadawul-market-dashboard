@@ -2,7 +2,7 @@
  "symbol": "4342",
  "annual_summary": {
   "2025": {
-   "revenue": 189560276.0,
+   "revenue": 175829075.0,
    "grossProfit": 166180036.0,
    "operatingIncome": 122547591.0,
    "netIncome": 64598286.0,
@@ -15,7 +15,7 @@
    "_end": "2025-12-31"
   },
   "2024": {
-   "revenue": 177968998.0,
+   "revenue": 174449813.0,
    "grossProfit": 155642645.0,
    "operatingIncome": 111415262.0,
    "netIncome": 55774988.0,
@@ -28,7 +28,7 @@
    "_end": "2024-12-31"
   },
   "2023": {
-   "revenue": 141254094.0,
+   "revenue": 283214648.0,
    "grossProfit": 120234851.0,
    "operatingIncome": 74696316.0,
    "netIncome": 200274317.0,
@@ -41,7 +41,7 @@
    "_end": "2023-12-31"
   },
   "2022": {
-   "revenue": 158453725.0,
+   "revenue": 210114680.0,
    "grossProfit": 137320586.0,
    "operatingIncome": 92851817.0,
    "netIncome": 77641492.0,
@@ -117,7 +117,7 @@
   "basis": "FY",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.059463384481965975,
-  "revenueGrowth": 0.06156915960210685,
+  "revenueGrowth": -0.057651742705702946,
   "roeAvg": 0.06020153129428296,
   "roeMin": 0.03210762462893652,
   "roeCount": 3,

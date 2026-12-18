@@ -122,7 +122,7 @@
   },
   {
    "period": "2025-06-30",
-   "revenue": null,
+   "revenue": 2714843097.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": null,
@@ -135,7 +135,7 @@
   },
   {
    "period": "2025-03-31",
-   "revenue": null,
+   "revenue": 2489050435.0,
    "grossProfit": null,
    "operatingIncome": null,
    "netIncome": null,
@@ -144,7 +144,8 @@
    "equity": null,
    "operatingCash": null,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
  "ttm": {

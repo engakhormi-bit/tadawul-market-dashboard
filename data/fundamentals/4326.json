@@ -30,6 +30,19 @@
  },
  "quarterly_summary": [
   {
+   "period": "2026-09-30",
+   "revenue": null,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
    "period": "2026-06-30",
    "revenue": 288482987.0,
    "grossProfit": 72559626.0,
@@ -127,18 +140,18 @@
  },
  "ytd": {
   "period": "2026-YTD",
-  "endDate": "2026-06-30",
-  "quarters": 2,
-  "revenue": 503514965.0,
-  "grossProfit": 141002579.0,
-  "operatingIncome": 114568016.0,
-  "netIncome": 80327218.0,
-  "operatingCash": 51305644.0,
-  "capex": -239358.0,
-  "fcf": 51066286.0,
-  "assets": 3142983811.0,
-  "liabilities": 1980936834.0,
-  "equity": 1155546084.0
+  "endDate": "2026-09-30",
+  "quarters": 3,
+  "revenue": null,
+  "grossProfit": null,
+  "operatingIncome": null,
+  "netIncome": null,
+  "operatingCash": null,
+  "capex": null,
+  "fcf": null,
+  "assets": null,
+  "liabilities": null,
+  "equity": null
  },
  "metrics": {
   "latestYear": 2025,

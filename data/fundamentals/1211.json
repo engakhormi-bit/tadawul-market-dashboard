@@ -96,7 +96,7 @@
   },
   {
    "period": "2025-12-31",
-   "revenue": 10639726486.0,
+   "revenue": 10639726228.0,
    "grossProfit": 4119174204.0,
    "operatingIncome": 2406342283.0,
    "netIncome": 1670949109.0,
@@ -152,7 +152,7 @@
   "endDate": "2026-09-30",
   "startDate": "2025-12-31",
   "quarters": 4,
-  "revenue": 41505829486.0,
+  "revenue": 41505829228.0,
   "grossProfit": 13422236204.0,
   "operatingIncome": 8872276283.0,
   "netIncome": 7164378109.0,
@@ -184,7 +184,7 @@
   "basis": "TTM",
   "yearsAvailable": 4,
   "netIncomeGrowth": -0.0677153569486465,
-  "revenueGrowth": 0.008045597066571375,
+  "revenueGrowth": 0.008045595395636651,
   "roeAvg": 0.10449212534404002,
   "roeMin": 0.033977046641762945,
   "roeCount": 5,
@@ -193,7 +193,7 @@
   "netIncomeLatest": 7164378109.0,
   "netIncomeTTM": 7164378109.0,
   "netIncomeFY": 7347878280.0,
-  "revenueTTM": 41505829486.0,
+  "revenueTTM": 41505829228.0,
   "fcfTTM": -705252827.0
  },
  "available": true

@@ -30,6 +30,19 @@
  },
  "quarterly_summary": [
   {
+   "period": "2026-09-30",
+   "revenue": 176958118.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
    "period": "2026-06-30",
    "revenue": 169254626.0,
    "grossProfit": 43943212.0,
@@ -38,6 +51,32 @@
    "assets": 1882905325.0,
    "liabilities": 1278034817.0,
    "equity": 604870508.0,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-12-31",
+   "revenue": 162010310.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null
+  },
+  {
+   "period": "2025-09-30",
+   "revenue": 132848368.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
    "operatingCash": null,
    "capex": null,
    "fcf": null
@@ -54,23 +93,37 @@
    "operatingCash": null,
    "capex": null,
    "fcf": null
+  },
+  {
+   "period": "2025-03-31",
+   "revenue": 101933658.0,
+   "grossProfit": null,
+   "operatingIncome": null,
+   "netIncome": null,
+   "assets": null,
+   "liabilities": null,
+   "equity": null,
+   "operatingCash": null,
+   "capex": null,
+   "fcf": null,
+   "derived": true
   }
  ],
  "ttm": null,
  "ytd": {
   "period": "2026-YTD",
-  "endDate": "2026-06-30",
-  "quarters": 1,
-  "revenue": 169254626.0,
-  "grossProfit": 43943212.0,
-  "operatingIncome": 35372149.0,
-  "netIncome": 16283218.0,
+  "endDate": "2026-09-30",
+  "quarters": 2,
+  "revenue": 346212744.0,
+  "grossProfit": null,
+  "operatingIncome": null,
+  "netIncome": null,
   "operatingCash": null,
   "capex": null,
   "fcf": null,
-  "assets": 1882905325.0,
-  "liabilities": 1278034817.0,
-  "equity": 604870508.0
+  "assets": null,
+  "liabilities": null,
+  "equity": null
  },
  "metrics": {
   "latestYear": 2025,

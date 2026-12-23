@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-22T22:32:10.948515+00:00",
+ "updated_at": "2026-12-23T22:32:31.243979+00:00",
  "source": "Yahoo Finance",
  "coverage_note": "Availability depends on Yahoo Finance coverage. Missing values are null, not zero.",
  "statistics": {
-  "total": 119,
-  "available": 119,
+  "total": 120,
+  "available": 120,
   "unavailable": 0,
-  "withTTM": 119
+  "withTTM": 120
  },
  "stocks": {
   "NVDA": {
@@ -1826,6 +1826,24 @@
    "netIncomeFY": 8367056000.0,
    "revenueTTM": 74877716000.0,
    "fcfTTM": null
+  },
+  "PWR": {
+   "latestYear": 2025,
+   "latestPeriod": "2026-09-30",
+   "basis": "TTM",
+   "yearsAvailable": 4,
+   "netIncomeGrowth": 0.3885951667882295,
+   "revenueGrowth": 0.23158644257060512,
+   "roeAvg": 0.1216697559963553,
+   "roeMin": 0.09124032407386769,
+   "roeCount": 5,
+   "fcfAvg3": 2084609666.6666667,
+   "leverage": 3.1084510428488676,
+   "netIncomeLatest": 1682315000.0,
+   "netIncomeTTM": 1682315000.0,
+   "netIncomeFY": 1028378000.0,
+   "revenueTTM": 37288609000.0,
+   "fcfTTM": 3155895000.0
   },
   "SO": {
    "latestYear": 2025,

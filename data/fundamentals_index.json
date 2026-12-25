@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-18T05:41:14.135182+00:00",
+ "updated_at": "2026-12-25T05:52:26.981723+00:00",
  "source": "Yahoo Finance",
  "coverage_note": "Availability depends on Yahoo Finance coverage. Missing values are null, not zero.",
  "statistics": {
   "total": 241,
   "available": 241,
   "unavailable": 0,
-  "withTTM": 216
+  "withTTM": 217
  },
  "stocks": {
   "1010": {
@@ -481,9 +481,9 @@
    "latestYear": 2025,
    "latestPeriod": "2026-09-30",
    "basis": "TTM",
-   "yearsAvailable": 2,
+   "yearsAvailable": 4,
    "netIncomeGrowth": -0.05132573627907133,
-   "revenueGrowth": 0.06161223300928609,
+   "revenueGrowth": 0.014432862110662192,
    "roeAvg": 0.17893804023485851,
    "roeMin": 0.13449369265764896,
    "roeCount": 3,
@@ -496,12 +496,12 @@
    "fcfTTM": 109502589.0
   },
   "1324": {
-   "latestYear": null,
-   "latestPeriod": null,
-   "basis": "FY",
-   "yearsAvailable": 0,
+   "latestYear": 2025,
+   "latestPeriod": "2026-09-30",
+   "basis": "TTM",
+   "yearsAvailable": 2,
    "netIncomeGrowth": null,
-   "revenueGrowth": null,
+   "revenueGrowth": 0.11708101713705821,
    "roeAvg": null,
    "roeMin": null,
    "roeCount": 0,
@@ -510,7 +510,7 @@
    "netIncomeLatest": null,
    "netIncomeTTM": null,
    "netIncomeFY": null,
-   "revenueTTM": null,
+   "revenueTTM": 727777004.0,
    "fcfTTM": null
   },
   "1325": {
@@ -1903,9 +1903,9 @@
    "latestYear": 2025,
    "latestPeriod": "2026-09-30",
    "basis": "TTM",
-   "yearsAvailable": 3,
+   "yearsAvailable": 4,
    "netIncomeGrowth": -0.11581697712113981,
-   "revenueGrowth": 0.12965880511995653,
+   "revenueGrowth": 0.13667134875403608,
    "roeAvg": 0.13119224529689125,
    "roeMin": 0.06161441604090604,
    "roeCount": 4,
@@ -2495,21 +2495,21 @@
   },
   "4164": {
    "latestYear": 2025,
-   "latestPeriod": "2026-06-30",
+   "latestPeriod": "2026-09-30",
    "basis": "TTM",
    "yearsAvailable": 4,
-   "netIncomeGrowth": -0.033472920917414606,
-   "revenueGrowth": 0.05868007165170597,
-   "roeAvg": 0.33842288290805456,
+   "netIncomeGrowth": -0.021905142381003495,
+   "revenueGrowth": 0.06077683473866147,
+   "roeAvg": 0.34458765419289544,
    "roeMin": 0.3027978651940593,
-   "roeCount": 5,
-   "fcfAvg3": 989706481.3333334,
-   "leverage": 2.7128342276139152,
-   "netIncomeLatest": 788079465.0,
-   "netIncomeTTM": 788079465.0,
+   "roeCount": 4,
+   "fcfAvg3": 918161498.0,
+   "leverage": null,
+   "netIncomeLatest": null,
+   "netIncomeTTM": null,
    "netIncomeFY": 830737560.0,
-   "revenueTTM": 10519418676.0,
-   "fcfTTM": 1146151213.0
+   "revenueTTM": 10749920650.0,
+   "fcfTTM": null
   },
   "4165": {
    "latestYear": 2025,

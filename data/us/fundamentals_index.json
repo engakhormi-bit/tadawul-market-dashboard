@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-29T04:09:02.625884+00:00",
+ "updated_at": "2026-12-30T02:25:52.337059+00:00",
  "source": "Yahoo Finance",
  "coverage_note": "Availability depends on Yahoo Finance coverage. Missing values are null, not zero.",
  "statistics": {
-  "total": 120,
-  "available": 120,
+  "total": 122,
+  "available": 122,
   "unavailable": 0,
-  "withTTM": 120
+  "withTTM": 122
  },
  "stocks": {
   "NVDA": {
@@ -2115,6 +2115,24 @@
    "revenueTTM": 153327000000.0,
    "fcfTTM": 15078000000.0
   },
+  "MPC": {
+   "latestYear": 2025,
+   "latestPeriod": "2026-09-30",
+   "basis": "TTM",
+   "yearsAvailable": 4,
+   "netIncomeGrowth": 0.0021065025109505697,
+   "revenueGrowth": -0.0040088289452713255,
+   "roeAvg": 0.3957479267809993,
+   "roeMin": 0.19413919413919414,
+   "roeCount": 5,
+   "fcfAvg3": 10580333333.333334,
+   "leverage": 4.41699340772976,
+   "netIncomeLatest": 14631000000.0,
+   "netIncomeTTM": 14631000000.0,
+   "netIncomeFY": 4047000000.0,
+   "revenueTTM": 174800000000.0,
+   "fcfTTM": 20842000000.0
+  },
   "NET": {
    "latestYear": 2025,
    "latestPeriod": "2026-09-30",
@@ -2150,6 +2168,24 @@
    "netIncomeFY": 4504900000.0,
    "revenueTTM": 16896200000.0,
    "fcfTTM": 3628100000.0
+  },
+  "PSX": {
+   "latestYear": 2025,
+   "latestPeriod": "2026-09-30",
+   "basis": "TTM",
+   "yearsAvailable": 4,
+   "netIncomeGrowth": 0.03574827762041277,
+   "revenueGrowth": -0.0028315642871101776,
+   "roeAvg": 0.23960907199816783,
+   "roeMin": 0.07724022183304145,
+   "roeCount": 5,
+   "fcfAvg3": 5806333333.333333,
+   "leverage": 2.5037138446302176,
+   "netIncomeLatest": 12576000000.0,
+   "netIncomeTTM": 12576000000.0,
+   "netIncomeFY": 4403000000.0,
+   "revenueTTM": 168192000000.0,
+   "fcfTTM": 12358000000.0
   },
   "SPCX": {
    "latestYear": 2025,

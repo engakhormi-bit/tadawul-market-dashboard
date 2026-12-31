@@ -144,7 +144,8 @@
    "equity": null,
    "operatingCash": null,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
  "ttm": {

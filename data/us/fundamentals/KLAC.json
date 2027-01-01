@@ -150,21 +150,7 @@
   "liabilities": 11881328000.0,
   "equity": 6523407000.0
  },
- "ytd": {
-  "period": "2026-YTD",
-  "endDate": "2026-09-30",
-  "quarters": 3,
-  "revenue": 11208649000.0,
-  "grossProfit": 6890078000.0,
-  "operatingIncome": 4823127000.0,
-  "netIncome": 4112637000.0,
-  "operatingCash": 3144820000.0,
-  "capex": -369231000.0,
-  "fcf": 2775589000.0,
-  "assets": 18404735000.0,
-  "liabilities": 11881328000.0,
-  "equity": 6523407000.0
- },
+ "ytd": null,
  "metrics": {
   "latestYear": 2026,
   "latestPeriod": "2026-09-30",

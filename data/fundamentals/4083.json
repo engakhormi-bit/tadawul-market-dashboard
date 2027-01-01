@@ -131,7 +131,8 @@
    "equity": null,
    "operatingCash": null,
    "capex": null,
-   "fcf": null
+   "fcf": null,
+   "derived": true
   }
  ],
  "ttm": {
@@ -150,21 +151,7 @@
   "liabilities": 1680404301.0,
   "equity": 1523941914.0
  },
- "ytd": {
-  "period": "2026-YTD",
-  "endDate": "2026-09-30",
-  "quarters": 3,
-  "revenue": 616544389.0,
-  "grossProfit": 434025192.0,
-  "operatingIncome": 143591113.0,
-  "netIncome": 125932965.0,
-  "operatingCash": 113343798.0,
-  "capex": -3099140.0,
-  "fcf": 110244658.0,
-  "assets": 3208612751.0,
-  "liabilities": 1680404301.0,
-  "equity": 1523941914.0
- },
+ "ytd": null,
  "metrics": {
   "latestYear": 2025,
   "latestPeriod": "2026-09-30",

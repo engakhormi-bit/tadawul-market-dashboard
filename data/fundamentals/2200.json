@@ -39,19 +39,6 @@
    "capex": -12887000.0,
    "fcf": -17387000.0,
    "_end": "2023-12-31"
-  },
-  "2022": {
-   "revenue": 479048000.0,
-   "grossProfit": 30034000.0,
-   "operatingIncome": 8823000.0,
-   "netIncome": -10488000.0,
-   "assets": 768553000.0,
-   "liabilities": 667242000.0,
-   "equity": 101311000.0,
-   "operatingCash": -51907000.0,
-   "capex": -2496000.0,
-   "fcf": -54403000.0,
-   "_end": "2022-12-31"
   }
  },
  "quarterly_summary": [
@@ -164,31 +151,17 @@
   "liabilities": null,
   "equity": null
  },
- "ytd": {
-  "period": "2026-YTD",
-  "endDate": "2026-09-30",
-  "quarters": 3,
-  "revenue": 496433000.0,
-  "grossProfit": null,
-  "operatingIncome": null,
-  "netIncome": null,
-  "operatingCash": null,
-  "capex": null,
-  "fcf": null,
-  "assets": null,
-  "liabilities": null,
-  "equity": null
- },
+ "ytd": null,
  "metrics": {
   "latestYear": 2025,
   "latestPeriod": "2026-09-30",
   "basis": "TTM",
-  "yearsAvailable": 4,
+  "yearsAvailable": 3,
   "netIncomeGrowth": -0.08552800131847538,
-  "revenueGrowth": 0.07753094966638607,
-  "roeAvg": 0.27713796619374087,
-  "roeMin": -0.10352281588376386,
-  "roeCount": 4,
+  "revenueGrowth": -0.17867959235870945,
+  "roeAvg": 0.40402489355290916,
+  "roeMin": 0.22632503006426685,
+  "roeCount": 3,
   "fcfAvg3": 92552000.0,
   "leverage": null,
   "netIncomeLatest": null,

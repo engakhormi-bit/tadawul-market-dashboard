@@ -39,19 +39,6 @@
    "capex": -137577635.0,
    "fcf": 1280143.0,
    "_end": "2023-09-30"
-  },
-  "2022": {
-   "revenue": 1464976007.0,
-   "grossProfit": 78157162.0,
-   "operatingIncome": 18265987.0,
-   "netIncome": -26655991.0,
-   "assets": 1919430283.0,
-   "liabilities": 1135592305.0,
-   "equity": 646542076.0,
-   "operatingCash": -286677049.0,
-   "capex": -99492068.0,
-   "fcf": -386169117.0,
-   "_end": "2022-09-30"
   }
  },
  "quarterly_summary": [
@@ -104,9 +91,8 @@
    "liabilities": 1045189965.0,
    "equity": 621824559.0,
    "operatingCash": 125099767.0,
-   "capex": 44840641.0,
-   "fcf": null,
-   "derived": true
+   "capex": null,
+   "fcf": null
   },
   {
    "period": "2025-06-30",
@@ -131,7 +117,7 @@
    "liabilities": null,
    "equity": null,
    "operatingCash": 54517621.0,
-   "capex": -11795906.0,
+   "capex": null,
    "fcf": null,
    "derived": true
   }
@@ -146,37 +132,23 @@
   "operatingIncome": 246381139.0,
   "netIncome": 165958279.0,
   "operatingCash": -115350179.0,
-  "capex": -28001099.0,
+  "capex": null,
   "fcf": null,
   "assets": 2273616212.0,
   "liabilities": 1398631017.0,
   "equity": 770008054.0
  },
- "ytd": {
-  "period": "2026-YTD",
-  "endDate": "2026-06-30",
-  "quarters": 2,
-  "revenue": 1073334586.0,
-  "grossProfit": 204901124.0,
-  "operatingIncome": 159676531.0,
-  "netIncome": 110573876.0,
-  "operatingCash": -171996508.0,
-  "capex": -41171950.0,
-  "fcf": -213168458.0,
-  "assets": 2273616212.0,
-  "liabilities": 1398631017.0,
-  "equity": 770008054.0
- },
+ "ytd": null,
  "metrics": {
   "latestYear": 2025,
   "latestPeriod": "2026-06-30",
   "basis": "TTM",
-  "yearsAvailable": 4,
+  "yearsAvailable": 3,
   "netIncomeGrowth": 0.6270707511782991,
-  "revenueGrowth": 0.0829936053018252,
-  "roeAvg": 0.02786137209080127,
+  "revenueGrowth": 0.08978095504442996,
+  "roeAvg": 0.04513385210793906,
   "roeMin": -0.25116859789160195,
-  "roeCount": 5,
+  "roeCount": 4,
   "fcfAvg3": 82090263.0,
   "leverage": 2.952717442615217,
   "netIncomeLatest": 165958279.0,
